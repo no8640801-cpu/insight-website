@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { getExpert } from "@/lib/experts";
+import { getActiveExpert } from "@/lib/expert-directory";
 import { BOOKING_WINDOW_DAYS, cairoTodayISO } from "@/lib/expert-time";
 import {
   authorizeProUser,
@@ -21,7 +21,7 @@ export async function GET(request: Request) {
   if (!auth.ok) return auth.response;
 
   const slug = new URL(request.url).searchParams.get("expert") || "";
-  const expert = getExpert(slug);
+  const { expert } = await getActiveExpert(auth.supabase, slug);
 
   if (!expert) {
     return NextResponse.json({ error: "Expert not found." }, { status: 404 });

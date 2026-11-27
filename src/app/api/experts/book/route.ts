@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
-import { SERVICES, getExpert } from "@/lib/experts";
+import { SERVICES, getActiveExpert } from "@/lib/expert-directory";
+import { createAdminClient } from "@/lib/supabase/admin";
 import {
   BOOKING_WINDOW_DAYS,
   HOUR_MS,
@@ -17,6 +18,60 @@ import {
 // n8n checks the calendar, creates the event and sends the emails
 export const maxDuration = 60;
 
+function parseJsonText(text: string): unknown {
+  let cleaned = text.trim().replace(/^\uFEFF/, "");
+  const fenced = cleaned.match(/^```(?:json)?\s*([\s\S]*?)\s*```$/i);
+  if (fenced) cleaned = fenced[1];
+
+  try {
+    return JSON.parse(cleaned);
+  } catch {
+    const firstBrace = cleaned.indexOf("{");
+    const lastBrace = cleaned.lastIndexOf("}");
+    if (firstBrace >= 0 && lastBrace > firstBrace) {
+      try {
+        return JSON.parse(cleaned.slice(firstBrace, lastBrace + 1));
+      } catch {
+        // The text was not valid JSON; report a stable, non-sensitive code.
+      }
+    }
+    throw new Error("N8N_INVALID_JSON");
+  }
+}
+
+function parseBookingWorkflowResult(payload: unknown): Record<string, unknown> {
+  let value: unknown = payload;
+
+  // Last Node / AI Agent responses can be nested in an item array, a `json`
+  // property, or string-valued output/data/body wrappers.
+  for (let depth = 0; depth < 8; depth += 1) {
+    if (Array.isArray(value)) {
+      value = value[0];
+      continue;
+    }
+
+    if (typeof value === "string") {
+      value = parseJsonText(value);
+      continue;
+    }
+
+    if (value && typeof value === "object") {
+      const record = value as Record<string, unknown>;
+      if (typeof record.status === "string") return record;
+      const wrapper = ["output", "json", "body", "data", "result", "response"]
+        .find((key) => record[key] !== undefined);
+      if (wrapper) {
+        value = record[wrapper];
+        continue;
+      }
+    }
+
+    break;
+  }
+
+  throw new Error("N8N_INVALID_RESULT");
+}
+
 export async function POST(request: Request) {
   const auth = await authorizeProUser();
   if (!auth.ok) return auth.response;
@@ -29,7 +84,8 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "Invalid request." }, { status: 400 });
   }
 
-  const expert = getExpert(String(body.expert || ""));
+  const expertSlug = typeof body.expert === "string" ? body.expert : "";
+  const { expert } = await getActiveExpert(supabase, expertSlug);
   const date = body.date;
   const time = String(body.time || "");
   const service = String(body.service || "");
@@ -117,6 +173,16 @@ export async function POST(request: Request) {
   const base = getBookingBase();
   if (!base) return notConfigured();
 
+  let adminClient;
+  try {
+    adminClient = createAdminClient();
+  } catch {
+    return NextResponse.json(
+      { error: "Expert booking setup is incomplete. Configure the server-side Supabase service key first." },
+      { status: 503 }
+    );
+  }
+
   const { data: profile } = await supabase
     .from("profiles")
     .select("full_name")
@@ -126,8 +192,9 @@ export async function POST(request: Request) {
   const customerName =
     profile?.full_name || user.email?.split("@")[0] || "Customer";
 
+  let workflowBooked = false;
   try {
-    const response = await fetch(`${base}/webhook/expert-book`, {
+    const response = await fetch(new URL("/webhook/booking", base), {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
@@ -139,14 +206,14 @@ export async function POST(request: Request) {
         time,
       }),
       cache: "no-store",
-      signal: AbortSignal.timeout(40000),
+      signal: AbortSignal.timeout(50000),
     });
 
     if (!response.ok) {
-      throw new Error(`Booking service returned HTTP ${response.status}.`);
+      throw new Error(`N8N_HTTP_${response.status}`);
     }
 
-    const result: Record<string, unknown> = await response.json();
+    const result = parseBookingWorkflowResult(await response.text());
 
     if (result.status === "unavailable") {
       return NextResponse.json(
@@ -172,12 +239,13 @@ export async function POST(request: Request) {
       );
     }
 
+    workflowBooked = true;
     const eventId =
       typeof result.event_id === "string" && result.event_id.length > 0
         ? result.event_id
         : null;
 
-    const { data: saved, error: saveError } = await supabase
+    const { data: saved, error: saveError } = await adminClient
       .from("expert_bookings")
       .insert({
         user_id: user.id,
@@ -207,8 +275,33 @@ export async function POST(request: Request) {
   } catch (error) {
     console.error("Expert booking error:", error);
 
+    if (workflowBooked) {
+      // n8n already created the calendar event and sent confirmation. Treat it
+      // as booked to avoid encouraging a retry that could create a duplicate.
+      return NextResponse.json({
+        booked: true,
+        id: null,
+        start_at: start.toISOString(),
+        can_cancel_in_app: false,
+      });
+    }
+
+    const errorName = error instanceof Error ? error.name : "";
+    const errorMessage = error instanceof Error ? error.message : "";
+    const httpStatus = /^N8N_HTTP_(\d{3})$/.exec(errorMessage)?.[1];
+    const diagnostic =
+      errorName === "TimeoutError" || errorName === "AbortError"
+        ? "The booking workflow timed out. Check My Bookings and your email before retrying, because n8n may still be processing the request."
+        : httpStatus
+          ? `The n8n booking endpoint returned HTTP ${httpStatus}. Check its production webhook configuration and the n8n execution details.`
+          : errorMessage === "N8N_INVALID_JSON"
+            ? "n8n responded, but its response was not valid JSON. Check the final output of the n8n execution."
+            : errorMessage === "N8N_INVALID_RESULT"
+              ? "n8n responded, but the final result did not contain a recognized booking status. Check the AI Agent output in the n8n execution."
+              : "Could not connect to the n8n booking endpoint. Check the server-side N8N_BOOKING_BASE_URL and the n8n execution details.";
+
     return NextResponse.json(
-      { error: "We could not complete the booking. Please try again." },
+      { error: diagnostic },
       { status: 502 }
     );
   }

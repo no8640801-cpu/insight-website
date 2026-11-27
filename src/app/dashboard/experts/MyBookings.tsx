@@ -41,7 +41,6 @@ export default function MyBookings({
 
   // Keep the "cancellation closes 1 hour before" state fresh while the page is open
   useEffect(() => {
-    setNow(Date.now());
     const timer = setInterval(() => setNow(Date.now()), 30000);
     return () => clearInterval(timer);
   }, []);

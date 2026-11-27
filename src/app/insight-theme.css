@@ -1,0 +1,145 @@
+/* INSIGHT — Royal Blue Luxury Theme
+   Visual-only overrides. Existing layout, components and application logic stay unchanged. */
+
+:root {
+  color-scheme: light;
+  --background: #FFFFFF;
+  --surface: #FFFFFF;
+  --surface-light: #DCEAF5;
+  --gold: #075FD8;
+  --gold-light: #5B8DB8;
+  --ivory: #102A43;
+  --muted: #52677D;
+  --border: rgba(7, 95, 216, 0.16);
+  --insight-ice: #DCEAF5;
+  --insight-blue: #5B8DB8;
+  --insight-royal: #075FD8;
+  --insight-navy: #102A43;
+}
+
+html, body {
+  background: #FFFFFF !important;
+  color: #102A43 !important;
+}
+
+/* Existing global landing-page and authentication components */
+.navbar { background: rgba(255,255,255,.96); border-color: #DCEAF5; }
+.nav-links { color: #294B6B !important; }
+.nav-links a:hover, .outline-button:hover, .auth-switch a:hover { color: #075FD8 !important; }
+.logo-icon { background: #075FD8 !important; color: #FFFFFF !important; }
+.logo-subtitle, .hero-description, .hero-note, .section-description,
+.analysis-card p, .process-item p, .footer, .auth-heading p,
+.auth-security, .auth-switch, .auth-back { color: #52677D !important; }
+.gold-button, .auth-submit { background: #075FD8 !important; border-color: #075FD8 !important; color: #FFFFFF !important; }
+.gold-button:hover, .auth-submit:hover { background: #064FB5 !important; }
+.outline-button { color: #075FD8 !important; border-color: #5B8DB8 !important; background: #FFFFFF !important; }
+.eyebrow, .hero-title span, .card-link, .process-number, .auth-security svg,
+.auth-switch a, .auth-back:hover { color: #075FD8 !important; }
+.hero-visual { background: radial-gradient(circle at 50% 45%, rgba(91,141,184,.16), transparent 60%), #EAF3FA !important; border-color: #DCEAF5 !important; }
+.visual-chart { border-color: #c6d9e9 !important; }
+.chart-bar { background: linear-gradient(to top, #075FD8, #5B8DB8) !important; }
+.stat-box { background: #FFFFFF !important; border: 1px solid #DCEAF5; }
+.stat-value { color: #075FD8 !important; }
+.analysis-card, .auth-card { background: #FFFFFF !important; border-color: #DCEAF5 !important; box-shadow: 0 14px 36px rgba(16,42,67,.08) !important; }
+.card-icon { color: #075FD8 !important; background: #DCEAF5 !important; }
+.process-section { background: #EAF3FA !important; }
+.process-item { border-color: #5B8DB8 !important; }
+.cta-section { background: linear-gradient(135deg,#EAF3FA,#FFFFFF) !important; border-color: #DCEAF5 !important; }
+.auth-page { background: radial-gradient(circle at 50% 15%,rgba(91,141,184,.16),transparent 45%),#FFFFFF !important; }
+.form-field label { color: #294B6B !important; }
+.form-field input { background: #f8fbfe !important; color: #102A43 !important; border-color: #c9dbea !important; }
+.form-field input::placeholder { color: #8298ac !important; }
+.form-field input:focus { border-color: #075FD8 !important; box-shadow: 0 0 0 3px rgba(7,95,216,.10) !important; }
+
+/* Dashboard and admin surfaces */
+.dashboard-page, .admin-page { background: #FFFFFF !important; color: #102A43 !important; }
+.dashboard-sidebar { background: #075FD8 !important; border-color: rgba(220,234,245,.35) !important; color: #FFFFFF !important; }
+.dashboard-sidebar a, .dashboard-sidebar button { color: #DCEAF5 !important; }
+.dashboard-sidebar a:hover, .dashboard-sidebar a.active { background: rgba(220,234,245,.14) !important; color: #FFFFFF !important; }
+.dashboard-page main, .admin-page main { color: #102A43; }
+.analysis-topbar, .dashboard-analysis-item, .plan-upgrade-card,
+.admin-stats-grid > *, .expert-calendar-wrap, .expert-booking-row,
+.chat-panel, .customers-page .admin-container > section {
+  background-color: #FFFFFF !important;
+  color: #102A43 !important;
+  border-color: #DCEAF5 !important;
+  box-shadow: 0 10px 28px rgba(16,42,67,.06);
+}
+.chat-panel { background: #FFFFFF !important; }
+.chat-header, .chat-input-row { background: #EAF3FA !important; border-color: #DCEAF5 !important; }
+.chat-header strong, .chat-bubble.bot, .chat-input-row textarea { color: #102A43 !important; }
+.chat-bubble.bot, .chat-input-row textarea { background: #FFFFFF !important; border-color: #DCEAF5 !important; }
+.chat-bubble.user, .chat-fab, .chat-input-row button { background: #075FD8 !important; color: #FFFFFF !important; }
+.chat-fab:hover { background: #064FB5 !important; }
+
+/* Tailwind arbitrary-color utilities used by existing pages */
+[class*="bg-[#11151B]"], [class*="bg-[#11151b]"],
+[class*="bg-[#1B212A]"], [class*="bg-[#1b212a]"] {
+  background-color: #FFFFFF !important;
+}
+[class*="text-[#F5F0E7]"], [class*="text-[#f5f0e7]"],
+[class*="text-[#D1D1D1]"], [class*="text-[#d1d1d1]"],
+[class*="text-[#A8A8A8]"], [class*="text-[#a8a8a8]"],
+[class*="text-[#C8C8C8]"], [class*="text-[#c8c8c8]"] {
+  color: #294B6B !important;
+}
+[class*="text-[#C6A66B]"], [class*="text-[#c6a66b]"] { color: #075FD8 !important; }
+[class*="bg-[#C6A66B]"], [class*="bg-[#c6a66b]"] { background-color: #075FD8 !important; color: #FFFFFF !important; }
+[class*="border-[#C6A66B]"], [class*="border-[#c6a66b]"] { border-color: rgba(7,95,216,.25) !important; }
+[class*="border-white/10"] { border-color: #DCEAF5 !important; }
+[class*="bg-white/[0.02]"] { background-color: rgba(91,141,184,.05) !important; }
+
+/* Admin customer management page */
+.customers-page { background: #FFFFFF !important; color: #102A43 !important; }
+.customers-page .upgrades-header h1 { color: #102A43 !important; }
+.customers-page .upgrades-header p, .customers-page .upgrades-back { color: #52677D !important; }
+.customers-page .upgrades-refresh, .customers-page .customer-row,
+.customers-page .customers-search, .customers-page .customers-filters button {
+  background: #FFFFFF !important; color: #294B6B !important; border-color: #DCEAF5 !important;
+}
+.customers-page .admin-eyebrow, .customers-page .upgrades-back:hover,
+.customers-page .customer-row-icon, .customers-page .customer-plan.pro { color: #075FD8 !important; }
+.customers-page .customer-row-info h3 { color: #102A43 !important; }
+.customers-page .customer-row-info span { color: #52677D !important; }
+.customers-page .customer-row-icon { background: #DCEAF5 !important; }
+.customers-page .customers-filters button.active { background: #075FD8 !important; color: #FFFFFF !important; border-color: #075FD8 !important; }
+
+/* Status colors remain distinct for success, warning and errors. */
+
+
+/* Site-wide light surfaces and readable form controls */
+:root { color-scheme: light; }
+body, main, section { color: #102A43; }
+input, select, textarea { color: #102A43; }
+input::placeholder, textarea::placeholder { color: #8298AC; }
+input:focus, select:focus, textarea:focus { border-color: #075FD8; outline-color: rgba(7,95,216,.25); }
+.dashboard-page, .admin-page, .auth-page { background-color: #FFFFFF; }
+.dashboard-page [class*="card"], .admin-page [class*="card"], .admin-page [class*="section"], .dashboard-page [class*="panel"] { border-color: #DCEAF5; }
+.dashboard-sidebar { background: #075FD8 !important; color: #FFFFFF !important; }
+.dashboard-sidebar a, .dashboard-sidebar button { color: #FFFFFF !important; }
+.dashboard-sidebar a:hover, .dashboard-sidebar a.active { background: rgba(220,234,245,.2) !important; }
+.customers-page .upgrades-summary, .customers-page .upgrades-section, .customers-page .customer-row { background: #FFFFFF !important; border-color: #DCEAF5 !important; color: #102A43 !important; }
+.customers-page .upgrades-summary strong, .customers-page .customer-row-info h3 { color: #102A43 !important; }
+.customers-page .customers-search input { color: #102A43 !important; }
+
+/* Override legacy inline colors used by existing TSX pages without editing page logic */
+[style*="color: rgb(198, 166, 107)"],
+[style*="color: rgb(198,166,107)"] { color: #075FD8 !important; }
+[style*="background: rgb(198, 166, 107)"],
+[style*="background-color: rgb(198, 166, 107)"],
+[style*="background: rgb(198,166,107)"],
+[style*="background-color: rgb(198,166,107)"] { background: #075FD8 !important; background-color: #075FD8 !important; color: #FFFFFF !important; }
+[style*="border-color: rgb(198, 166, 107)"],
+[style*="border-color: rgb(198,166,107)"] { border-color: #5B8DB8 !important; }
+[style*="background: rgb(17, 21, 27)"], [style*="background-color: rgb(17, 21, 27)"],
+[style*="background: rgb(27, 33, 42)"], [style*="background-color: rgb(27, 33, 42)"],
+[style*="background: rgb(35, 43, 53)"], [style*="background-color: rgb(35, 43, 53)"] {
+  background: #FFFFFF !important;
+  background-color: #FFFFFF !important;
+}
+[style*="color: rgb(245, 240, 231)"], [style*="color: rgb(245,240,231)"],
+[style*="color: rgb(209, 209, 209)"], [style*="color: rgb(209,209,209)"] { color: #102A43 !important; }
+[style*="color: rgb(168, 168, 168)"], [style*="color: rgb(168,168,168)"] { color: #52677D !important; }
+.text-amber-400 { color: #075FD8 !important; }
+.bg-amber-500 { background-color: #075FD8 !important; color: #FFFFFF !important; }
+.border-amber-500 { border-color: #5B8DB8 !important; }

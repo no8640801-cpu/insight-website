@@ -55,7 +55,15 @@ export default function LoginPage() {
       if (isAdmin) {
         router.replace("/admin");
       } else {
-        router.replace("/dashboard");
+        const { data: expertAccount, error: expertAccountError } = await supabase
+          .from("expert_accounts")
+          .select("user_id")
+          .eq("user_id", data.user.id)
+          .maybeSingle();
+
+        router.replace(
+          !expertAccountError && expertAccount ? "/expert" : "/dashboard"
+        );
       }
 
       router.refresh();

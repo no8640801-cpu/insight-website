@@ -1,0 +1,151 @@
+.expertAdminPage {
+  min-height: 100vh;
+  padding: 52px 5%;
+}
+.pageHeader {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 32px;
+}
+.backLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 24px;
+  color: #52677d;
+  font-size: 13px;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+.backLink:hover { color: #075fd8; }
+.pageHeader h1 {
+  margin: 0 0 9px;
+  color: #102a43;
+  font-family: Georgia, serif;
+  font-size: clamp(30px, 4vw, 42px);
+  font-weight: 500;
+}
+.pageHeader p {
+  max-width: 680px;
+  margin: 0;
+  color: #52677d;
+  font-size: 14px;
+  line-height: 1.7;
+}
+.headerCount {
+  display: flex;
+  flex-direction: column;
+  min-width: 155px;
+  padding: 17px 21px;
+  border: 1px solid #dceaf5;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #fff, #f4f8fc);
+}
+.headerCount strong { color: #075fd8; font-size: 27px; line-height: 1.1; }
+.headerCount span { margin-top: 5px; color: #52677d; font-size: 11px; }
+.content { display: grid; gap: 22px; }
+.panel {
+  padding: 25px;
+  border: 1px solid #dceaf5;
+  border-radius: 15px;
+  background: #fff;
+  box-shadow: 0 10px 28px rgba(16, 42, 67, 0.055);
+}
+.panelHeading {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  margin-bottom: 22px;
+}
+.panelIcon {
+  display: grid;
+  width: 42px;
+  height: 42px;
+  flex: 0 0 auto;
+  place-items: center;
+  border: 1px solid rgba(7, 95, 216, 0.15);
+  border-radius: 11px;
+  background: rgba(7, 95, 216, 0.08);
+  color: #075fd8;
+}
+.panelHeading h2 { margin: 0; color: #102a43; font-size: 17px; font-weight: 650; }
+.panelHeading p { margin: 5px 0 0; color: #71869a; font-size: 12px; line-height: 1.6; }
+.formGrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.field { display: flex; min-width: 0; flex-direction: column; gap: 7px; color: #294b6b; font-size: 12px; font-weight: 600; }
+.field em { color: #8298ac; font-size: 10px; font-style: normal; font-weight: 400; }
+.field input {
+  width: 100%;
+  min-height: 43px;
+  padding: 11px 12px;
+  border: 1px solid #d4e2ef;
+  border-radius: 7px;
+  outline: none;
+  background: #fff;
+  color: #102a43;
+  font: inherit;
+  font-weight: 400;
+}
+.field input:focus { border-color: #075fd8; box-shadow: 0 0 0 3px rgba(7, 95, 216, 0.08); }
+.field input::placeholder { color: #91a4b6; }
+.field small { color: #71869a; font-size: 10px; font-weight: 400; line-height: 1.5; }
+.fullWidth { grid-column: 1 / -1; }
+.formFooter { display: flex; align-items: center; justify-content: space-between; gap: 18px; margin-top: 19px; padding-top: 18px; border-top: 1px solid #e6eff6; }
+.formFooter p { max-width: 620px; margin: 0; color: #71869a; font-size: 11px; line-height: 1.6; }
+.submitButton {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 43px;
+  padding: 0 16px;
+  border: 1px solid #075fd8;
+  border-radius: 7px;
+  background: #075fd8;
+  color: #fff;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 650;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+.submitButton:hover:not(:disabled) { border-color: #064eaf; background: #064eaf; }
+.submitButton:disabled { opacity: 0.55; cursor: not-allowed; }
+.notice { padding: 13px 16px; border: 1px solid #dceaf5; border-radius: 9px; background: #f4f8fc; color: #294b6b; font-size: 12px; line-height: 1.6; }
+.error { border-color: #f0cccc; background: #fff7f7; color: #a83232; }
+.success { border-color: #cce8d4; background: #f2fbf5; color: #267342; }
+.tableWrap { overflow-x: auto; }
+.table { width: 100%; border-collapse: collapse; text-align: left; }
+.table th { padding: 12px 14px; border-bottom: 1px solid #dceaf5; color: #71869a; font-size: 10px; font-weight: 700; letter-spacing: 0.6px; text-transform: uppercase; white-space: nowrap; }
+.table td { padding: 14px; border-bottom: 1px solid #edf3f8; color: #52677d; font-size: 12px; vertical-align: middle; }
+.table tbody tr:last-child td { border-bottom: 0; }
+.expertName { display: flex; align-items: center; gap: 10px; min-width: 200px; }
+.expertName > span { display: grid; width: 34px; height: 34px; flex: 0 0 auto; place-items: center; border-radius: 50%; background: #eaf3fa; color: #075fd8; font-family: Georgia, serif; font-size: 15px; }
+.expertName div { display: grid; gap: 4px; }
+.expertName strong { color: #102a43; font-size: 12px; }
+.expertName small { color: #71869a; font-size: 10px; line-height: 1.4; }
+.status { display: inline-flex; padding: 5px 8px; border: 1px solid transparent; border-radius: 30px; font-size: 10px; font-weight: 650; white-space: nowrap; }
+.active { border-color: #cce8d4; background: #f2fbf5; color: #267342; }
+.inactive { border-color: #dce3e9; background: #f4f7f9; color: #71869a; }
+.actions { display: flex; flex-wrap: wrap; gap: 7px; min-width: 190px; }
+.actions button { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 7px 9px; border: 1px solid #d4e2ef; border-radius: 6px; background: #fff; color: #075fd8; font: inherit; font-size: 10px; cursor: pointer; white-space: nowrap; }
+.actions button:hover:not(:disabled) { border-color: #075fd8; background: #f4f8fc; }
+.actions button:disabled { opacity: 0.55; cursor: wait; }
+.emptyState { display: grid; justify-items: center; gap: 7px; padding: 38px 16px; border: 1px dashed #d4e2ef; border-radius: 10px; color: #71869a; text-align: center; }
+.emptyState svg { margin-bottom: 5px; color: #5b8db8; }
+.emptyState strong { color: #294b6b; font-size: 13px; }
+.emptyState span { font-size: 11px; }
+.spin { animation: spin 0.8s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+@media (max-width: 760px) {
+  .expertAdminPage { padding: 32px 18px; }
+  .pageHeader { align-items: flex-start; flex-direction: column; }
+  .headerCount { min-width: 0; }
+  .panel { padding: 19px 15px; }
+  .formGrid { grid-template-columns: 1fr; }
+  .fullWidth { grid-column: auto; }
+  .formFooter { align-items: stretch; flex-direction: column; }
+  .submitButton { align-self: flex-start; }
+}

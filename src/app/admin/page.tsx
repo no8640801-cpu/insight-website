@@ -1,4 +1,5 @@
 
+import Link from "next/link";
 import { redirect } from "next/navigation";
 import {
   BarChart3,
@@ -6,10 +7,10 @@ import {
   FileText,
   Clock3,
   Crown,
-  ArrowUpRight,
   Activity,
   ShieldCheck,
   MessageSquareQuote,
+  UserRoundCog,
 } from "lucide-react";
 
 import { createClient } from "@/lib/supabase/server";
@@ -296,6 +297,19 @@ export default async function AdminDashboardPage() {
               <a href="/admin/customers" className="admin-quick-link">
                 Manage Customers →
               </a>
+            </div>
+
+            <div className="admin-quick-card">
+              <div className="admin-quick-icon">
+                <UserRoundCog size={22} />
+              </div>
+
+              <h3>Expert Management</h3>
+              <p>Create expert sign-in accounts and manage their client-directory visibility and booking status.</p>
+
+              <Link href="/admin/experts" className="admin-quick-link">
+                Manage Expert Accounts →
+              </Link>
             </div>
 
             

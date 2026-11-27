@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { HOUR_MS } from "@/lib/expert-time";
+import { createAdminClient } from "@/lib/supabase/admin";
 import {
   authorizeProUser,
   getBookingBase,
@@ -57,6 +58,16 @@ export async function POST(
     );
   }
 
+  let adminClient;
+  try {
+    adminClient = createAdminClient();
+  } catch {
+    return NextResponse.json(
+      { error: "Expert booking setup is incomplete. Configure the server-side Supabase service key first." },
+      { status: 503 }
+    );
+  }
+
   const base = getBookingBase();
   if (!base) return notConfigured();
 
@@ -89,11 +100,12 @@ export async function POST(
       throw new Error("Unexpected response from the cancel workflow.");
     }
 
-    await supabase
+    const { error: updateError } = await adminClient
       .from("expert_bookings")
       .update({ status: "cancelled", cancelled_at: new Date().toISOString() })
       .eq("id", booking.id)
       .eq("user_id", user.id);
+    if (updateError) throw updateError;
 
     return NextResponse.json({ cancelled: true });
   } catch (error) {

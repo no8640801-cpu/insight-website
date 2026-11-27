@@ -1,3 +1,4 @@
+
 import { connection } from "next/server";
 import PlanUpgradeCard from "./PlanUpgradeCard";
 import Link from "next/link";
@@ -20,6 +21,8 @@ import {
   Eye,
   MessageSquareQuote,
   Users,
+  Rocket,
+  Database,
 } from "lucide-react";
 
 import { createClient } from "@/lib/supabase/server";
@@ -47,7 +50,8 @@ const analysisLabels: Record<string, string> = {
   consultation: "Consultation",
   custom_reports: "Custom Reports",
   data_analysis: "Business Analysis",
-  competitors_analysis_and_market_research: "Competitors Analysis & Market Research",
+  competitors_analysis_and_market_research:
+    "Competitors Analysis & Market Research",
   action_plan: "Action Plan",
 };
 
@@ -86,6 +90,16 @@ export default async function DashboardPage() {
   if (!user) {
     redirect("/login");
   }
+
+  const { data: expertAccount, error: expertAccountError } = await supabase
+    .from("expert_accounts")
+    .select("user_id")
+    .eq("user_id", user.id)
+    .maybeSingle();
+  if (!expertAccountError && expertAccount) redirect("/expert");
+
+  const { data: isAdmin } = await supabase.rpc("is_admin");
+  if (isAdmin) redirect("/admin");
 
   // Get customer profile
   const { data: profile } = await supabase
@@ -185,6 +199,24 @@ export default async function DashboardPage() {
         >
           <Plus size={17} />
           New Analysis
+        </Link>
+
+        {/* Startup Consultant */}
+        <Link
+          href="/dashboard/startup-consultant"
+          className="sidebar-link"
+        >
+          <Rocket size={17} />
+          Startup Consultant
+        </Link>
+
+        {/* Independent Data Advisor */}
+        <Link
+          href="/dashboard/data-advisor"
+          className="sidebar-link"
+        >
+          <Database size={17} />
+          Data Advisor
         </Link>
 
         {/* Customer Reviews */}
@@ -290,6 +322,35 @@ export default async function DashboardPage() {
           currentPlan={currentPlan}
           hasPendingRequest={hasPendingRequest}
         />
+
+        {/* Startup Consultant Promotion */}
+        <section className="startupConsultantPromo">
+          <div className="startupConsultantPromoIcon">
+            <Rocket size={25} />
+          </div>
+
+          <div className="startupConsultantPromoContent">
+            <span className="startupConsultantPromoEyebrow">
+              STARTUP CONSULTANT
+            </span>
+
+            <h2>Do you have a startup idea?</h2>
+
+            <p>
+              Let&apos;s discuss it. Get guidance, develop your
+              business idea, and turn it into a complete
+              business plan.
+            </p>
+
+            <Link
+              href="/dashboard/startup-consultant"
+              className="startupConsultantPromoButton"
+            >
+              Let&apos;s Discuss
+              <ArrowUpRight size={16} />
+            </Link>
+          </div>
+        </section>
 
         {/* Statistics */}
         <div className="dashboard-stats">
@@ -493,6 +554,20 @@ export default async function DashboardPage() {
               <div>
                 <h4>Analysis History</h4>
                 <p>Explore your previous analysis requests.</p>
+              </div>
+            </Link>
+
+            <Link
+              href="/dashboard/data-advisor"
+              className="quick-action-card data-advisor-quick-card"
+            >
+              <div className="card-icon">
+                <Database size={22} />
+              </div>
+
+              <div>
+                <h4>Data Advisor</h4>
+                <p>Upload reports and ask focused questions about your data.</p>
               </div>
             </Link>
           </div>

@@ -3,7 +3,7 @@ import { redirect } from "next/navigation";
 import { connection } from "next/server";
 import { ArrowLeft, ArrowRight, BarChart3, Users } from "lucide-react";
 import { createClient } from "@/lib/supabase/server";
-import { EXPERTS, getInitials } from "@/lib/experts";
+import { listActiveExperts, getInitials } from "@/lib/expert-directory";
 import MyBookings from "./MyBookings";
 
 export const instant = false;
@@ -26,6 +26,8 @@ export default async function ExpertsPage() {
 
   // Analysis Experts are a Pro feature
   if (planData?.plan !== "pro") redirect("/upgrade");
+
+  const { experts } = await listActiveExperts(supabase);
 
   const { data: bookings } = await supabase
     .from("expert_bookings")
@@ -64,7 +66,7 @@ export default async function ExpertsPage() {
         </div>
 
         <div className="experts-grid">
-          {EXPERTS.map((expert) => {
+          {experts.map((expert) => {
             const card = (
               <>
                 <div className="expert-avatar">{getInitials(expert.name)}</div>
@@ -104,13 +106,20 @@ export default async function ExpertsPage() {
               </div>
             );
           })}
+          {experts.length === 0 && (
+            <div className="empty-state">
+              <Users size={28} />
+              <h3>No experts available yet</h3>
+              <p>New experts will appear here as soon as they are added by an administrator.</p>
+            </div>
+          )}
         </div>
 
         <section className="expert-section">
           <h2>
             <Users size={18} /> My Bookings
           </h2>
-          <MyBookings bookings={bookings ?? []} serverNow={Date.now()} />
+          <MyBookings bookings={bookings ?? []} serverNow={new Date().getTime()} />
         </section>
       </div>
     </main>

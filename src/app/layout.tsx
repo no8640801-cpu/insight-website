@@ -1,6 +1,7 @@
 
 import type { Metadata } from "next";
 import "./globals.css";
+import "./insight-theme.css";
 import ChatWidget from "./components/ChatWidget";
 
 export const metadata: Metadata = {

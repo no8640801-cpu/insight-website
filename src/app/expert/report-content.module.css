@@ -1,0 +1,7 @@
+.object { display: grid; gap: 16px; }
+.field { padding: 16px; border: 1px solid #e2ebf3; border-radius: 9px; background: #fff; }
+.field h3 { margin: 0 0 9px; color: #075fd8; font-size: 12px; font-weight: 700; }
+.paragraph { margin: 0; color: #294b6b; font-size: 13px; line-height: 1.8; white-space: pre-wrap; overflow-wrap: anywhere; }
+.list { display: grid; gap: 11px; margin: 0; padding-left: 21px; color: #294b6b; }
+.list li { padding-left: 4px; }
+.muted { margin: 0; color: #71869a; font-size: 12px; }

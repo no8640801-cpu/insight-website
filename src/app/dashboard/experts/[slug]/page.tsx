@@ -3,7 +3,7 @@ import { notFound, redirect } from "next/navigation";
 import { connection } from "next/server";
 import { ArrowLeft, BarChart3 } from "lucide-react";
 import { createClient } from "@/lib/supabase/server";
-import { getExpert, getInitials } from "@/lib/experts";
+import { getActiveExpert, getInitials } from "@/lib/expert-directory";
 import ExpertBooking from "../ExpertBooking";
 
 export const instant = false;
@@ -16,15 +16,15 @@ export default async function ExpertSchedulePage({
   await connection();
   const { slug } = await params;
 
-  const expert = getExpert(slug);
-  if (!expert || !expert.bookable) notFound();
-
   const supabase = await createClient();
   const {
     data: { user },
   } = await supabase.auth.getUser();
 
   if (!user) redirect("/login");
+
+  const { expert } = await getActiveExpert(supabase, slug);
+  if (!expert || !expert.bookable) notFound();
 
   const { data: planData } = await supabase
     .from("account_plans")

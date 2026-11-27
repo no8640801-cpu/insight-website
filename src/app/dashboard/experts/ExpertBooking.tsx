@@ -10,7 +10,7 @@ import {
   Clock,
   Loader2,
 } from "lucide-react";
-import { SERVICES } from "@/lib/experts";
+import { SERVICES } from "@/lib/expert-directory";
 
 type Slot = { time: string; available: boolean };
 type DayStatus = "free" | "partial" | "busy" | "off" | "closed";
@@ -105,7 +105,10 @@ export default function ExpertBooking({ expertSlug, expertName, jobs }: Props) {
   }, [expertSlug]);
 
   useEffect(() => {
-    loadAvailability();
+    const timer = window.setTimeout(() => {
+      void loadAvailability();
+    }, 0);
+    return () => window.clearTimeout(timer);
   }, [loadAvailability]);
 
   const dayMap = useMemo(
