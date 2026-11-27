@@ -363,8 +363,9 @@ export async function POST(request: Request) {
           });
 
           if (!response.ok) {
+            const upstreamBody = (await response.text().catch(() => "")).slice(0, 300);
             throw new Error(
-              `Webhook returned HTTP ${response.status} for: ${group.analysisTypes.join(", ")}`
+              `Webhook returned HTTP ${response.status} for: ${group.analysisTypes.join(", ")}${upstreamBody ? ` - ${upstreamBody}` : ""}`
             );
           }
 
@@ -402,7 +403,7 @@ export async function POST(request: Request) {
             partial_failure: true,
             job_id: job.id,
             error:
-              "Some analysis workflows could not be started. Your request has been saved for review.",
+              `Some analysis workflows could not be started. Your request has been saved for review. (${failedWebhooks.join(" | ")})`,
           },
           { status: 502 }
         );
