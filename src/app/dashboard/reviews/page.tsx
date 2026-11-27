@@ -58,8 +58,7 @@ export default async function CustomerReviewsPage({ searchParams }: { searchPara
       .from("analysis_reports")
       .select("job_id, report_status, pdf_storage_path")
       .eq("user_id", user.id)
-      .in("job_id", jobIds)
-      .eq("report_status", "finalized");
+      .in("job_id", jobIds);
 
     const reportByJob = new Map((reports ?? []).map((report) => [report.job_id, report]));
 

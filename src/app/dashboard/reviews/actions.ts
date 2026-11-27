@@ -48,7 +48,6 @@ export async function submitReview(formData: FormData) {
   if (
     reportError ||
     !report ||
-    report.report_status !== "finalized" ||
     !report.pdf_storage_path
   ) {
     redirect("/dashboard/reviews?error=not-eligible");

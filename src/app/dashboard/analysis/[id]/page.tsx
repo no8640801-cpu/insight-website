@@ -317,8 +317,6 @@ export default async function ReportDetailsPage({
     (file): file is DownloadablePdf => file !== null
   );
 
-  const isFinalized = typedReport.report_status === "finalized";
-
   const { data: existingReview } = await supabase
     .from("customer_reviews")
     .select("id, status")
@@ -327,7 +325,7 @@ export default async function ReportDetailsPage({
     .maybeSingle();
 
   const canSubmitReview = Boolean(
-    downloadablePdfs.length > 0 && isFinalized && !existingReview
+    downloadablePdfs.length > 0 && !existingReview
   );
 
   return (
@@ -384,7 +382,7 @@ export default async function ReportDetailsPage({
             </span>
 
             <span className="rounded-full border border-[#C6A66B]/20 bg-[#C6A66B]/10 px-3 py-1 text-xs text-[#C6A66B]">
-              {formatLabel(typedReport.report_status)}
+              Ready
             </span>
           </div>
 
@@ -457,21 +455,14 @@ export default async function ReportDetailsPage({
                     </div>
                   </div>
 
-                  {isFinalized ? (
-                    <a
-                      href={pdf.url}
-                      download={pdf.filename}
-                      className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#C6A66B] px-5 py-3 text-sm font-semibold text-[#11151B] transition hover:bg-[#d8bb83]"
-                    >
-                      <Download size={17} />
-                      Download PDF
-                    </a>
-                  ) : (
-                    <span className="inline-flex items-center gap-2 rounded-xl border border-white/10 px-4 py-2.5 text-xs text-[#A8A8A8]">
-                      <ShieldCheck size={15} />
-                      Not finalized yet
-                    </span>
-                  )}
+                  <a
+                    href={pdf.url}
+                    download={pdf.filename}
+                    className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#C6A66B] px-5 py-3 text-sm font-semibold text-[#11151B] transition hover:bg-[#d8bb83]"
+                  >
+                    <Download size={17} />
+                    Download PDF
+                  </a>
                 </div>
               ))}
             </div>
@@ -481,12 +472,6 @@ export default async function ReportDetailsPage({
             </p>
           )}
 
-          {!isFinalized && downloadablePdfs.length > 0 && (
-            <p className="mt-4 text-xs text-[#A8A8A8]">
-              Your PDF files are saved, but downloads will become available
-              after the report is finalized.
-            </p>
-          )}
         </section>
 
         {typedReport.summary && (
@@ -522,21 +507,6 @@ export default async function ReportDetailsPage({
           <ContentRenderer value={typedReport.report_content} />
         </section>
 
-        {typedReport.report_status !== "finalized" && (
-          <div className="rounded-2xl border border-amber-500/20 bg-amber-500/5 p-5">
-            <p className="text-sm font-semibold text-amber-400">
-              Your report is not finalized yet.
-            </p>
-
-            <p className="mt-2 text-sm leading-6 text-[#A8A8A8]">
-              {typedReport.report_status === "awaiting_review"
-                ? "Your report is waiting for expert review."
-                : typedReport.report_status === "awaiting_customer_approval"
-                  ? "Your report is waiting for your confirmation."
-                  : "The final PDF will become available when the report is finalized."}
-            </p>
-          </div>
-        )}
       </div>
     </main>
   );

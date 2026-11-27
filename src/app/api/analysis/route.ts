@@ -5,7 +5,8 @@ import { createClient } from "@/lib/supabase/server";
 const BUCKET_NAME = "analysis-files";
 const MAX_FILE_SIZE = 20 * 1024 * 1024;
 const MAX_FILES = 10;
-const SIGNED_URL_EXPIRY = 60 * 60;
+// 24 hours, so n8n can still download the file if the workflow is queued or re-run.
+const SIGNED_URL_EXPIRY = 24 * 60 * 60;
 
 const ALLOWED_ANALYSES = [
   "data_analysis",
@@ -312,6 +313,8 @@ export async function POST(request: Request) {
             mime_type: file.mime_type,
             size_bytes: file.size_bytes,
             download_url: data.signedUrl,
+            storage_bucket: BUCKET_NAME,
+            storage_path: file.storage_path,
           };
         })
       );
@@ -347,6 +350,13 @@ export async function POST(request: Request) {
 
               instructions,
               files: filesForN8n,
+
+              // Convenience fields so the n8n download node never receives an undefined URL.
+              // Branch on has_files before the download node when no file was attached.
+              has_files: filesForN8n.length > 0,
+              files_count: filesForN8n.length,
+              download_url: filesForN8n[0]?.download_url ?? null,
+              filename: filesForN8n[0]?.filename ?? null,
             }),
             cache: "no-store",
             signal: AbortSignal.timeout(20000),

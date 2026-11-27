@@ -101,7 +101,7 @@ export default async function ExpertReportPage({
   }
 
   let downloadablePdfs: DownloadablePdf[] = [];
-  if (report && pdfRows.length > 0 && report.report_status === "finalized") {
+  if (report && pdfRows.length > 0) {
     try {
       const adminClient = createAdminClient();
       const signed = await Promise.all(pdfRows.map(async (file) => {
