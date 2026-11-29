@@ -7,7 +7,6 @@ import {
   FileText,
   ShieldCheck,
 } from "lucide-react";
-import type { ReactNode } from "react";
 
 import { createClient } from "@/lib/supabase/server";
 
@@ -82,83 +81,6 @@ function getPdfName(file: PdfFile) {
   }
 
   return "Analysis Report";
-}
-
-function ContentRenderer({ value }: { value: unknown }): ReactNode {
-  if (value === null || value === undefined) {
-    return null;
-  }
-
-  if (typeof value === "string" || typeof value === "number") {
-    return (
-      <p className="whitespace-pre-wrap text-sm leading-7 text-[#D1D1D1]">
-        {String(value)}
-      </p>
-    );
-  }
-
-  if (typeof value === "boolean") {
-    return <p className="text-sm text-[#D1D1D1]">{value ? "Yes" : "No"}</p>;
-  }
-
-  if (Array.isArray(value)) {
-    if (value.length === 0) {
-      return <p className="text-sm text-[#A8A8A8]">No content available.</p>;
-    }
-
-    const isSimpleList = value.every(
-      (item) =>
-        typeof item === "string" ||
-        typeof item === "number" ||
-        typeof item === "boolean"
-    );
-
-    if (isSimpleList) {
-      return (
-        <ul className="list-disc space-y-2 pl-5 text-sm leading-7 text-[#D1D1D1]">
-          {value.map((item, index) => (
-            <li key={index}>{String(item)}</li>
-          ))}
-        </ul>
-      );
-    }
-
-    return (
-      <div className="space-y-4">
-        {value.map((item, index) => (
-          <div
-            key={index}
-            className="rounded-xl border border-white/10 bg-[#11151B] p-4"
-          >
-            <ContentRenderer value={item} />
-          </div>
-        ))}
-      </div>
-    );
-  }
-
-  if (typeof value === "object") {
-    const entries = Object.entries(value as Record<string, unknown>);
-
-    if (entries.length === 0) {
-      return <p className="text-sm text-[#A8A8A8]">No content available.</p>;
-    }
-
-    return (
-      <div className="space-y-5">
-        {entries.map(([key, item]) => (
-          <section key={key} className="space-y-2">
-            <h3 className="text-sm font-semibold text-[#C6A66B]">
-              {formatLabel(key)}
-            </h3>
-            <ContentRenderer value={item} />
-          </section>
-        ))}
-      </div>
-    );
-  }
-
-  return null;
 }
 
 export default async function ReportDetailsPage({
@@ -489,24 +411,6 @@ export default async function ReportDetailsPage({
             </p>
           </section>
         )}
-
-        <section className="rounded-2xl border border-white/10 bg-[#1B212A] p-6 sm:p-8">
-          <div className="mb-6 flex items-center gap-3 border-b border-white/10 pb-5">
-            <div className="rounded-xl bg-[#C6A66B]/10 p-2.5 text-[#C6A66B]">
-              <FileText size={21} />
-            </div>
-
-            <div>
-              <h2 className="text-xl font-semibold">Detailed Analysis</h2>
-              <p className="mt-1 text-xs text-[#A8A8A8]">
-                Full analysis results and recommendations
-              </p>
-            </div>
-          </div>
-
-          <ContentRenderer value={typedReport.report_content} />
-        </section>
-
       </div>
     </main>
   );

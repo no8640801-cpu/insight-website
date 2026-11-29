@@ -14,6 +14,7 @@ import {
   FileSpreadsheet,
   FileText,
   Globe2,
+  Languages,
   Loader2,
   Paperclip,
   ShieldCheck,
@@ -45,6 +46,21 @@ const analysisOptions = [
   },
 ];
 
+const languageOptions = [
+  {
+    id: "en",
+    title: "English Report",
+    description: "Receive your report written in English.",
+  },
+  {
+    id: "ar",
+    title: "التقرير بالعربية (Arabic Report)",
+    description: "Receive your report written in Arabic.",
+  },
+] as const;
+
+type ReportLanguage = (typeof languageOptions)[number]["id"];
+
 const MAX_FILE_SIZE = 20 * 1024 * 1024;
 
 const ALLOWED_EXTENSIONS = [".csv", ".xls", ".xlsx"];
@@ -55,6 +71,7 @@ export default function NewAnalysisPage() {
   const [selectedAnalyses, setSelectedAnalyses] = useState<string[]>([]);
   const [instructions, setInstructions] = useState("");
   const [files, setFiles] = useState<File[]>([]);
+  const [reportLanguage, setReportLanguage] = useState<ReportLanguage>("en");
 
   const [plan, setPlan] = useState<"standard" | "pro">("standard");
   const [loadingPlan, setLoadingPlan] = useState(true);
@@ -199,6 +216,7 @@ export default function NewAnalysisPage() {
       );
 
       formData.append("instructions", instructions.trim());
+      formData.append("report_language", reportLanguage);
 
       files.forEach((file) => {
         formData.append("files", file);
@@ -419,7 +437,46 @@ export default function NewAnalysisPage() {
         <section className="analysis-section">
           <div className="analysis-section-heading">
             <div>
-              <span className="analysis-step">03 / INSTRUCTIONS</span>
+              <span className="analysis-step">03 / REPORT LANGUAGE</span>
+              <h2>Choose your report language</h2>
+              <p>This applies to every analysis you selected.</p>
+            </div>
+          </div>
+
+          <div className="analysis-options-grid">
+            {languageOptions.map((option) => {
+              const selected = reportLanguage === option.id;
+
+              return (
+                <button
+                  type="button"
+                  key={option.id}
+                  className={`analysis-option ${selected ? "selected" : ""}`}
+                  onClick={() => setReportLanguage(option.id)}
+                  aria-pressed={selected}
+                >
+                  <span className="analysis-option-icon">
+                    <Languages size={21} />
+                  </span>
+
+                  <span className="analysis-option-copy">
+                    <strong>{option.title}</strong>
+                    <small>{option.description}</small>
+                  </span>
+
+                  <span className="analysis-checkbox">
+                    {selected && <Check size={15} />}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+        </section>
+
+        <section className="analysis-section">
+          <div className="analysis-section-heading">
+            <div>
+              <span className="analysis-step">04 / INSTRUCTIONS</span>
               <h2>Tell us what you need</h2>
               <p>
                 Describe your goals, questions and any specific
@@ -518,6 +575,10 @@ export default function NewAnalysisPage() {
             <p><strong>Plan:</strong> {plan.toUpperCase()}</p>
             <p><strong>Analysis:</strong> {selectedNames.join(", ")}</p>
             <p><strong>Files:</strong> {files.length}</p>
+            <p>
+              <strong>Report language:</strong>{" "}
+              {reportLanguage === "ar" ? "Arabic" : "English"}
+            </p>
 
             <div className="analysis-review-instructions">
               <strong>Your instructions</strong>

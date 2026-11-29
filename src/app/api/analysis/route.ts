@@ -16,6 +16,11 @@ const ALLOWED_ANALYSES = [
 
 const ALLOWED_EXTENSIONS = [".csv", ".xls", ".xlsx"];
 
+const REPORT_LANGUAGES: Record<string, string> = {
+  en: "English",
+  ar: "Arabic",
+};
+
 type WebhookGroup = {
   url: string;
   analysisTypes: string[];
@@ -81,6 +86,19 @@ export async function POST(request: Request) {
         { status: 400 }
       );
     }
+
+    const reportLanguage = String(
+      formData.get("report_language") || "en"
+    ).trim();
+
+    if (!Object.hasOwn(REPORT_LANGUAGES, reportLanguage)) {
+      return NextResponse.json(
+        { error: "Please choose English or Arabic for the report." },
+        { status: 400 }
+      );
+    }
+
+    const reportLanguageName = REPORT_LANGUAGES[reportLanguage];
 
     if (!instructions || instructions.length > 10000) {
       return NextResponse.json(
@@ -348,7 +366,12 @@ export async function POST(request: Request) {
                   ? group.analysisTypes[0]
                   : null,
 
-              instructions,
+              // Customer's own text, followed by an explicit language directive
+              // so the workflow writes the report in the chosen language even if
+              // it does not read report_language.
+              instructions: `${instructions}\n\nWrite the entire report in ${reportLanguageName}.`,
+              report_language: reportLanguage,
+              report_language_name: reportLanguageName,
               files: filesForN8n,
 
               // Convenience fields so the n8n download node never receives an undefined URL.
