@@ -36,7 +36,7 @@
 }
 
 .logoName { font-size: 19px; font-weight: 700; letter-spacing: 2px; }
-.logoSubtitle { margin-top: 4px; color: #52677d; font-size: 9px; letter-spacing: 2px; }
+.logoSubtitle { margin-top: 4px; color: #52677d; font-size: 11px; letter-spacing: 1.6px; }
 .sidebarLabel { margin: 0 0 18px; padding-left: 12px; color: #6b7f92; font-size: 9px; letter-spacing: 2px; }
 
 .sidebarLink {
@@ -115,3 +115,151 @@
   .card { height: calc(100vh - 300px); min-height: 470px; }
   .message { max-width: 94%; }
 }
+
+/* >>> dark-mode (generated, do not edit) */
+:global(html[data-theme="dark"]) .page {
+  background: #112136 !important;
+  color: #E8F0F8 !important;
+}
+
+:global(html[data-theme="dark"]) .sidebar {
+  background: #0F2033 !important;
+  border-right: 1px solid rgba(91, 141, 184, 0.30) !important;
+}
+
+:global(html[data-theme="dark"]) .logo {
+  color: #E8F0F8 !important;
+}
+
+:global(html[data-theme="dark"]) .logoSubtitle {
+  color: #C9D8E8 !important;
+}
+
+:global(html[data-theme="dark"]) .sidebarLabel {
+  color: #9DB2C8 !important;
+}
+
+:global(html[data-theme="dark"]) .sidebarLink {
+  color: #C9D8E8 !important;
+}
+
+:global(html[data-theme="dark"]) .sidebarLink:hover,
+:global(html[data-theme="dark"]) .sidebarLinkActive {
+  color: #5AA2FF !important;
+}
+
+:global(html[data-theme="dark"]) .sidebarBottom {
+  border-top: 1px solid rgba(91, 141, 184, 0.30) !important;
+}
+
+:global(html[data-theme="dark"]) .topbar {
+  border-bottom: 1px solid rgba(91, 141, 184, 0.30) !important;
+}
+
+:global(html[data-theme="dark"]) .breadcrumb {
+  color: #9DB2C8 !important;
+}
+
+:global(html[data-theme="dark"]) .userEmail {
+  color: #C9D8E8 !important;
+}
+
+:global(html[data-theme="dark"]) .hero {
+  border: 1px solid rgba(91, 141, 184, 0.30) !important;
+  background: radial-gradient(circle at 90% 10%, rgba(7, 95, 216, 0.12), transparent 42%), #112136 !important;
+}
+
+:global(html[data-theme="dark"]) .heroIcon {
+  color: #5AA2FF !important;
+  border: 1px solid rgba(91, 141, 184, 0.30) !important;
+}
+
+:global(html[data-theme="dark"]) .eyebrow {
+  color: #5AA2FF !important;
+}
+
+:global(html[data-theme="dark"]) .heroText {
+  color: #C9D8E8 !important;
+}
+
+:global(html[data-theme="dark"]) .card {
+  background: #112136 !important;
+  border: 1px solid rgba(91, 141, 184, 0.30) !important;
+}
+
+:global(html[data-theme="dark"]) .header {
+  border-bottom: 1px solid rgba(91, 141, 184, 0.30) !important;
+  background: #0F2033 !important;
+}
+
+:global(html[data-theme="dark"]) .avatar {
+  color: #5AA2FF !important;
+}
+
+:global(html[data-theme="dark"]) .header strong {
+  color: #E8F0F8 !important;
+}
+
+:global(html[data-theme="dark"]) .header small {
+  color: #C9D8E8 !important;
+}
+
+:global(html[data-theme="dark"]) .bubble {
+  color: #E8F0F8 !important;
+  border: 1px solid rgba(91, 141, 184, 0.30) !important;
+  background: #112136 !important;
+}
+
+:global(html[data-theme="dark"]) .error .bubble {
+  color: hsl(4, 70%, 66%) !important;
+}
+
+:global(html[data-theme="dark"]) .typing {
+  color: #C9D8E8 !important;
+}
+
+:global(html[data-theme="dark"]) .fileLink {
+  color: #5AA2FF !important;
+  border: 1px solid rgba(91, 141, 184, 0.30) !important;
+  background: #0F2033 !important;
+}
+
+:global(html[data-theme="dark"]) .selectedFiles {
+  border-top: 1px solid rgba(91, 141, 184, 0.30) !important;
+  background: #0F2033 !important;
+}
+
+:global(html[data-theme="dark"]) .selectedFile {
+  color: #C9D8E8 !important;
+  border: 1px solid rgba(91, 141, 184, 0.30) !important;
+  background: #112136 !important;
+}
+
+:global(html[data-theme="dark"]) .removeFile {
+  color: #C9D8E8 !important;
+}
+
+:global(html[data-theme="dark"]) .composer {
+  background: #0F2033 !important;
+}
+
+:global(html[data-theme="dark"]) .textarea {
+  color: #E8F0F8 !important;
+  border: 1px solid rgba(91, 141, 184, 0.30) !important;
+  background: #112136 !important;
+}
+
+:global(html[data-theme="dark"]) .attachButton {
+  color: #C9D8E8 !important;
+}
+
+:global(html[data-theme="dark"]) .attachButton:hover {
+  color: #5AA2FF !important;
+}
+
+@media (max-width: 650px) {
+  :global(html[data-theme="dark"]) .sidebar {
+    border-bottom: 1px solid rgba(91, 141, 184, 0.30) !important;
+  }
+}
+/* <<< dark-mode (generated) */

@@ -506,3 +506,146 @@
     font-size: 10px;
   }
 }
+
+/* >>> dark-mode (generated, do not edit) */
+:global(html[data-theme="dark"]) .promo {
+  border: 1px solid rgba(91, 141, 184, 0.30) !important;
+  background: radial-gradient(
+      circle at 90% 10%,
+      rgba(7, 95, 216, 0.12),
+      transparent 42%
+    ),
+    linear-gradient(120deg, #112136, #0F2033) !important;
+}
+
+:global(html[data-theme="dark"]) .promoIcon {
+  color: #5AA2FF !important;
+  border: 1px solid rgba(91, 141, 184, 0.30) !important;
+}
+
+:global(html[data-theme="dark"]) .promoEyebrow {
+  color: #5AA2FF !important;
+}
+
+:global(html[data-theme="dark"]) .promoContent h2 {
+  color: #E8F0F8 !important;
+}
+
+:global(html[data-theme="dark"]) .promoContent p {
+  color: #C9D8E8 !important;
+}
+
+:global(html[data-theme="dark"]) .intro > span {
+  color: #5AA2FF !important;
+}
+
+:global(html[data-theme="dark"]) .intro h2 {
+  color: #E8F0F8 !important;
+}
+
+:global(html[data-theme="dark"]) .intro p {
+  color: #C9D8E8 !important;
+}
+
+:global(html[data-theme="dark"]) .chatCard {
+  border: 1px solid rgba(91, 141, 184, 0.30) !important;
+  background: #112136 !important;
+}
+
+:global(html[data-theme="dark"]) .chatHeader {
+  border-bottom: 1px solid rgba(91, 141, 184, 0.30) !important;
+  background: #0F2033 !important;
+}
+
+:global(html[data-theme="dark"]) .botIdentity strong {
+  color: #E8F0F8 !important;
+}
+
+:global(html[data-theme="dark"]) .botIdentity span {
+  color: #9DB2C8 !important;
+}
+
+:global(html[data-theme="dark"]) .newChatButton {
+  border: 1px solid rgba(91, 141, 184, 0.30) !important;
+  background: #112136 !important;
+  color: #5AA2FF !important;
+}
+
+:global(html[data-theme="dark"]) .newChatButton:hover:not(:disabled) {
+  background: #0F2033 !important;
+}
+
+:global(html[data-theme="dark"]) .messages {
+  background: #112136 !important;
+}
+
+:global(html[data-theme="dark"]) .botMessage .bubble {
+  border: 1px solid rgba(91, 141, 184, 0.30) !important;
+  background: #0F2033 !important;
+  color: #C9D8E8 !important;
+}
+
+:global(html[data-theme="dark"]) .errorBubble {
+  border: 1px solid hsl(0, 40%, 30%) !important;
+  background: hsl(0, 32%, 17%) !important;
+  color: hsl(0, 54%, 66%) !important;
+}
+
+:global(html[data-theme="dark"]) .typing {
+  border: 1px solid rgba(91, 141, 184, 0.30) !important;
+  background: #0F2033 !important;
+  color: #C9D8E8 !important;
+}
+
+:global(html[data-theme="dark"]) .reportFiles {
+  border: 1px solid rgba(91, 141, 184, 0.30) !important;
+  background: #0F2033 !important;
+}
+
+:global(html[data-theme="dark"]) .reportFiles > strong {
+  color: #E8F0F8 !important;
+}
+
+:global(html[data-theme="dark"]) .reportFile {
+  border: 1px solid rgba(91, 141, 184, 0.30) !important;
+  background: #112136 !important;
+  color: #5AA2FF !important;
+}
+
+:global(html[data-theme="dark"]) .reportFile:hover {
+  background: #0F2033 !important;
+}
+
+:global(html[data-theme="dark"]) .reportFile span {
+  color: #C9D8E8 !important;
+}
+
+:global(html[data-theme="dark"]) .composer {
+  border-top: 1px solid rgba(91, 141, 184, 0.30) !important;
+  background: #0F2033 !important;
+}
+
+:global(html[data-theme="dark"]) .composer textarea {
+  border: 1px solid rgba(91, 141, 184, 0.30) !important;
+  background: #112136 !important;
+  color: #E8F0F8 !important;
+}
+
+:global(html[data-theme="dark"]) .composer textarea::placeholder {
+  color: #9DB2C8 !important;
+}
+
+:global(html[data-theme="dark"]) .loadingScreen {
+  background: radial-gradient(circle at 50% 35%, rgba(7, 95, 216, 0.08), transparent 38%),
+    #112136 !important;
+  color: #E8F0F8 !important;
+}
+
+:global(html[data-theme="dark"]) .loadingSpinner {
+  border: 3px solid rgba(91, 141, 184, 0.30) !important;
+}
+
+:global(html[data-theme="dark"]) .loadingText {
+  color: #C9D8E8 !important;
+}
+/* <<< dark-mode (generated) */

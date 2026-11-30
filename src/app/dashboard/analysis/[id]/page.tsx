@@ -9,6 +9,8 @@ import {
 } from "lucide-react";
 
 import { createClient } from "@/lib/supabase/server";
+import { T } from "@/lib/i18n";
+import { SiteControls } from "@/lib/theme";
 
 export const instant = false;
 
@@ -43,6 +45,7 @@ type Job = {
 
 type DownloadablePdf = {
   name: string;
+  nameAr: string;
   filename: string;
   storage_path: string;
   url: string;
@@ -56,31 +59,39 @@ function formatDate(date: string) {
   }).format(new Date(date));
 }
 
-const SPECIAL_LABELS: Record<string, string> = {
-  data_analysis: "Business Analysis",
-  competitors_analysis_and_market_research:
-    "Competitors Analysis & Market Research",
+const SPECIAL_LABELS: Record<string, { en: string; ar: string }> = {
+  data_analysis: { en: "Business Analysis", ar: "تحليل الأعمال" },
+  competitors_analysis_and_market_research: {
+    en: "Competitors Analysis & Market Research",
+    ar: "تحليل المنافسين وأبحاث السوق",
+  },
+  action_plan: { en: "Action Plan", ar: "خطة العمل" },
 };
 
 function formatLabel(value: string) {
   if (SPECIAL_LABELS[value]) return SPECIAL_LABELS[value];
 
-  return value
+  const label = value
     .replace(/_/g, " ")
     .replace(/\b\w/g, (letter) => letter.toUpperCase());
+
+  return { en: label, ar: label };
 }
 
-function getPdfName(file: PdfFile) {
-  if (file.name) return file.name;
+function getPdfName(file: PdfFile): { en: string; ar: string } {
+  if (file.name) return { en: file.name, ar: file.name };
 
-  if (file.lang === "ar") return "Arabic Report";
-  if (file.lang === "en") return "English Report";
-
-  if (file.filename) {
-    return file.filename.replace(/\.pdf$/i, "").replace(/[-_]/g, " ");
+  if (file.lang === "ar") return { en: "Arabic Report", ar: "التقرير بالعربية" };
+  if (file.lang === "en") {
+    return { en: "English Report", ar: "التقرير بالإنجليزية" };
   }
 
-  return "Analysis Report";
+  if (file.filename) {
+    const name = file.filename.replace(/\.pdf$/i, "").replace(/[-_]/g, " ");
+    return { en: name, ar: name };
+  }
+
+  return { en: "Analysis Report", ar: "تقرير التحليل" };
 }
 
 export default async function ReportDetailsPage({
@@ -98,9 +109,9 @@ export default async function ReportDetailsPage({
   if (!user) {
     return (
       <main className="min-h-screen bg-[#11151B] p-8 text-[#F5F0E7]">
-        Please sign in to view this report.
+        <T en="Please sign in to view this report." ar="يرجى تسجيل الدخول لعرض هذا التقرير." />
         <Link href="/login" className="ml-2 text-[#C6A66B]">
-          Login
+          <T en="Login" ar="تسجيل الدخول" />
         </Link>
       </main>
     );
@@ -134,41 +145,44 @@ export default async function ReportDetailsPage({
   if (!report) {
     return (
       <main className="min-h-screen bg-[#11151B] px-4 py-10 text-[#F5F0E7] sm:px-8">
+        <SiteControls variant="floating" />
         <div className="mx-auto max-w-4xl">
           <Link
             href="/dashboard/analysis"
             className="inline-flex items-center gap-2 text-sm text-[#A8A8A8] hover:text-[#C6A66B]"
           >
             <ArrowLeft size={16} />
-            Back to Analysis History
+            <T en="Back to Analysis History" ar="العودة إلى سجل التحليلات" />
           </Link>
 
           <div className="mt-8 rounded-2xl border border-white/10 bg-[#1B212A] p-8">
             <FileText className="mb-4 text-[#C6A66B]" size={34} />
 
             <h1 className="text-2xl font-semibold">
-              {job.title || "Analysis Report"}
+              {job.title || <T en="Analysis Report" ar="تقرير التحليل" />}
             </h1>
 
             {job.status === "completed" ? (
               <>
                 <p className="mt-3 text-[#A8A8A8]">
-                  Your analysis is completed. The report is being prepared and
-                  will appear here once it is saved.
+                  <T
+                    en="Your analysis is completed. The report is being prepared and will appear here once it is saved."
+                    ar="اكتمل تحليلك. جارٍ تجهيز التقرير وسيظهر هنا بمجرد حفظه."
+                  />
                 </p>
 
                 <span className="mt-5 inline-flex rounded-full border border-amber-500/20 bg-amber-500/10 px-3 py-1.5 text-xs text-amber-400">
-                  Report preparation
+                  <T en="Report preparation" ar="تجهيز التقرير" />
                 </span>
               </>
             ) : (
               <>
                 <p className="mt-3 text-[#A8A8A8]">
-                  This analysis does not have a completed report yet.
+                  <T en="This analysis does not have a completed report yet." ar="لا يتوفر تقرير مكتمل لهذا التحليل بعد." />
                 </p>
 
                 <span className="mt-5 inline-flex rounded-full border border-blue-500/20 bg-blue-500/10 px-3 py-1.5 text-xs text-blue-400">
-                  Status: {job.status}
+                  <T en="Status:" ar="الحالة:" /> {job.status}
                 </span>
               </>
             )}
@@ -227,7 +241,8 @@ export default async function ReportDetailsPage({
       }
 
       return {
-        name: getPdfName(file),
+        name: getPdfName(file).en,
+        nameAr: getPdfName(file).ar,
         filename,
         storage_path: file.storage_path,
         url: data.signedUrl,
@@ -259,7 +274,7 @@ export default async function ReportDetailsPage({
             className="inline-flex items-center gap-2 text-sm text-[#A8A8A8] transition hover:text-[#C6A66B]"
           >
             <ArrowLeft size={16} />
-            Back to Analysis History
+            <T en="Back to Analysis History" ar="العودة إلى سجل التحليلات" />
           </Link>
         </div>
 
@@ -267,12 +282,14 @@ export default async function ReportDetailsPage({
           <section className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-[#C6A66B]/20 bg-[#1B212A] p-5">
             <div>
               <h2 className="font-semibold text-[#F5F0E7]">
-                How was your experience?
+                <T en="How was your experience?" ar="كيف كانت تجربتك؟" />
               </h2>
 
               <p className="mt-1 text-sm text-[#A8A8A8]">
-                Your final PDF reports are available. Share your feedback about
-                this analysis.
+                <T
+                  en="Your final PDF reports are available. Share your feedback about this analysis."
+                  ar="تقارير PDF النهائية متاحة. شاركنا رأيك في هذا التحليل."
+                />
               </p>
             </div>
 
@@ -280,19 +297,19 @@ export default async function ReportDetailsPage({
               href={`/dashboard/reviews?job=${typedJob.id}`}
               className="inline-flex items-center gap-2 rounded-xl bg-[#C6A66B] px-5 py-3 text-sm font-semibold text-[#11151B] transition hover:bg-[#d8bb83]"
             >
-              Write a Review
+              <T en="Write a Review" ar="اكتب تقييمًا" />
             </Link>
           </section>
         ) : existingReview ? (
           <section className="rounded-2xl border border-white/10 bg-[#1B212A] p-5">
-            <p className="font-semibold text-[#F5F0E7]">Review submitted</p>
+            <p className="font-semibold text-[#F5F0E7]"><T en="Review submitted" ar="تم إرسال التقييم" /></p>
 
             <p className="mt-1 text-sm text-[#A8A8A8]">
               {existingReview.status === "approved"
-                ? "Your review has been published. Thank you for your feedback."
+                ? <T en="Your review has been published. Thank you for your feedback." ar="تم نشر تقييمك. شكرًا لك على ملاحظاتك." />
                 : existingReview.status === "rejected"
-                  ? "Your review was not approved. You can contact support if you have questions."
-                  : "Your review is waiting for admin approval."}
+                  ? <T en="Your review was not approved. You can contact support if you have questions." ar="لم تتم الموافقة على تقييمك. يمكنك التواصل مع الدعم إذا كانت لديك أسئلة." />
+                  : <T en="Your review is waiting for admin approval." ar="تقييمك بانتظار موافقة المسؤول." />}
             </p>
           </section>
         ) : null}
@@ -300,20 +317,20 @@ export default async function ReportDetailsPage({
         <header className="rounded-2xl border border-white/10 bg-[#1B212A] p-6 sm:p-8">
           <div className="flex flex-wrap items-center gap-2">
             <span className="rounded-full border border-emerald-500/20 bg-emerald-500/10 px-3 py-1 text-xs text-emerald-400">
-              Analysis Completed
+              <T en="Analysis Completed" ar="اكتمل التحليل" />
             </span>
 
             <span className="rounded-full border border-[#C6A66B]/20 bg-[#C6A66B]/10 px-3 py-1 text-xs text-[#C6A66B]">
-              Ready
+              <T en="Ready" ar="جاهز" />
             </span>
           </div>
 
           <p className="mt-6 text-xs font-semibold uppercase tracking-[0.25em] text-[#C6A66B]">
-            INSIGHT Business Intelligence
+            INSIGHT <T en="Business Intelligence" ar="ذكاء الأعمال" />
           </p>
 
           <h1 className="mt-3 text-3xl font-semibold sm:text-4xl">
-            {typedJob.title || "Analysis Report"}
+            {typedJob.title || <T en="Analysis Report" ar="تقرير التحليل" />}
           </h1>
 
           <div className="mt-5 flex flex-wrap gap-x-6 gap-y-3 text-sm text-[#A8A8A8]">
@@ -323,7 +340,11 @@ export default async function ReportDetailsPage({
             </span>
 
             <span>
-              {typedJob.plan_snapshot === "pro" ? "Pro Plan" : "Standard Plan"}
+              {typedJob.plan_snapshot === "pro" ? (
+                <T en="Pro Plan" ar="باقة Pro" />
+              ) : (
+                <T en="Standard Plan" ar="باقة Standard" />
+              )}
             </span>
           </div>
 
@@ -333,7 +354,7 @@ export default async function ReportDetailsPage({
                 key={type}
                 className="rounded-lg border border-white/10 bg-[#11151B] px-3 py-1.5 text-xs text-[#D1D1D1]"
               >
-                {formatLabel(type)}
+                <T {...formatLabel(type)} />
               </span>
             ))}
           </div>
@@ -347,9 +368,9 @@ export default async function ReportDetailsPage({
             </div>
 
             <div>
-              <h2 className="text-xl font-semibold">Your PDF Reports</h2>
+              <h2 className="text-xl font-semibold"><T en="Your PDF Reports" ar="تقارير PDF الخاصة بك" /></h2>
               <p className="mt-1 text-xs text-[#A8A8A8]">
-                Download your available analysis reports separately.
+                <T en="Download your available analysis reports separately." ar="نزّل تقارير التحليل المتاحة لك كل على حدة." />
               </p>
             </div>
           </div>
@@ -368,11 +389,11 @@ export default async function ReportDetailsPage({
 
                     <div>
                       <h3 className="font-semibold text-[#F5F0E7]">
-                        {pdf.name}
+                        <T en={pdf.name} ar={pdf.nameAr} />
                       </h3>
 
                       <p className="mt-1 text-xs text-[#A8A8A8]">
-                        PDF Document
+                        <T en="PDF Document" ar="مستند PDF" />
                       </p>
                     </div>
                   </div>
@@ -383,14 +404,14 @@ export default async function ReportDetailsPage({
                     className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#C6A66B] px-5 py-3 text-sm font-semibold text-[#11151B] transition hover:bg-[#d8bb83]"
                   >
                     <Download size={17} />
-                    Download PDF
+                    <T en="Download PDF" ar="تنزيل PDF" />
                   </a>
                 </div>
               ))}
             </div>
           ) : (
             <p className="rounded-xl border border-white/10 bg-[#11151B] p-4 text-sm text-[#A8A8A8]">
-              No PDF files are available yet.
+              <T en="No PDF files are available yet." ar="لا تتوفر ملفات PDF بعد." />
             </p>
           )}
 
@@ -403,7 +424,7 @@ export default async function ReportDetailsPage({
                 <ShieldCheck size={21} />
               </div>
 
-              <h2 className="text-xl font-semibold">Executive Summary</h2>
+              <h2 className="text-xl font-semibold"><T en="Executive Summary" ar="الملخص التنفيذي" /></h2>
             </div>
 
             <p className="whitespace-pre-wrap text-sm leading-8 text-[#D1D1D1]">

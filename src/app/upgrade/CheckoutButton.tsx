@@ -1,9 +1,11 @@
 "use client";
 
 import { useState } from "react";
+import { T, useLang } from "@/lib/i18n";
 import { AlertCircle, Loader2, Lock } from "lucide-react";
 
 export default function CheckoutButton() {
+  const { t } = useLang();
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
 
@@ -16,7 +18,10 @@ export default function CheckoutButton() {
       const data = await response.json();
 
       if (!response.ok || !data.checkout_url) {
-        throw new Error(data.error || "Could not start the payment.");
+        throw new Error(
+          data.error ||
+            t("Could not start the payment.", "تعذر بدء عملية الدفع.")
+        );
       }
 
       // Send the customer to Stripe's secure payment page
@@ -25,7 +30,10 @@ export default function CheckoutButton() {
       setError(
         err instanceof Error
           ? err.message
-          : "Something went wrong. Please try again."
+          : t(
+              "Something went wrong. Please try again.",
+              "حدث خطأ ما. يرجى المحاولة مرة أخرى."
+            )
       );
       setLoading(false);
     }
@@ -42,12 +50,12 @@ export default function CheckoutButton() {
         {loading ? (
           <>
             <Loader2 size={17} className="plan-spinner" />
-            Redirecting to secure payment...
+            <T en="Redirecting to secure payment..." ar="جارٍ التحويل إلى الدفع الآمن..." />
           </>
         ) : (
           <>
             <Lock size={16} />
-            Continue to Secure Payment
+            <T en="Continue to Secure Payment" ar="المتابعة إلى الدفع الآمن" />
           </>
         )}
       </button>

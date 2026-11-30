@@ -12,10 +12,13 @@ import {
   Loader2,
   ShieldCheck,
 } from "lucide-react";
+import { T, useLang } from "@/lib/i18n";
+import { SiteControls } from "@/lib/theme";
 import { createClient } from "@/lib/supabase/client";
 
 export default function RegisterPage() {
   const router = useRouter();
+  const { t } = useLang();
 
   const [fullName, setFullName] = useState("");
   const [companyName, setCompanyName] = useState("");
@@ -37,12 +40,12 @@ export default function RegisterPage() {
     setSuccess("");
 
     if (password.length < 8) {
-      setError("Password must be at least 8 characters.");
+      setError(t("Password must be at least 8 characters.", "يجب ألا تقل كلمة المرور عن 8 أحرف."));
       return;
     }
 
     if (password !== confirmPassword) {
-      setError("Passwords do not match.");
+      setError(t("Passwords do not match.", "كلمتا المرور غير متطابقتين."));
       return;
     }
 
@@ -82,7 +85,7 @@ if (error) {
 }
 
 if (!data.user) {
-  setError("Supabase did not return a user. Please try again.");
+  setError(t("Supabase did not return a user. Please try again.", "لم يتم إرجاع مستخدم. يرجى المحاولة مرة أخرى."));
   return;
 }
 
@@ -91,11 +94,14 @@ if (data.session) {
   router.refresh();
 } else {
   setSuccess(
-    "Registration request received. Please check your email to confirm your account."
+    t(
+      "Registration request received. Please check your email to confirm your account.",
+      "تم استلام طلب التسجيل. يرجى مراجعة بريدك الإلكتروني لتأكيد حسابك."
+    )
   );
 }
     } catch {
-      setError("Something went wrong. Please try again.");
+      setError(t("Something went wrong. Please try again.", "حدث خطأ ما. يرجى المحاولة مرة أخرى."));
     } finally {
       setLoading(false);
     }
@@ -103,6 +109,7 @@ if (data.session) {
 
   return (
     <main className="auth-page">
+      <SiteControls variant="floating" />
       <div className="auth-card">
 
         {/* Logo */}
@@ -114,7 +121,7 @@ if (data.session) {
           <div>
             <div className="logo-name">INSIGHT.</div>
             <div className="logo-subtitle">
-              BUSINESS INTELLIGENCE
+              <T en="BUSINESS INTELLIGENCE" ar="ذكاء الأعمال" />
             </div>
           </div>
         </Link>
@@ -122,14 +129,16 @@ if (data.session) {
         {/* Heading */}
         <div className="auth-heading">
           <div className="eyebrow">
-            CREATE YOUR ACCOUNT
+            <T en="CREATE YOUR ACCOUNT" ar="أنشئ حسابك" />
           </div>
 
-          <h1>Start Your Business Journey.</h1>
+          <h1><T en="Start Your Business Journey." ar="ابدأ رحلة عملك." /></h1>
 
           <p>
-            Create your account to unlock intelligent
-            business analytics and insights.
+            <T
+              en="Create your account to unlock intelligent business analytics and insights."
+              ar="أنشئ حسابك للوصول إلى تحليلات ورؤى ذكية لأعمالك."
+            />
           </p>
         </div>
 
@@ -142,13 +151,13 @@ if (data.session) {
           {/* Full Name */}
           <div className="form-field">
             <label htmlFor="fullName">
-              Full Name
+              <T en="Full Name" ar="الاسم الكامل" />
             </label>
 
             <input
               id="fullName"
               type="text"
-              placeholder="Enter your full name"
+              placeholder={t("Enter your full name", "أدخل اسمك الكامل")}
               value={fullName}
               onChange={(e) =>
                 setFullName(e.target.value)
@@ -161,13 +170,13 @@ if (data.session) {
           {/* Company Name */}
           <div className="form-field">
             <label htmlFor="companyName">
-              Company Name
+              <T en="Company Name" ar="اسم الشركة" />
             </label>
 
             <input
               id="companyName"
               type="text"
-              placeholder="Enter your company name"
+              placeholder={t("Enter your company name", "أدخل اسم شركتك")}
               value={companyName}
               onChange={(e) =>
                 setCompanyName(e.target.value)
@@ -180,7 +189,7 @@ if (data.session) {
           {/* Email */}
           <div className="form-field">
             <label htmlFor="email">
-              Email Address
+              <T en="Email Address" ar="البريد الإلكتروني" />
             </label>
 
             <input
@@ -199,14 +208,14 @@ if (data.session) {
           {/* Password */}
           <div className="form-field">
             <label htmlFor="password">
-              Password
+              <T en="Password" ar="كلمة المرور" />
             </label>
 
             <div className="password-wrapper">
               <input
                 id="password"
                 type={showPassword ? "text" : "password"}
-                placeholder="At least 8 characters"
+                placeholder={t("At least 8 characters", "8 أحرف على الأقل")}
                 value={password}
                 onChange={(e) =>
                   setPassword(e.target.value)
@@ -222,7 +231,7 @@ if (data.session) {
                 onClick={() =>
                   setShowPassword(!showPassword)
                 }
-                aria-label="Toggle password visibility"
+                aria-label={t("Toggle password visibility", "إظهار/إخفاء كلمة المرور")}
               >
                 {showPassword ? (
                   <EyeOff size={18} />
@@ -236,13 +245,13 @@ if (data.session) {
           {/* Confirm Password */}
           <div className="form-field">
             <label htmlFor="confirmPassword">
-              Confirm Password
+              <T en="Confirm Password" ar="تأكيد كلمة المرور" />
             </label>
 
             <input
               id="confirmPassword"
               type="password"
-              placeholder="Confirm your password"
+              placeholder={t("Confirm your password", "أكّد كلمة المرور")}
               value={confirmPassword}
               onChange={(e) =>
                 setConfirmPassword(e.target.value)
@@ -278,11 +287,11 @@ if (data.session) {
                   size={17}
                   className="animate-spin"
                 />
-                Creating Account...
+                <T en="Creating Account..." ar="جارٍ إنشاء الحساب..." />
               </>
             ) : (
               <>
-                Create Account
+                <T en="Create Account" ar="إنشاء حساب" />
                 <ArrowRight size={17} />
               </>
             )}
@@ -293,19 +302,19 @@ if (data.session) {
         {/* Security */}
         <div className="auth-security">
           <ShieldCheck size={16} />
-          Your business information is securely managed.
+          <T en="Your business information is securely managed." ar="تتم إدارة معلومات عملك بشكل آمن." />
         </div>
 
         {/* Login Link */}
         <div className="auth-switch">
-          Already have an account?{" "}
+          <T en="Already have an account?" ar="لديك حساب بالفعل؟" />{" "}
           <Link href="/login">
-            Sign In
+            <T en="Sign In" ar="تسجيل الدخول" />
           </Link>
         </div>
 
         <Link href="/" className="auth-back">
-          Back to Home
+          <T en="Back to Home" ar="العودة إلى الرئيسية" />
         </Link>
 
       </div>

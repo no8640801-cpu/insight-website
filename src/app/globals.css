@@ -77,8 +77,8 @@ button {
 
 .logo-subtitle {
   color: var(--muted);
-  font-size: 9px;
-  letter-spacing: 2px;
+  font-size: 11px;
+  letter-spacing: 1.6px;
   margin-top: 4px;
 }
 
@@ -1170,9 +1170,9 @@ button {
 }
 
 .analysis-brand small {
-  font-size: 8px;
+  font-size: 10px;
   color: #52677D;
-  letter-spacing: 1.6px;
+  letter-spacing: 1.4px;
   margin-top: 3px;
 }
 

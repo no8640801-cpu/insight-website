@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { Star, Send } from "lucide-react";
 import { submitReview } from "./actions";
+import { T, useLang } from "@/lib/i18n";
 
 type EligibleJob = {
   id: string;
@@ -10,20 +11,20 @@ type EligibleJob = {
   analysis_types: string[] | null;
 };
 
-const labels: Record<string, string> = {
-  business_analysis: "Business Analysis",
-  market_research: "Market Research",
-  competitor_analysis: "Competitor Analysis",
-  customer_sentiment_analysis: "Customer Sentiment Analysis",
-  ai_business_recommendations: "AI Business Recommendations",
-  financial_statements: "Financial Statements",
-  human_analyst: "Human Analyst",
-  report_review: "Report Review",
-  consultation: "Consultation",
-  custom_reports: "Custom Reports",
-  data_analysis: "Business Analysis",
-  competitors_analysis_and_market_research: "Competitors Analysis & Market Research",
-  action_plan: "Action Plan",
+const labels: Record<string, { en: string; ar: string }> = {
+  business_analysis: { en: "Business Analysis", ar: "تحليل الأعمال" },
+  market_research: { en: "Market Research", ar: "أبحاث السوق" },
+  competitor_analysis: { en: "Competitor Analysis", ar: "تحليل المنافسين" },
+  customer_sentiment_analysis: { en: "Customer Sentiment Analysis", ar: "تحليل مشاعر العملاء" },
+  ai_business_recommendations: { en: "AI Business Recommendations", ar: "توصيات الأعمال بالذكاء الاصطناعي" },
+  financial_statements: { en: "Financial Statements", ar: "القوائم المالية" },
+  human_analyst: { en: "Human Analyst", ar: "محلل بشري" },
+  report_review: { en: "Report Review", ar: "مراجعة التقرير" },
+  consultation: { en: "Consultation", ar: "استشارة" },
+  custom_reports: { en: "Custom Reports", ar: "تقارير مخصصة" },
+  data_analysis: { en: "Business Analysis", ar: "تحليل الأعمال" },
+  competitors_analysis_and_market_research: { en: "Competitors Analysis & Market Research", ar: "تحليل المنافسين وأبحاث السوق" },
+  action_plan: { en: "Action Plan", ar: "خطة العمل" },
 };
 
 export default function ReviewForm({
@@ -34,6 +35,7 @@ export default function ReviewForm({
   selectedJobId?: string;
 }) {
   const [rating, setRating] = useState(0);
+  const { isArabic, t } = useLang();
 
   return (
     <form action={submitReview} className="space-y-5">
@@ -42,7 +44,7 @@ export default function ReviewForm({
           htmlFor="job_id"
           className="mb-2 block text-sm font-medium text-[#F5F0E7]"
         >
-          Analysis Report
+          <T en="Analysis Report" ar="تقرير التحليل" />
         </label>
         <select
           id="job_id"
@@ -52,13 +54,13 @@ export default function ReviewForm({
           className="w-full rounded-xl border border-white/10 bg-[#11151B] px-4 py-3 text-sm text-[#F5F0E7] outline-none focus:border-[#C6A66B]"
         >
           <option value="" disabled>
-            Select a report you received
+            {t("Select a report you received", "اختر تقريرًا استلمته")}
           </option>
           {jobs.map((job) => (
             <option key={job.id} value={job.id}>
-              {job.title || "Analysis Report"} — {(job.analysis_types ?? [])
-                .map((type) => labels[type] || type.replaceAll("_", " "))
-                .join(", ")}
+              {job.title || t("Analysis Report", "تقرير التحليل")} — {(job.analysis_types ?? [])
+                .map((type) => (isArabic ? labels[type]?.ar : labels[type]?.en) || type.replaceAll("_", " "))
+                .join(isArabic ? "، " : ", ")}
             </option>
           ))}
         </select>
@@ -66,9 +68,9 @@ export default function ReviewForm({
 
       <fieldset>
         <legend className="mb-3 block text-sm font-medium text-[#F5F0E7]">
-          Your Rating
+          <T en="Your Rating" ar="تقييمك" />
         </legend>
-        <div className="flex items-center gap-2" role="radiogroup" aria-label="Rating">
+        <div className="flex items-center gap-2" role="radiogroup" aria-label={t("Rating", "التقييم")}>
           {[1, 2, 3, 4, 5].map((value) => (
             <label key={value} className="cursor-pointer">
               <input
@@ -89,11 +91,11 @@ export default function ReviewForm({
                     : "text-[#777777] hover:text-[#C6A66B]"
                 }
               />
-              <span className="sr-only">{value} {value === 1 ? "star" : "stars"}</span>
+              <span className="sr-only">{t(`${value} ${value === 1 ? "star" : "stars"}`, `${value} ${value === 1 ? "نجمة" : value <= 5 ? "نجوم" : "نجمة"}`)}</span>
             </label>
           ))}
-          <span className="ml-2 text-sm text-[#A8A8A8]">
-            {rating ? `${rating} out of 5` : "Select a rating"}
+          <span className="ms-2 text-sm text-[#A8A8A8]">
+            {rating ? t(`${rating} out of 5`, `${rating} من 5`) : t("Select a rating", "اختر تقييمًا")}
           </span>
         </div>
       </fieldset>
@@ -103,7 +105,7 @@ export default function ReviewForm({
           htmlFor="review_text"
           className="mb-2 block text-sm font-medium text-[#F5F0E7]"
         >
-          Your Review
+          <T en="Your Review" ar="رأيك" />
         </label>
         <textarea
           id="review_text"
@@ -112,11 +114,11 @@ export default function ReviewForm({
           minLength={10}
           maxLength={2000}
           rows={5}
-          placeholder="Tell us about the quality of your report and your experience with INSIGHT..."
+          placeholder={t("Tell us about the quality of your report and your experience with INSIGHT...", "حدثنا عن جودة تقريرك وتجربتك مع INSIGHT...")}
           className="w-full resize-y rounded-xl border border-white/10 bg-[#11151B] px-4 py-3 text-sm leading-6 text-[#F5F0E7] outline-none placeholder:text-[#777777] focus:border-[#C6A66B]"
         />
         <p className="mt-2 text-xs text-[#858585]">
-          Write between 10 and 2,000 characters. Your review will be published only after admin approval.
+          <T en="Write between 10 and 2,000 characters. Your review will be published only after admin approval." ar="اكتب ما بين 10 و2,000 حرف. لن يُنشر تقييمك إلا بعد موافقة الإدارة." />
         </p>
       </div>
 
@@ -126,7 +128,7 @@ export default function ReviewForm({
         className="inline-flex items-center gap-2 rounded-xl bg-[#C6A66B] px-5 py-3 text-sm font-semibold text-[#11151B] transition hover:bg-[#d8bb83] disabled:cursor-not-allowed disabled:opacity-40"
       >
         <Send size={16} />
-        Submit for Approval
+        <T en="Submit for Approval" ar="إرسال للموافقة" />
       </button>
     </form>
   );

@@ -2,13 +2,15 @@
 
 import { Fragment, useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
+import { useLang } from "@/lib/i18n";
 import { Bot, Loader2, MessageCircle, Send, X } from "lucide-react";
 
-type Message = { role: "user" | "bot"; text: string; error?: boolean };
+type Message = { role: "user" | "bot"; text: string; error?: boolean; welcome?: boolean };
 
 const STORAGE_KEY = "insight-chat-history";
 const WELCOME: Message = {
   role: "bot",
+  welcome: true,
   text: "Hi! I'm the INSIGHT assistant. Tell me about your business and I'll help you choose the right analysis, explain our plans, or guide you around the site.",
 };
 
@@ -25,6 +27,7 @@ function renderText(text: string) {
 
 export default function ChatWidget() {
   const pathname = usePathname();
+  const { t } = useLang();
 
   const [signedIn, setSignedIn] = useState(false);
   const [open, setOpen] = useState(false);
@@ -108,7 +111,7 @@ export default function ChatWidget() {
       const data = await response.json();
 
       if (!response.ok || !data.reply) {
-        throw new Error(data.error || "The assistant is unavailable.");
+        throw new Error(data.error || t("The assistant is unavailable.", "المساعد غير متاح حاليًا."));
       }
 
       setMessages((current) => [...current, { role: "bot", text: data.reply }]);
@@ -121,7 +124,7 @@ export default function ChatWidget() {
           text:
             err instanceof Error
               ? err.message
-              : "Something went wrong. Please try again.",
+              : t("Something went wrong. Please try again.", "حدث خطأ ما. يرجى المحاولة مرة أخرى."),
         },
       ]);
     } finally {
@@ -134,19 +137,19 @@ export default function ChatWidget() {
   return (
     <>
       {open && (
-        <section className="chat-panel" aria-label="INSIGHT assistant">
+        <section className="chat-panel" aria-label={t("INSIGHT assistant", "مساعد INSIGHT")}>
           <header className="chat-header">
             <span className="chat-header-icon">
               <Bot size={18} />
             </span>
             <div>
-              <strong>INSIGHT Assistant</strong>
-              <small>Ask me anything about the platform</small>
+              <strong>{t("INSIGHT Assistant", "مساعد INSIGHT")}</strong>
+              <small>{t("Ask me anything about the platform", "اسألني أي شيء عن المنصة")}</small>
             </div>
             <button
               type="button"
               onClick={() => setOpen(false)}
-              aria-label="Close chat"
+              aria-label={t("Close chat", "إغلاق المحادثة")}
             >
               <X size={18} />
             </button>
@@ -161,14 +164,21 @@ export default function ChatWidget() {
                   message.error ? "error" : ""
                 }`}
               >
-                {renderText(message.text)}
+                {renderText(
+                  message.welcome
+                    ? t(
+                        message.text,
+                        "مرحبًا! أنا مساعد INSIGHT. حدثني عن عملك وسأساعدك في اختيار التحليل المناسب، وشرح باقاتنا، أو إرشادك داخل الموقع."
+                      )
+                    : message.text
+                )}
               </div>
             ))}
 
             {sending && (
               <div className="chat-bubble bot typing">
                 <Loader2 size={15} className="plan-spinner" />
-                Typing...
+                {t("Typing...", "جارٍ الكتابة...")}
               </div>
             )}
 
@@ -186,7 +196,7 @@ export default function ChatWidget() {
               dir="auto"
               rows={1}
               value={input}
-              placeholder="Type your message..."
+              placeholder={t("Type your message...", "اكتب رسالتك...")}
               maxLength={2000}
               onChange={(event) => setInput(event.target.value)}
               onKeyDown={(event) => {
@@ -199,7 +209,7 @@ export default function ChatWidget() {
             <button
               type="submit"
               disabled={sending || input.trim().length === 0}
-              aria-label="Send message"
+              aria-label={t("Send message", "إرسال الرسالة")}
             >
               <Send size={17} />
             </button>
@@ -211,7 +221,11 @@ export default function ChatWidget() {
         type="button"
         className="chat-fab"
         onClick={() => setOpen((value) => !value)}
-        aria-label={open ? "Close assistant" : "Open assistant"}
+        aria-label={
+          open
+            ? t("Close assistant", "إغلاق المساعد")
+            : t("Open assistant", "فتح المساعد")
+        }
       >
         {open ? <X size={32} /> : <MessageCircle size={32} />}
       </button>

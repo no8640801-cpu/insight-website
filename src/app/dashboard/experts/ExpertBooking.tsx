@@ -11,6 +11,7 @@ import {
   Loader2,
 } from "lucide-react";
 import { SERVICES } from "@/lib/expert-directory";
+import { T, useLang, type Lang } from "@/lib/i18n";
 
 type Slot = { time: string; available: boolean };
 type DayStatus = "free" | "partial" | "busy" | "off" | "closed";
@@ -22,17 +23,32 @@ type Props = {
   jobs: { id: string; title: string | null }[];
 };
 
-const WEEKDAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+const WEEKDAYS = [
+  { en: "Sun", ar: "الأحد" },
+  { en: "Mon", ar: "الإثنين" },
+  { en: "Tue", ar: "الثلاثاء" },
+  { en: "Wed", ar: "الأربعاء" },
+  { en: "Thu", ar: "الخميس" },
+  { en: "Fri", ar: "الجمعة" },
+  { en: "Sat", ar: "السبت" },
+];
 
-function formatTime(time: string) {
+const SERVICE_LABEL: Record<string, { en: string; ar: string }> = {
+  "Expert Consultation": { en: "Expert Consultation", ar: "استشارة خبير" },
+  "Analysis Review": { en: "Analysis Review", ar: "مراجعة التحليل" },
+};
+
+const LOAD_ERROR_FALLBACK = "Could not load the schedule.";
+
+function formatTime(time: string, lang: Lang = "en") {
   const [h, m] = time.split(":").map(Number);
-  const suffix = h >= 12 ? "PM" : "AM";
+  const suffix = h >= 12 ? (lang === "ar" ? "م" : "PM") : lang === "ar" ? "ص" : "AM";
   const hour = h % 12 === 0 ? 12 : h % 12;
   return `${hour}:${String(m).padStart(2, "0")} ${suffix}`;
 }
 
-function formatLongDate(date: string) {
-  return new Intl.DateTimeFormat("en-US", {
+function formatLongDate(date: string, lang: Lang = "en") {
+  return new Intl.DateTimeFormat(lang === "ar" ? "ar-EG" : "en-US", {
     weekday: "long",
     month: "long",
     day: "numeric",
@@ -41,23 +57,24 @@ function formatLongDate(date: string) {
   }).format(new Date(`${date}T00:00:00Z`));
 }
 
-function monthLabel(month: string) {
-  return new Intl.DateTimeFormat("en-US", {
+function monthLabel(month: string, lang: Lang = "en") {
+  return new Intl.DateTimeFormat(lang === "ar" ? "ar-EG" : "en-US", {
     month: "long",
     year: "numeric",
     timeZone: "UTC",
   }).format(new Date(`${month}-01T00:00:00Z`));
 }
 
-const STATUS_LABEL: Record<DayStatus, string> = {
-  free: "Free",
-  partial: "Few slots",
-  busy: "Busy",
-  off: "Off",
-  closed: "Closed",
+const STATUS_LABEL: Record<DayStatus, { en: string; ar: string }> = {
+  free: { en: "Free", ar: "متاح" },
+  partial: { en: "Few slots", ar: "مواعيد قليلة" },
+  busy: { en: "Busy", ar: "مشغول" },
+  off: { en: "Off", ar: "إجازة" },
+  closed: { en: "Closed", ar: "مغلق" },
 };
 
 export default function ExpertBooking({ expertSlug, expertName, jobs }: Props) {
+  const { lang, t } = useLang();
   const [days, setDays] = useState<Day[]>([]);
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState("");
@@ -163,7 +180,10 @@ export default function ExpertBooking({ expertSlug, expertName, jobs }: Props) {
       const data = await response.json();
 
       if (!response.ok) {
-        setBookError(data.error || "The booking could not be completed.");
+        setBookError(
+          data.error ||
+            t("The booking could not be completed.", "تعذر إتمام الحجز.")
+        );
         // The slot may have been taken meanwhile: refresh the calendar
         if (response.status === 409) {
           setSelectedTime("");
@@ -180,7 +200,7 @@ export default function ExpertBooking({ expertSlug, expertName, jobs }: Props) {
       setSelectedTime("");
       loadAvailability();
     } catch {
-      setBookError("Something went wrong. Please try again.");
+      setBookError(t("Something went wrong. Please try again.", "حدث خطأ ما. يرجى المحاولة مرة أخرى."));
     } finally {
       setBooking(false);
     }
@@ -190,7 +210,10 @@ export default function ExpertBooking({ expertSlug, expertName, jobs }: Props) {
     return (
       <div className="expert-loading">
         <Loader2 size={20} className="plan-spinner" />
-        Loading {expertName}&apos;s schedule...
+        <T
+          en={`Loading ${expertName}'s schedule...`}
+          ar={`جارٍ تحميل جدول ${expertName}...`}
+        />
       </div>
     );
   }
@@ -199,7 +222,9 @@ export default function ExpertBooking({ expertSlug, expertName, jobs }: Props) {
     return (
       <div className="plan-feedback error">
         <AlertCircle size={15} />
-        {loadError}
+        {loadError === LOAD_ERROR_FALLBACK
+          ? t("Could not load the schedule.", "تعذر تحميل الجدول.")
+          : loadError}
       </div>
     );
   }
@@ -210,16 +235,26 @@ export default function ExpertBooking({ expertSlug, expertName, jobs }: Props) {
         <div className="upgrade-banner success">
           <CalendarCheck size={19} />
           <div>
-            <strong>Your meeting is booked!</strong>
+            <strong>
+              <T en="Your meeting is booked!" ar="تم حجز اجتماعك!" />
+            </strong>
             <p>
-              {formatLongDate(bookedAt.date)} at {formatTime(bookedAt.time)}{" "}
-              (Cairo time) with {expertName}. A confirmation email is on its
-              way. You can cancel up to 1 hour before the meeting
-              {bookedAt.inApp
-                ? " from the My Bookings section."
-                : " using the link in that email."}
+              <T
+                en={`${formatLongDate(bookedAt.date)} at ${formatTime(bookedAt.time)} (Cairo time) with ${expertName}. A confirmation email is on its way. You can cancel up to 1 hour before the meeting${
+                  bookedAt.inApp
+                    ? " from the My Bookings section."
+                    : " using the link in that email."
+                }`}
+                ar={`${formatLongDate(bookedAt.date, "ar")} الساعة ${formatTime(bookedAt.time, "ar")} (بتوقيت القاهرة) مع ${expertName}. سيصلك بريد إلكتروني للتأكيد. يمكنك إلغاء الاجتماع قبل موعده بساعة على الأقل${
+                  bookedAt.inApp
+                    ? " من قسم حجوزاتي."
+                    : " عبر الرابط الموجود في هذا البريد."
+                }`}
+              />
             </p>
-            <Link href="/dashboard/experts">View My Bookings →</Link>
+            <Link href="/dashboard/experts">
+              <T en="View My Bookings →" ar="عرض حجوزاتي ←" />
+            </Link>
           </div>
         </div>
       )}
@@ -231,16 +266,16 @@ export default function ExpertBooking({ expertSlug, expertName, jobs }: Props) {
               type="button"
               onClick={() => setMonth(months[monthIndex - 1])}
               disabled={monthIndex <= 0}
-              aria-label="Previous month"
+              aria-label={t("Previous month", "الشهر السابق")}
             >
               <ChevronLeft size={18} />
             </button>
-            <strong>{month && monthLabel(month)}</strong>
+            <strong>{month && monthLabel(month, lang)}</strong>
             <button
               type="button"
               onClick={() => setMonth(months[monthIndex + 1])}
               disabled={monthIndex < 0 || monthIndex >= months.length - 1}
-              aria-label="Next month"
+              aria-label={t("Next month", "الشهر التالي")}
             >
               <ChevronRight size={18} />
             </button>
@@ -248,8 +283,8 @@ export default function ExpertBooking({ expertSlug, expertName, jobs }: Props) {
 
           <div className="expert-calendar-grid">
             {WEEKDAYS.map((weekday) => (
-              <span key={weekday} className="expert-weekday">
-                {weekday}
+              <span key={weekday.en} className="expert-weekday">
+                {t(weekday.en, weekday.ar)}
               </span>
             ))}
 
@@ -268,7 +303,7 @@ export default function ExpertBooking({ expertSlug, expertName, jobs }: Props) {
                   onClick={() => pickDay(date)}
                   title={
                     day
-                      ? `${STATUS_LABEL[day.status]}${day.reason ? ` — ${day.reason}` : ""}`
+                      ? `${t(STATUS_LABEL[day.status].en, STATUS_LABEL[day.status].ar)}${day.reason ? ` — ${day.reason}` : ""}`
                       : ""
                   }
                   className={`expert-day ${status} ${
@@ -276,31 +311,49 @@ export default function ExpertBooking({ expertSlug, expertName, jobs }: Props) {
                   }`}
                 >
                   <span>{Number(date.slice(8))}</span>
-                  {day && <small>{STATUS_LABEL[day.status]}</small>}
+                  {day && (
+                    <small>
+                      {t(STATUS_LABEL[day.status].en, STATUS_LABEL[day.status].ar)}
+                    </small>
+                  )}
                 </button>
               );
             })}
           </div>
 
           <div className="expert-legend">
-            <span className="free">Free</span>
-            <span className="partial">Few slots</span>
-            <span className="busy">Busy</span>
-            <span className="off">Off / holiday</span>
+            <span className="free">
+              <T en="Free" ar="متاح" />
+            </span>
+            <span className="partial">
+              <T en="Few slots" ar="مواعيد قليلة" />
+            </span>
+            <span className="busy">
+              <T en="Busy" ar="مشغول" />
+            </span>
+            <span className="off">
+              <T en="Off / holiday" ar="إجازة / عطلة" />
+            </span>
           </div>
         </div>
 
         <div className="expert-slots-panel">
           {!selectedDay ? (
             <p className="expert-hint">
-              Select a free day on the calendar to see {expertName}&apos;s
-              available times.
+              <T
+                en={`Select a free day on the calendar to see ${expertName}'s available times.`}
+                ar={`اختر يومًا متاحًا من التقويم لعرض المواعيد المتاحة لدى ${expertName}.`}
+              />
             </p>
           ) : (
             <>
-              <h3>{formatLongDate(selectedDay.date)}</h3>
+              <h3>{formatLongDate(selectedDay.date, lang)}</h3>
               <p className="expert-hint">
-                <Clock size={13} /> 1-hour meetings · Cairo time
+                <Clock size={13} />{" "}
+                <T
+                  en="1-hour meetings · Cairo time"
+                  ar="اجتماعات لمدة ساعة · بتوقيت القاهرة"
+                />
               </p>
 
               <div className="expert-slots">
@@ -318,8 +371,12 @@ export default function ExpertBooking({ expertSlug, expertName, jobs }: Props) {
                       selectedTime === slot.time ? "selected" : ""
                     }`}
                   >
-                    {formatTime(slot.time)}
-                    {!slot.available && <small>Busy</small>}
+                    {formatTime(slot.time, lang)}
+                    {!slot.available && (
+                      <small>
+                        <T en="Busy" ar="مشغول" />
+                      </small>
+                    )}
                   </button>
                 ))}
               </div>
@@ -327,14 +384,14 @@ export default function ExpertBooking({ expertSlug, expertName, jobs }: Props) {
               {selectedTime && (
                 <div className="expert-confirm">
                   <label>
-                    Service
+                    <T en="Service" ar="الخدمة" />
                     <select
                       value={service}
                       onChange={(e) => setService(e.target.value)}
                     >
                       {SERVICES.map((item) => (
                         <option key={item} value={item}>
-                          {item}
+                          {SERVICE_LABEL[item] ? t(SERVICE_LABEL[item].en, SERVICE_LABEL[item].ar) : item}
                         </option>
                       ))}
                     </select>
@@ -342,15 +399,18 @@ export default function ExpertBooking({ expertSlug, expertName, jobs }: Props) {
 
                   {service === "Analysis Review" && jobs.length > 0 && (
                     <label>
-                      Analysis to review (optional)
+                      <T
+                        en="Analysis to review (optional)"
+                        ar="التحليل المراد مراجعته (اختياري)"
+                      />
                       <select
                         value={jobId}
                         onChange={(e) => setJobId(e.target.value)}
                       >
-                        <option value="">— None —</option>
+                        <option value="">{t("— None —", "— لا يوجد —")}</option>
                         {jobs.map((job) => (
                           <option key={job.id} value={job.id}>
-                            {job.title || "Untitled analysis"}
+                            {job.title || t("Untitled analysis", "تحليل بلا عنوان")}
                           </option>
                         ))}
                       </select>
@@ -366,18 +426,24 @@ export default function ExpertBooking({ expertSlug, expertName, jobs }: Props) {
                     {booking ? (
                       <>
                         <Loader2 size={17} className="plan-spinner" />
-                        Booking your meeting...
+                        <T en="Booking your meeting..." ar="جارٍ حجز اجتماعك..." />
                       </>
                     ) : (
                       <>
                         <CalendarCheck size={16} />
-                        Confirm {formatTime(selectedTime)}
+                        <T
+                          en={`Confirm ${formatTime(selectedTime)}`}
+                          ar={`تأكيد ${formatTime(selectedTime, "ar")}`}
+                        />
                       </>
                     )}
                   </button>
 
                   <p className="expert-hint">
-                    You can cancel up to 1 hour before the meeting.
+                    <T
+                      en="You can cancel up to 1 hour before the meeting."
+                      ar="يمكنك الإلغاء قبل موعد الاجتماع بساعة على الأقل."
+                    />
                   </p>
                 </div>
               )}

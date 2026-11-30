@@ -12,17 +12,31 @@ import {
 } from "lucide-react";
 import { createClient } from "@/lib/supabase/server";
 import CheckoutButton from "./CheckoutButton";
+import { T } from "@/lib/i18n";
+import { SiteControls } from "@/lib/theme";
 
 export const instant = false;
 
 type SearchParams = Promise<{ payment?: string }>;
 
 const proFeatures = [
-  "Book one-hour meetings with finance, data and fraud experts",
-  "Human expert review of your analysis",
-  "Direct consultation with a relevant expert",
-  "Review and confirmation before final PDF reports",
-  "Priority processing",
+  {
+    en: "Book one-hour meetings with finance, data and fraud experts",
+    ar: "احجز اجتماعات لمدة ساعة مع خبراء المالية والبيانات والاحتيال",
+  },
+  {
+    en: "Human expert review of your analysis",
+    ar: "مراجعة خبير بشري لتحليلك",
+  },
+  {
+    en: "Direct consultation with a relevant expert",
+    ar: "استشارة مباشرة مع خبير مختص",
+  },
+  {
+    en: "Review and confirmation before final PDF reports",
+    ar: "مراجعة واعتماد قبل إصدار تقارير PDF النهائية",
+  },
+  { en: "Priority processing", ar: "معالجة ذات أولوية" },
 ];
 
 export default async function UpgradePage({
@@ -68,14 +82,18 @@ export default async function UpgradePage({
 
           <span>
             <strong>INSIGHT.</strong>
-            <small>BUSINESS INTELLIGENCE</small>
+            <small><T en="BUSINESS INTELLIGENCE" ar="ذكاء الأعمال" /></small>
           </span>
         </Link>
 
-        <Link href="/dashboard" className="analysis-back">
-          <ArrowLeft size={16} />
-          Back to Dashboard
-        </Link>
+        <div className="analysis-topbar-actions">
+          <SiteControls />
+
+          <Link href="/dashboard" className="analysis-back">
+            <ArrowLeft size={16} />
+            <T en="Back to Dashboard" ar="العودة إلى لوحة التحكم" />
+          </Link>
+        </div>
       </header>
 
       <div className="upgrade-content">
@@ -89,31 +107,33 @@ export default async function UpgradePage({
               </div>
 
               <span className="analysis-step">
-                PAYMENT CONFIRMED
+                <T en="PAYMENT CONFIRMED" ar="تم تأكيد الدفع" />
               </span>
 
-              <h1>Payment Successful!</h1>
+              <h1><T en="Payment Successful!" ar="تمت عملية الدفع بنجاح!" /></h1>
 
               <p>
-                Thank you for upgrading your INSIGHT account.
-                Your payment has been received successfully.
+                <T
+                  en="Thank you for upgrading your INSIGHT account. Your payment has been received successfully."
+                  ar="شكرًا لترقية حسابك في INSIGHT. تم استلام دفعتك بنجاح."
+                />
               </p>
 
               <div className="upgrade-summary">
                 <div>
-                  <span>Account</span>
+                  <span><T en="Account" ar="الحساب" /></span>
                   <strong>{user.email}</strong>
                 </div>
 
                 <div>
-                  <span>Plan</span>
-                  <strong>Standard → Pro</strong>
+                  <span><T en="Plan" ar="الباقة" /></span>
+                  <strong><T en="Standard → Pro" ar="Standard ← Pro" /></strong>
                 </div>
 
                 <div>
-                  <span>Payment Status</span>
+                  <span><T en="Payment Status" ar="حالة الدفع" /></span>
                   <strong className="payment-status-success">
-                    Successful
+                    <T en="Successful" ar="ناجح" />
                   </strong>
                 </div>
               </div>
@@ -123,13 +143,15 @@ export default async function UpgradePage({
                 className="plan-upgrade-button upgrade-pay-button upgrade-success-button"
               >
                 <CheckCircle2 size={17} />
-                Payment Successful
+                <T en="Payment Successful" ar="تمت عملية الدفع بنجاح" />
               </Link>
 
               {!isPro && (
                 <p className="upgrade-processing-note">
-                  Your Pro features may take a few moments to appear
-                  while your account upgrade is being processed.
+                  <T
+                    en="Your Pro features may take a few moments to appear while your account upgrade is being processed."
+                    ar="قد تستغرق مزايا Pro بضع لحظات حتى تظهر أثناء معالجة ترقية حسابك."
+                  />
                 </p>
               )}
             </div>
@@ -141,10 +163,12 @@ export default async function UpgradePage({
                 <AlertCircle size={19} />
 
                 <div>
-                  <strong>Payment canceled</strong>
+                  <strong><T en="Payment canceled" ar="تم إلغاء الدفع" /></strong>
                   <p>
-                    No charge was made. You can try again whenever
-                    you are ready.
+                    <T
+                      en="No charge was made. You can try again whenever you are ready."
+                      ar="لم يتم خصم أي مبلغ. يمكنك المحاولة مرة أخرى في أي وقت."
+                    />
                   </p>
                 </div>
               </div>
@@ -159,40 +183,43 @@ export default async function UpgradePage({
 
                   <div>
                     <span className="analysis-step">
-                      UPGRADE YOUR PLAN
+                      <T en="UPGRADE YOUR PLAN" ar="رقِّ باقتك" />
                     </span>
 
                     <h1>INSIGHT Pro</h1>
 
                     <p>
-                      Unlock expert-led analysis and premium services.
+                      <T
+                        en="Unlock expert-led analysis and premium services."
+                        ar="استفد من تحليل يقوده الخبراء وخدمات مميزة."
+                      />
                     </p>
                   </div>
                 </div>
 
                 <ul className="upgrade-feature-list">
                   {proFeatures.map((feature) => (
-                    <li key={feature}>
+                    <li key={feature.en}>
                       <CheckCircle2 size={16} />
-                      {feature}
+                      <T en={feature.en} ar={feature.ar} />
                     </li>
                   ))}
                 </ul>
 
                 <div className="upgrade-summary">
                   <div>
-                    <span>Account</span>
+                    <span><T en="Account" ar="الحساب" /></span>
                     <strong>{user.email}</strong>
                   </div>
 
                   <div>
-                    <span>Plan</span>
-                    <strong>Standard → Pro</strong>
+                    <span><T en="Plan" ar="الباقة" /></span>
+                    <strong><T en="Standard → Pro" ar="Standard ← Pro" /></strong>
                   </div>
 
                   <div>
-                    <span>Total</span>
-                    <strong>Shown on the secure payment page</strong>
+                    <span><T en="Total" ar="الإجمالي" /></span>
+                    <strong><T en="Shown on the secure payment page" ar="يظهر في صفحة الدفع الآمنة" /></strong>
                   </div>
                 </div>
 
@@ -200,8 +227,10 @@ export default async function UpgradePage({
 
                 <p className="upgrade-secure-note">
                   <ShieldCheck size={14} />
-                  Payments are processed securely by Stripe.
-                  We never see or store your card details.
+                  <T
+                    en="Payments are processed securely by Stripe. We never see or store your card details."
+                    ar="تتم معالجة المدفوعات بأمان عبر Stripe. لا نطلع على بيانات بطاقتك ولا نخزنها."
+                  />
                 </p>
               </section>
             )}

@@ -149,3 +149,158 @@
   .formFooter { align-items: stretch; flex-direction: column; }
   .submitButton { align-self: flex-start; }
 }
+
+/* >>> dark-mode (generated, do not edit) */
+:global(html[data-theme="dark"]) .backLink {
+  color: #C9D8E8 !important;
+}
+
+:global(html[data-theme="dark"]) .backLink:hover {
+  color: #5AA2FF !important;
+}
+
+:global(html[data-theme="dark"]) .pageHeader h1 {
+  color: #E8F0F8 !important;
+}
+
+:global(html[data-theme="dark"]) .pageHeader p {
+  color: #C9D8E8 !important;
+}
+
+:global(html[data-theme="dark"]) .headerCount {
+  border: 1px solid rgba(91, 141, 184, 0.30) !important;
+  background: linear-gradient(135deg, #112136, #0F2033) !important;
+}
+
+:global(html[data-theme="dark"]) .headerCount strong {
+  color: #5AA2FF !important;
+}
+
+:global(html[data-theme="dark"]) .headerCount span {
+  color: #C9D8E8 !important;
+}
+
+:global(html[data-theme="dark"]) .panel {
+  border: 1px solid rgba(91, 141, 184, 0.30) !important;
+  background: #112136 !important;
+}
+
+:global(html[data-theme="dark"]) .panelIcon {
+  border: 1px solid rgba(91, 141, 184, 0.30) !important;
+  color: #5AA2FF !important;
+}
+
+:global(html[data-theme="dark"]) .panelHeading h2 {
+  color: #E8F0F8 !important;
+}
+
+:global(html[data-theme="dark"]) .panelHeading p {
+  color: #9DB2C8 !important;
+}
+
+:global(html[data-theme="dark"]) .field {
+  color: #C9D8E8 !important;
+}
+
+:global(html[data-theme="dark"]) .field em {
+  color: #9DB2C8 !important;
+}
+
+:global(html[data-theme="dark"]) .field input {
+  border: 1px solid rgba(91, 141, 184, 0.30) !important;
+  background: #112136 !important;
+  color: #E8F0F8 !important;
+}
+
+:global(html[data-theme="dark"]) .field input::placeholder {
+  color: #9DB2C8 !important;
+}
+
+:global(html[data-theme="dark"]) .field small {
+  color: #9DB2C8 !important;
+}
+
+:global(html[data-theme="dark"]) .formFooter {
+  border-top: 1px solid rgba(91, 141, 184, 0.30) !important;
+}
+
+:global(html[data-theme="dark"]) .formFooter p {
+  color: #9DB2C8 !important;
+}
+
+:global(html[data-theme="dark"]) .notice {
+  border: 1px solid rgba(91, 141, 184, 0.30) !important;
+  background: #0F2033 !important;
+  color: #C9D8E8 !important;
+}
+
+:global(html[data-theme="dark"]) .error {
+  border-color: hsl(0, 40%, 30%) !important;
+  background: hsl(0, 32%, 17%) !important;
+  color: hsl(0, 54%, 66%) !important;
+}
+
+:global(html[data-theme="dark"]) .success {
+  border-color: hsl(137, 38%, 30%) !important;
+  background: hsl(140, 32%, 17%) !important;
+  color: hsl(142, 50%, 66%) !important;
+}
+
+:global(html[data-theme="dark"]) .table th {
+  border-bottom: 1px solid rgba(91, 141, 184, 0.30) !important;
+  color: #9DB2C8 !important;
+}
+
+:global(html[data-theme="dark"]) .table td {
+  border-bottom: 1px solid rgba(91, 141, 184, 0.30) !important;
+  color: #C9D8E8 !important;
+}
+
+:global(html[data-theme="dark"]) .expertName > span {
+  background: #0F2033 !important;
+  color: #5AA2FF !important;
+}
+
+:global(html[data-theme="dark"]) .expertName strong {
+  color: #E8F0F8 !important;
+}
+
+:global(html[data-theme="dark"]) .expertName small {
+  color: #9DB2C8 !important;
+}
+
+:global(html[data-theme="dark"]) .active {
+  border-color: hsl(137, 38%, 30%) !important;
+  background: hsl(140, 32%, 17%) !important;
+  color: hsl(142, 50%, 66%) !important;
+}
+
+:global(html[data-theme="dark"]) .inactive {
+  border-color: rgba(91, 141, 184, 0.30) !important;
+  background: #0F2033 !important;
+  color: #9DB2C8 !important;
+}
+
+:global(html[data-theme="dark"]) .actions button {
+  border: 1px solid rgba(91, 141, 184, 0.30) !important;
+  background: #112136 !important;
+  color: #5AA2FF !important;
+}
+
+:global(html[data-theme="dark"]) .actions button:hover:not(:disabled) {
+  background: #0F2033 !important;
+}
+
+:global(html[data-theme="dark"]) .emptyState {
+  border: 1px dashed rgba(91, 141, 184, 0.30) !important;
+  color: #9DB2C8 !important;
+}
+
+:global(html[data-theme="dark"]) .emptyState svg {
+  color: #9DB2C8 !important;
+}
+
+:global(html[data-theme="dark"]) .emptyState strong {
+  color: #C9D8E8 !important;
+}
+/* <<< dark-mode (generated) */

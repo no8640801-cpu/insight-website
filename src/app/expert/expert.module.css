@@ -56,3 +56,152 @@
   .review { flex-direction: column; }
   .footer { flex-direction: column; }
 }
+
+/* >>> dark-mode (generated, do not edit) */
+:global(html[data-theme="dark"]) .page {
+  background: #0F2033 !important;
+  color: #E8F0F8 !important;
+}
+
+:global(html[data-theme="dark"]) .topbar {
+  border-bottom: 1px solid rgba(91, 141, 184, 0.30) !important;
+}
+
+:global(html[data-theme="dark"]) .brand {
+  color: #E8F0F8 !important;
+}
+
+:global(html[data-theme="dark"]) .brand small {
+  color: #9DB2C8 !important;
+}
+
+:global(html[data-theme="dark"]) .signOut {
+  border: 1px solid rgba(91, 141, 184, 0.30) !important;
+  background: #112136 !important;
+  color: #C9D8E8 !important;
+}
+
+:global(html[data-theme="dark"]) .signOut:hover {
+  color: #5AA2FF !important;
+}
+
+:global(html[data-theme="dark"]) .eyebrow {
+  color: #5AA2FF !important;
+}
+
+:global(html[data-theme="dark"]) .hero h1 {
+  color: #E8F0F8 !important;
+}
+
+:global(html[data-theme="dark"]) .hero p {
+  color: #C9D8E8 !important;
+}
+
+:global(html[data-theme="dark"]) .heroStats div {
+  border: 1px solid rgba(91, 141, 184, 0.30) !important;
+  background: #112136 !important;
+}
+
+:global(html[data-theme="dark"]) .heroStats strong {
+  color: #5AA2FF !important;
+}
+
+:global(html[data-theme="dark"]) .heroStats span {
+  color: #9DB2C8 !important;
+}
+
+:global(html[data-theme="dark"]) .inactiveNotice {
+  border: 1px solid hsl(41, 40%, 30%) !important;
+  background: hsl(40, 32%, 17%) !important;
+  color: hsl(40, 70%, 66%) !important;
+}
+
+:global(html[data-theme="dark"]) .section {
+  border: 1px solid rgba(91, 141, 184, 0.30) !important;
+  background: #112136 !important;
+}
+
+:global(html[data-theme="dark"]) .sectionHeader h2 {
+  color: #E8F0F8 !important;
+}
+
+:global(html[data-theme="dark"]) .count {
+  border: 1px solid rgba(91, 141, 184, 0.30) !important;
+  background: #0F2033 !important;
+  color: #5AA2FF !important;
+}
+
+:global(html[data-theme="dark"]) .meeting,
+:global(html[data-theme="dark"]) .review {
+  border: 1px solid rgba(91, 141, 184, 0.30) !important;
+  background: #112136 !important;
+}
+
+:global(html[data-theme="dark"]) .meetingIcon {
+  border: 1px solid rgba(91, 141, 184, 0.30) !important;
+  background: #0F2033 !important;
+  color: #5AA2FF !important;
+}
+
+:global(html[data-theme="dark"]) .meetingInfo strong,
+:global(html[data-theme="dark"]) .review strong {
+  color: #E8F0F8 !important;
+}
+
+:global(html[data-theme="dark"]) .meetingInfo span,
+:global(html[data-theme="dark"]) .review span {
+  color: #C9D8E8 !important;
+}
+
+:global(html[data-theme="dark"]) .meetingInfo small {
+  color: #9DB2C8 !important;
+}
+
+:global(html[data-theme="dark"]) .booked,
+:global(html[data-theme="dark"]) .muted {
+  border: 1px solid hsl(137, 38%, 30%) !important;
+  background: hsl(140, 32%, 17%) !important;
+  color: hsl(142, 50%, 66%) !important;
+}
+
+:global(html[data-theme="dark"]) .muted {
+  border-color: rgba(91, 141, 184, 0.30) !important;
+  background: #0F2033 !important;
+  color: #9DB2C8 !important;
+}
+
+:global(html[data-theme="dark"]) .reportLink {
+  border: 1px solid rgba(91, 141, 184, 0.30) !important;
+  background: #112136 !important;
+  color: #5AA2FF !important;
+}
+
+:global(html[data-theme="dark"]) .reportLink:hover {
+  background: #0F2033 !important;
+}
+
+:global(html[data-theme="dark"]) .empty {
+  border: 1px dashed rgba(91, 141, 184, 0.30) !important;
+  color: #9DB2C8 !important;
+}
+
+:global(html[data-theme="dark"]) .empty svg {
+  color: #9DB2C8 !important;
+}
+
+:global(html[data-theme="dark"]) .empty strong {
+  color: #C9D8E8 !important;
+}
+
+:global(html[data-theme="dark"]) .footer {
+  color: #9DB2C8 !important;
+}
+
+:global(html[data-theme="dark"]) .footerBack {
+  color: #C9D8E8 !important;
+}
+
+:global(html[data-theme="dark"]) .footerBack:hover {
+  color: #5AA2FF !important;
+}
+/* <<< dark-mode (generated) */

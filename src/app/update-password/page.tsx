@@ -12,10 +12,13 @@ import {
   Loader2,
   CheckCircle2,
 } from "lucide-react";
+import { T, useLang } from "@/lib/i18n";
+import { SiteControls } from "@/lib/theme";
 import { createClient } from "@/lib/supabase/client";
 
 export default function UpdatePasswordPage() {
   const router = useRouter();
+  const { t } = useLang();
 
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
@@ -30,12 +33,12 @@ export default function UpdatePasswordPage() {
     setError("");
 
     if (password.length < 8) {
-      setError("Password must be at least 8 characters.");
+      setError(t("Password must be at least 8 characters.", "يجب ألا تقل كلمة المرور عن 8 أحرف."));
       return;
     }
 
     if (password !== confirmPassword) {
-      setError("Passwords do not match.");
+      setError(t("Passwords do not match.", "كلمتا المرور غير متطابقتين."));
       return;
     }
 
@@ -55,7 +58,7 @@ export default function UpdatePasswordPage() {
 
       setSuccess(true);
     } catch {
-      setError("Unable to update password. Please try again.");
+      setError(t("Unable to update password. Please try again.", "تعذّر تحديث كلمة المرور. يرجى المحاولة مرة أخرى."));
     } finally {
       setLoading(false);
     }
@@ -63,6 +66,7 @@ export default function UpdatePasswordPage() {
 
   return (
     <main className="auth-page">
+      <SiteControls variant="floating" />
       <div className="auth-card">
         <Link href="/" className="auth-logo">
           <div className="logo-icon">
@@ -71,24 +75,24 @@ export default function UpdatePasswordPage() {
           <div>
             <div className="logo-name">INSIGHT.</div>
             <div className="logo-subtitle">
-              BUSINESS INTELLIGENCE
+              <T en="BUSINESS INTELLIGENCE" ar="ذكاء الأعمال" />
             </div>
           </div>
         </Link>
 
         <div className="auth-heading">
-          <div className="eyebrow">ACCOUNT SECURITY</div>
-          <h1>Set New Password.</h1>
+          <div className="eyebrow"><T en="ACCOUNT SECURITY" ar="أمان الحساب" /></div>
+          <h1><T en="Set New Password." ar="تعيين كلمة مرور جديدة." /></h1>
           <p>
-            Choose a new password for your INSIGHT account.
+            <T en="Choose a new password for your INSIGHT account." ar="اختر كلمة مرور جديدة لحسابك في INSIGHT." />
           </p>
         </div>
 
         {success ? (
           <div className="space-y-4">
             <div className="auth-message">
-              <CheckCircle2 size={20} className="inline mr-2" />
-              Your password has been updated successfully.
+              <CheckCircle2 size={20} className="inline me-2" />
+              <T en="Your password has been updated successfully." ar="تم تحديث كلمة المرور بنجاح." />
             </div>
 
             <button
@@ -96,19 +100,19 @@ export default function UpdatePasswordPage() {
               className="gold-button auth-submit"
               onClick={() => router.replace("/login")}
             >
-              Continue to Sign In
+              <T en="Continue to Sign In" ar="المتابعة إلى تسجيل الدخول" />
               <ArrowRight size={17} />
             </button>
           </div>
         ) : (
           <form onSubmit={handleSubmit} className="auth-form">
             <div className="form-field">
-              <label htmlFor="password">New Password</label>
+              <label htmlFor="password"><T en="New Password" ar="كلمة المرور الجديدة" /></label>
               <div className="password-wrapper">
                 <input
                   id="password"
                   type={showPassword ? "text" : "password"}
-                  placeholder="Enter new password"
+                  placeholder={t("Enter new password", "أدخل كلمة المرور الجديدة")}
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   required
@@ -119,7 +123,7 @@ export default function UpdatePasswordPage() {
                   type="button"
                   className="password-toggle"
                   onClick={() => setShowPassword(!showPassword)}
-                  aria-label="Toggle password visibility"
+                  aria-label={t("Toggle password visibility", "إظهار/إخفاء كلمة المرور")}
                 >
                   {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
                 </button>
@@ -127,12 +131,12 @@ export default function UpdatePasswordPage() {
             </div>
 
             <div className="form-field">
-              <label htmlFor="confirmPassword">Confirm New Password</label>
+              <label htmlFor="confirmPassword"><T en="Confirm New Password" ar="تأكيد كلمة المرور الجديدة" /></label>
               <div className="password-wrapper">
                 <input
                   id="confirmPassword"
                   type={showConfirmPassword ? "text" : "password"}
-                  placeholder="Confirm new password"
+                  placeholder={t("Confirm new password", "أكّد كلمة المرور الجديدة")}
                   value={confirmPassword}
                   onChange={(e) => setConfirmPassword(e.target.value)}
                   required
@@ -145,7 +149,7 @@ export default function UpdatePasswordPage() {
                   onClick={() =>
                     setShowConfirmPassword(!showConfirmPassword)
                   }
-                  aria-label="Toggle password visibility"
+                  aria-label={t("Toggle password visibility", "إظهار/إخفاء كلمة المرور")}
                 >
                   {showConfirmPassword ? (
                     <EyeOff size={18} />
@@ -170,11 +174,11 @@ export default function UpdatePasswordPage() {
               {loading ? (
                 <>
                   <Loader2 size={17} className="animate-spin" />
-                  Updating...
+                  <T en="Updating..." ar="جارٍ التحديث..." />
                 </>
               ) : (
                 <>
-                  Update Password
+                  <T en="Update Password" ar="تحديث كلمة المرور" />
                   <ArrowRight size={17} />
                 </>
               )}
@@ -183,7 +187,7 @@ export default function UpdatePasswordPage() {
         )}
 
         <div className="auth-switch">
-          <Link href="/login">Back to Sign In</Link>
+          <Link href="/login"><T en="Back to Sign In" ar="العودة إلى تسجيل الدخول" /></Link>
         </div>
       </div>
     </main>

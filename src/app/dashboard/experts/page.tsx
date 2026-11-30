@@ -5,6 +5,8 @@ import { ArrowLeft, ArrowRight, BarChart3, Users } from "lucide-react";
 import { createClient } from "@/lib/supabase/server";
 import { listActiveExperts, getInitials } from "@/lib/expert-directory";
 import MyBookings from "./MyBookings";
+import { T } from "@/lib/i18n";
+import { SiteControls } from "@/lib/theme";
 
 export const instant = false;
 
@@ -45,23 +47,29 @@ export default async function ExpertsPage() {
           </span>
           <span>
             <strong>INSIGHT.</strong>
-            <small>BUSINESS INTELLIGENCE</small>
+            <small><T en="BUSINESS INTELLIGENCE" ar="ذكاء الأعمال" /></small>
           </span>
         </Link>
 
-        <Link href="/dashboard" className="analysis-back">
-          <ArrowLeft size={16} />
-          Back to Dashboard
-        </Link>
+        <div className="analysis-topbar-actions">
+          <SiteControls />
+
+          <Link href="/dashboard" className="analysis-back">
+            <ArrowLeft size={16} />
+            <T en="Back to Dashboard" ar="العودة إلى لوحة التحكم" />
+          </Link>
+        </div>
       </header>
 
       <div className="analysis-content">
         <div className="analysis-intro">
-          <span className="analysis-eyebrow">PRO · ANALYSIS EXPERTS</span>
-          <h1>Consult our experts</h1>
+          <span className="analysis-eyebrow"><T en="PRO · ANALYSIS EXPERTS" ar="Pro · خبراء التحليل" /></span>
+          <h1><T en="Consult our experts" ar="استشر خبراءنا" /></h1>
           <p>
-            Pick an expert, check their schedule and book a one-hour meeting
-            to review your analysis or get advice.
+            <T
+              en="Pick an expert, check their schedule and book a one-hour meeting to review your analysis or get advice."
+              ar="اختر خبيرًا، وتحقق من جدوله، واحجز اجتماعًا لمدة ساعة لمراجعة تحليلك أو للحصول على نصيحة."
+            />
           </p>
         </div>
 
@@ -83,10 +91,10 @@ export default async function ExpertsPage() {
                 <span className="expert-card-cta">
                   {expert.bookable ? (
                     <>
-                      View schedule <ArrowRight size={14} />
+                      <T en="View schedule" ar="عرض الجدول" /> <ArrowRight size={14} />
                     </>
                   ) : (
-                    "Booking opens soon"
+                    <T en="Booking opens soon" ar="الحجز يُفتح قريبًا" />
                   )}
                 </span>
               </>
@@ -109,15 +117,15 @@ export default async function ExpertsPage() {
           {experts.length === 0 && (
             <div className="empty-state">
               <Users size={28} />
-              <h3>No experts available yet</h3>
-              <p>New experts will appear here as soon as they are added by an administrator.</p>
+              <h3><T en="No experts available yet" ar="لا يوجد خبراء متاحون بعد" /></h3>
+              <p><T en="New experts will appear here as soon as they are added by an administrator." ar="سيظهر الخبراء الجدد هنا بمجرد إضافتهم من قبل المسؤول." /></p>
             </div>
           )}
         </div>
 
         <section className="expert-section">
           <h2>
-            <Users size={18} /> My Bookings
+            <Users size={18} /> <T en="My Bookings" ar="حجوزاتي" />
           </h2>
           <MyBookings bookings={bookings ?? []} serverNow={new Date().getTime()} />
         </section>

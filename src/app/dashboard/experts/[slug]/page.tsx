@@ -5,6 +5,7 @@ import { ArrowLeft, BarChart3 } from "lucide-react";
 import { createClient } from "@/lib/supabase/server";
 import { getActiveExpert, getInitials } from "@/lib/expert-directory";
 import ExpertBooking from "../ExpertBooking";
+import { T } from "@/lib/i18n";
 
 export const instant = false;
 
@@ -52,13 +53,13 @@ export default async function ExpertSchedulePage({
           </span>
           <span>
             <strong>INSIGHT.</strong>
-            <small>BUSINESS INTELLIGENCE</small>
+            <small><T en="BUSINESS INTELLIGENCE" ar="ذكاء الأعمال" /></small>
           </span>
         </Link>
 
         <Link href="/dashboard/experts" className="analysis-back">
           <ArrowLeft size={16} />
-          All Experts
+          <T en="All Experts" ar="جميع الخبراء" />
         </Link>
       </header>
 
@@ -66,7 +67,7 @@ export default async function ExpertSchedulePage({
         <div className="expert-profile">
           <div className="expert-avatar large">{getInitials(expert.name)}</div>
           <div>
-            <span className="analysis-eyebrow">BOOK A MEETING</span>
+            <span className="analysis-eyebrow"><T en="BOOK A MEETING" ar="احجز اجتماعًا" /></span>
             <h1>{expert.name}</h1>
             <p className="expert-title">
               {expert.title}

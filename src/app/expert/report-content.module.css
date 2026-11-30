@@ -5,3 +5,26 @@
 .list { display: grid; gap: 11px; margin: 0; padding-left: 21px; color: #294b6b; }
 .list li { padding-left: 4px; }
 .muted { margin: 0; color: #71869a; font-size: 12px; }
+
+/* >>> dark-mode (generated, do not edit) */
+:global(html[data-theme="dark"]) .field {
+  border: 1px solid rgba(91, 141, 184, 0.30) !important;
+  background: #112136 !important;
+}
+
+:global(html[data-theme="dark"]) .field h3 {
+  color: #5AA2FF !important;
+}
+
+:global(html[data-theme="dark"]) .paragraph {
+  color: #C9D8E8 !important;
+}
+
+:global(html[data-theme="dark"]) .list {
+  color: #C9D8E8 !important;
+}
+
+:global(html[data-theme="dark"]) .muted {
+  color: #9DB2C8 !important;
+}
+/* <<< dark-mode (generated) */

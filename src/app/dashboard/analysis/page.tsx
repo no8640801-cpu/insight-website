@@ -13,6 +13,8 @@ import {
 } from "lucide-react";
 import { connection } from "next/server";
 import { createClient } from "@/lib/supabase/server";
+import { T } from "@/lib/i18n";
+import { SiteControls } from "@/lib/theme";
 export const instant = false;
 type AnalysisJob = {
   id: string;
@@ -34,30 +36,35 @@ function getStatus(status: string) {
     case "completed":
       return {
         label: "Completed",
+        labelAr: "مكتمل",
         className: "bg-emerald-500/10 text-emerald-400 border-emerald-500/20",
         icon: CheckCircle2,
       };
     case "processing":
       return {
         label: "Processing",
+        labelAr: "قيد المعالجة",
         className: "bg-blue-500/10 text-blue-400 border-blue-500/20",
         icon: LoaderCircle,
       };
     case "cancelled":
       return {
         label: "Cancelled",
+        labelAr: "ملغى",
         className: "bg-gray-500/10 text-gray-400 border-gray-500/20",
         icon: XCircle,
       };
     case "failed":
       return {
         label: "Failed",
+        labelAr: "فشل",
         className: "bg-red-500/10 text-red-400 border-red-500/20",
         icon: XCircle,
       };
     default:
       return {
         label: "Pending",
+        labelAr: "قيد الانتظار",
         className: "bg-amber-500/10 text-[#C6A66B] border-[#C6A66B]/20",
         icon: Clock3,
       };
@@ -72,19 +79,24 @@ function formatDate(date: string) {
   }).format(new Date(date));
 }
 
-const SPECIAL_LABELS: Record<string, string> = {
-  data_analysis: "Business Analysis",
-  competitors_analysis_and_market_research:
-    "Competitors Analysis & Market Research",
+const SPECIAL_LABELS: Record<string, { en: string; ar: string }> = {
+  data_analysis: { en: "Business Analysis", ar: "تحليل الأعمال" },
+  competitors_analysis_and_market_research: {
+    en: "Competitors Analysis & Market Research",
+    ar: "تحليل المنافسين وأبحاث السوق",
+  },
+  action_plan: { en: "Action Plan", ar: "خطة العمل" },
 };
 
 function formatAnalysisType(type: string) {
   if (SPECIAL_LABELS[type]) return SPECIAL_LABELS[type];
 
-  return type
+  const label = type
     .split("_")
     .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
     .join(" ");
+
+  return { en: label, ar: label };
 }
 
 export default async function AnalysisHistoryPage() {
@@ -98,9 +110,9 @@ export default async function AnalysisHistoryPage() {
   if (!user) {
     return (
       <main className="min-h-screen bg-[#11151B] p-8 text-[#F5F0E7]">
-        <p>Please sign in to view your analysis history.</p>
+        <p><T en="Please sign in to view your analysis history." ar="يرجى تسجيل الدخول لعرض سجل التحليلات." /></p>
         <Link href="/login" className="mt-4 inline-block text-[#C6A66B]">
-          Go to Login
+          <T en="Go to Login" ar="الانتقال إلى تسجيل الدخول" />
         </Link>
       </main>
     );
@@ -144,6 +156,7 @@ export default async function AnalysisHistoryPage() {
 
   return (
     <main className="min-h-screen bg-[#11151B] px-4 py-8 text-[#F5F0E7] sm:px-8 lg:px-10">
+      <SiteControls variant="floating" />
       <div className="mx-auto max-w-7xl space-y-8">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div>
@@ -152,17 +165,17 @@ export default async function AnalysisHistoryPage() {
               className="mb-4 inline-flex items-center gap-2 text-sm text-[#A8A8A8] transition hover:text-[#C6A66B]"
             >
               <ArrowLeft size={16} />
-              Back to Dashboard
+              <T en="Back to Dashboard" ar="العودة إلى لوحة التحكم" />
             </Link>
 
             <p className="text-xs font-semibold uppercase tracking-[0.25em] text-[#C6A66B]">
-              Your Workspace
+              <T en="Your Workspace" ar="مساحة عملك" />
             </p>
             <h1 className="mt-2 text-3xl font-semibold sm:text-4xl">
-              Analysis History
+              <T en="Analysis History" ar="سجل التحليلات" />
             </h1>
             <p className="mt-2 text-sm text-[#A8A8A8]">
-              View and manage all your business analysis requests.
+              <T en="View and manage all your business analysis requests." ar="اعرض جميع طلبات تحليل أعمالك وأدرها." />
             </p>
           </div>
 
@@ -171,23 +184,23 @@ export default async function AnalysisHistoryPage() {
             className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#C6A66B] px-5 py-3 text-sm font-semibold text-[#11151B] transition hover:bg-[#d8bb83]"
           >
             <BarChart3 size={18} />
-            New Analysis
+            <T en="New Analysis" ar="تحليل جديد" />
           </Link>
         </div>
 
         <div className="grid gap-4 sm:grid-cols-3">
           <StatCard
-            label="Total Requests"
+            label={<T en="Total Requests" ar="إجمالي الطلبات" />}
             value={total}
             icon={<FileText size={20} />}
           />
           <StatCard
-            label="Completed"
+            label={<T en="Completed" ar="مكتملة" />}
             value={completed}
             icon={<CheckCircle2 size={20} />}
           />
           <StatCard
-            label="In Progress"
+            label={<T en="In Progress" ar="قيد التنفيذ" />}
             value={inProgress}
             icon={<Clock3 size={20} />}
           />
@@ -196,35 +209,40 @@ export default async function AnalysisHistoryPage() {
         <section className="overflow-hidden rounded-2xl border border-white/10 bg-[#1B212A]">
           <div className="flex flex-col gap-2 border-b border-white/10 px-5 py-5 sm:flex-row sm:items-center sm:justify-between sm:px-7">
             <div>
-              <h2 className="text-lg font-semibold">All Analysis Requests</h2>
+              <h2 className="text-lg font-semibold"><T en="All Analysis Requests" ar="جميع طلبات التحليل" /></h2>
               <p className="mt-1 text-sm text-[#A8A8A8]">
-                Your complete analysis activity.
+                <T en="Your complete analysis activity." ar="سجل نشاط تحليلاتك الكامل." />
               </p>
             </div>
             <span className="text-sm text-[#A8A8A8]">
-              {total} {total === 1 ? "request" : "requests"}
+              <T
+                en={`${total} ${total === 1 ? "request" : "requests"}`}
+                ar={`${total} ${total === 1 ? "طلب" : "طلبات"}`}
+              />
             </span>
           </div>
 
           {error ? (
             <div className="p-8 text-center text-red-400">
-              Unable to load your analysis history. Please refresh the page.
+              <T en="Unable to load your analysis history. Please refresh the page." ar="تعذر تحميل سجل التحليلات. يرجى تحديث الصفحة." />
             </div>
           ) : jobList.length === 0 ? (
             <div className="flex flex-col items-center px-6 py-16 text-center">
               <div className="mb-4 rounded-2xl border border-[#C6A66B]/20 bg-[#C6A66B]/10 p-4 text-[#C6A66B]">
                 <FileText size={30} />
               </div>
-              <h3 className="text-lg font-semibold">No Analysis Yet</h3>
+              <h3 className="text-lg font-semibold"><T en="No Analysis Yet" ar="لا توجد تحليلات بعد" /></h3>
               <p className="mt-2 max-w-md text-sm text-[#A8A8A8]">
-                Your analysis requests will appear here after you submit your
-                first request.
+                <T
+                  en="Your analysis requests will appear here after you submit your first request."
+                  ar="ستظهر طلبات التحليل هنا بعد إرسال طلبك الأول."
+                />
               </p>
               <Link
                 href="/analysis/new"
                 className="mt-6 rounded-xl bg-[#C6A66B] px-5 py-3 text-sm font-semibold text-[#11151B] hover:bg-[#d8bb83]"
               >
-                Create Your First Analysis
+                <T en="Create Your First Analysis" ar="أنشئ أول تحليل لك" />
               </Link>
             </div>
           ) : (
@@ -244,14 +262,16 @@ export default async function AnalysisHistoryPage() {
                     <div className="min-w-0 flex-1">
                       <div className="flex flex-wrap items-center gap-3">
                         <h3 className="break-words text-base font-semibold">
-                          {job.title || "Business Analysis Request"}
+                          {job.title || (
+                            <T en="Business Analysis Request" ar="طلب تحليل أعمال" />
+                          )}
                         </h3>
 
                         <span
                           className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-medium ${status.className}`}
                         >
                           <StatusIcon size={13} />
-                          {status.label}
+                          <T en={status.label} ar={status.labelAr} />
                         </span>
                       </div>
 
@@ -261,7 +281,11 @@ export default async function AnalysisHistoryPage() {
                           {formatDate(job.created_at)}
                         </span>
                         <span>
-                          {job.plan_snapshot === "pro" ? "Pro Plan" : "Standard Plan"}
+                          {job.plan_snapshot === "pro" ? (
+                            <T en="Pro Plan" ar="باقة Pro" />
+                          ) : (
+                            <T en="Standard Plan" ar="باقة Standard" />
+                          )}
                         </span>
                       </div>
 
@@ -271,14 +295,14 @@ export default async function AnalysisHistoryPage() {
                             key={type}
                             className="rounded-lg border border-white/10 bg-[#11151B] px-2.5 py-1 text-xs text-[#C8C8C8]"
                           >
-                            {formatAnalysisType(type)}
+                            <T {...formatAnalysisType(type)} />
                           </span>
                         ))}
                       </div>
 
                       {job.status === "completed" && !report && (
                         <p className="mt-3 text-xs text-amber-400">
-                          Your analysis is completed. The report is being prepared.
+                          <T en="Your analysis is completed. The report is being prepared." ar="اكتمل تحليلك. جارٍ تجهيز التقرير." />
                         </p>
                       )}
                     </div>
@@ -289,7 +313,7 @@ export default async function AnalysisHistoryPage() {
                           href={`/dashboard/analysis/${job.id}`}
                           className="inline-flex items-center gap-2 rounded-xl bg-[#C6A66B] px-4 py-2.5 text-sm font-semibold text-[#11151B] hover:bg-[#d8bb83]"
                         >
-                          View Report
+                          <T en="View Report" ar="عرض التقرير" />
                           <ArrowRight size={16} />
                         </Link>
                       )}
@@ -304,7 +328,7 @@ export default async function AnalysisHistoryPage() {
     type="submit"
     className="rounded-xl border border-red-500/30 px-4 py-2.5 text-sm font-medium text-red-400 transition hover:bg-red-500/10"
   >
-    Cancel Request
+    <T en="Cancel Request" ar="إلغاء الطلب" />
   </button>
 </form>
 
@@ -313,19 +337,19 @@ export default async function AnalysisHistoryPage() {
                       {job.status === "processing" && (
                         <span className="inline-flex items-center gap-2 rounded-xl border border-blue-500/20 bg-blue-500/10 px-4 py-2.5 text-sm text-blue-400">
                           <LoaderCircle size={15} className="animate-spin" />
-                          In Progress
+                          <T en="In Progress" ar="قيد التنفيذ" />
                         </span>
                       )}
 
                       {job.status === "failed" && (
                         <span className="rounded-xl border border-red-500/20 px-4 py-2.5 text-sm text-red-400">
-                          Analysis Failed
+                          <T en="Analysis Failed" ar="فشل التحليل" />
                         </span>
                       )}
 
                       {job.status === "cancelled" && (
                         <span className="rounded-xl border border-white/10 px-4 py-2.5 text-sm text-[#A8A8A8]">
-                          Request Cancelled
+                          <T en="Request Cancelled" ar="تم إلغاء الطلب" />
                         </span>
                       )}
                     </div>
@@ -345,7 +369,7 @@ function StatCard({
   value,
   icon,
 }: {
-  label: string;
+  label: React.ReactNode;
   value: number;
   icon: React.ReactNode;
 }) {

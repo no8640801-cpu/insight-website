@@ -1,20 +1,21 @@
 import { createClient } from "@/lib/supabase/server";
 import { Star } from "lucide-react";
+import { T } from "@/lib/i18n";
 
-const publicReviewAnalysisLabels: Record<string, string> = {
-  business_analysis: "Business Analysis",
-  market_research: "Market Research",
-  competitor_analysis: "Competitor Analysis",
-  customer_sentiment_analysis: "Customer Sentiment Analysis",
-  ai_business_recommendations: "AI Business Recommendations",
-  financial_statements: "Financial Statements",
-  human_analyst: "Human Analyst",
-  report_review: "Report Review",
-  consultation: "Consultation",
-  custom_reports: "Custom Reports",
-  data_analysis: "Business Analysis",
-  competitors_analysis_and_market_research: "Competitors Analysis & Market Research",
-  action_plan: "Action Plan",
+const publicReviewAnalysisLabels: Record<string, { en: string; ar: string }> = {
+  business_analysis: { en: "Business Analysis", ar: "التحليل التجاري" },
+  market_research: { en: "Market Research", ar: "أبحاث السوق" },
+  competitor_analysis: { en: "Competitor Analysis", ar: "تحليل المنافسين" },
+  customer_sentiment_analysis: { en: "Customer Sentiment Analysis", ar: "تحليل آراء العملاء" },
+  ai_business_recommendations: { en: "AI Business Recommendations", ar: "توصيات الأعمال بالذكاء الاصطناعي" },
+  financial_statements: { en: "Financial Statements", ar: "القوائم المالية" },
+  human_analyst: { en: "Human Analyst", ar: "محلل بشري" },
+  report_review: { en: "Report Review", ar: "مراجعة التقرير" },
+  consultation: { en: "Consultation", ar: "استشارة" },
+  custom_reports: { en: "Custom Reports", ar: "تقارير مخصصة" },
+  data_analysis: { en: "Business Analysis", ar: "التحليل التجاري" },
+  competitors_analysis_and_market_research: { en: "Competitors Analysis & Market Research", ar: "تحليل المنافسين وأبحاث السوق" },
+  action_plan: { en: "Action Plan", ar: "خطة العمل" },
 };
 
 export default async function ApprovedReviews() {
@@ -54,13 +55,15 @@ export default async function ApprovedReviews() {
     <section id="reviews" className="section">
       <div className="site-container">
         <div className="section-heading">
-          <div className="eyebrow">CUSTOMER EXPERIENCES</div>
+          <div className="eyebrow"><T en="CUSTOMER EXPERIENCES" ar="تجارب العملاء" /></div>
 
-          <h2 className="section-title">What Our Clients Say.</h2>
+          <h2 className="section-title"><T en="What Our Clients Say." ar="ماذا يقول عملاؤنا." /></h2>
 
           <p className="section-description">
-            Feedback from customers who have received their INSIGHT analysis
-            reports.
+            <T
+              en="Feedback from customers who have received their INSIGHT analysis reports."
+              ar="آراء العملاء الذين استلموا تقارير تحليل INSIGHT الخاصة بهم."
+            />
           </p>
         </div>
 
@@ -87,8 +90,10 @@ export default async function ApprovedReviews() {
           </span>
 
           <span className="text-[#A8A8A8]">
-            Based on {approvedReviews.length} approved{" "}
-            {approvedReviews.length === 1 ? "review" : "reviews"}
+            <T
+              en={`Based on ${approvedReviews.length} approved ${approvedReviews.length === 1 ? "review" : "reviews"}`}
+              ar={`بناءً على ${approvedReviews.length} ${approvedReviews.length === 1 ? "تقييم معتمد" : "تقييمات معتمدة"}`}
+            />
           </span>
         </div>
 
@@ -100,10 +105,14 @@ export default async function ApprovedReviews() {
               ? review.analysis_types
               : [];
 
-            const typeLabels = types.map(
-              (type: string) =>
-                publicReviewAnalysisLabels[type] || type.replaceAll("_", " ")
-            );
+            const typeLabels = types.map((type: string) => {
+              const label = publicReviewAnalysisLabels[type];
+              return label ? (
+                <T en={label.en} ar={label.ar} />
+              ) : (
+                type.replaceAll("_", " ")
+              );
+            });
 
             return (
               <article
@@ -112,7 +121,16 @@ export default async function ApprovedReviews() {
               >
                 <div className="mb-3 flex items-center justify-between gap-3">
                   <span className="text-xs font-semibold uppercase tracking-wide text-[#C6A66B]">
-                    {typeLabels.join(" · ") || "INSIGHT Analysis"}
+                    {typeLabels.length > 0 ? (
+                      typeLabels.map((label: React.ReactNode, i: number) => (
+                        <span key={i}>
+                          {i > 0 && " · "}
+                          {label}
+                        </span>
+                      ))
+                    ) : (
+                      <T en="INSIGHT Analysis" ar="تحليل INSIGHT" />
+                    )}
                   </span>
                 </div>
 
@@ -139,11 +157,13 @@ export default async function ApprovedReviews() {
 
                 <div className="mt-5 border-t border-white/10 pt-4">
                   <p className="text-sm font-semibold text-[#F5F0E7]">
-                    {profile?.full_name || "INSIGHT Customer"}
+                    {profile?.full_name || (
+                      <T en="INSIGHT Customer" ar="عميل INSIGHT" />
+                    )}
                   </p>
 
                   <p className="mt-1 text-xs text-[#858585]">
-                    INSIGHT Client
+                    <T en="INSIGHT Client" ar="عميل INSIGHT" />
                   </p>
                 </div>
               </article>

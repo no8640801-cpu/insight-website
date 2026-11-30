@@ -24,24 +24,32 @@ import {
 } from "lucide-react";
 
 import { createClient } from "@/lib/supabase/client";
+import { T, useLang } from "@/lib/i18n";
+import { SiteControls } from "@/lib/theme";
 
 const analysisOptions = [
   {
     id: "data_analysis",
     title: "Business Analysis",
+    titleAr: "تحليل الأعمال",
     description: "Analyze your business data to uncover patterns, trends and insights.",
+    descriptionAr: "حلّل بيانات أعمالك لاكتشاف الأنماط والاتجاهات والرؤى.",
     icon: BarChart3,
   },
   {
     id: "competitors_analysis_and_market_research",
     title: "Competitors Analysis & Market Research",
+    titleAr: "تحليل المنافسين وأبحاث السوق",
     description: "Understand your market, competitors, strengths and weaknesses.",
+    descriptionAr: "افهم سوقك ومنافسيك ونقاط القوة والضعف.",
     icon: Globe2,
   },
   {
     id: "action_plan",
     title: "Action Plan",
+    titleAr: "خطة العمل",
     description: "Get a clear, actionable plan to improve and grow your business.",
+    descriptionAr: "احصل على خطة واضحة وقابلة للتنفيذ لتحسين أعمالك وتنميتها.",
     icon: ClipboardCheck,
   },
 ];
@@ -66,6 +74,7 @@ const MAX_FILE_SIZE = 20 * 1024 * 1024;
 const ALLOWED_EXTENSIONS = [".csv", ".xls", ".xlsx"];
 
 export default function NewAnalysisPage() {
+  const { t } = useLang();
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   const [selectedAnalyses, setSelectedAnalyses] = useState<string[]>([]);
@@ -133,12 +142,22 @@ export default function NewAnalysisPage() {
         .slice(file.name.lastIndexOf("."));
 
       if (!ALLOWED_EXTENSIONS.includes(extension)) {
-        setError(`${file.name}: Only CSV, XLS and XLSX files are allowed.`);
+        setError(
+          `${file.name}: ${t(
+            "Only CSV, XLS and XLSX files are allowed.",
+            "يُسمح فقط بملفات CSV وXLS وXLSX."
+          )}`
+        );
         continue;
       }
 
       if (file.size > MAX_FILE_SIZE) {
-        setError(`${file.name}: File size must not exceed 20 MB.`);
+        setError(
+          `${file.name}: ${t(
+            "File size must not exceed 20 MB.",
+            "يجب ألا يتجاوز حجم الملف 20 ميغابايت."
+          )}`
+        );
         continue;
       }
 
@@ -177,13 +196,13 @@ export default function NewAnalysisPage() {
     setSuccess("");
 
     if (selectedAnalyses.length === 0) {
-      setError("Please select at least one analysis type.");
+      setError(t("Please select at least one analysis type.", "يرجى اختيار نوع تحليل واحد على الأقل."));
       setShowReview(false);
       return;
     }
 
     if (!instructions.trim()) {
-      setError("Please describe what you want us to analyze.");
+      setError(t("Please describe what you want us to analyze.", "يرجى وصف ما تريد منا تحليله."));
       setShowReview(false);
       return;
     }
@@ -196,12 +215,12 @@ export default function NewAnalysisPage() {
     setSuccess("");
 
     if (selectedAnalyses.length === 0) {
-      setError("Please select at least one analysis type.");
+      setError(t("Please select at least one analysis type.", "يرجى اختيار نوع تحليل واحد على الأقل."));
       return;
     }
 
     if (!instructions.trim()) {
-      setError("Please describe what you want us to analyze.");
+      setError(t("Please describe what you want us to analyze.", "يرجى وصف ما تريد منا تحليله."));
       return;
     }
 
@@ -231,7 +250,7 @@ export default function NewAnalysisPage() {
 
       if (!response.ok) {
         throw new Error(
-          result.error || "Failed to submit your request."
+          result.error || t("Failed to submit your request.", "تعذر إرسال طلبك.")
         );
       }
 
@@ -247,7 +266,7 @@ export default function NewAnalysisPage() {
       setError(
         err instanceof Error
           ? err.message
-          : "Something went wrong. Please try again."
+          : t("Something went wrong. Please try again.", "حدث خطأ ما. يرجى المحاولة مرة أخرى.")
       );
     } finally {
       setSubmitting(false);
@@ -257,7 +276,7 @@ export default function NewAnalysisPage() {
 
   const selectedNames = analysisOptions
     .filter((item) => selectedAnalyses.includes(item.id))
-    .map((item) => item.title);
+    .map((item) => t(item.title, item.titleAr));
 
   return (
     <main className="analysis-page">
@@ -269,31 +288,37 @@ export default function NewAnalysisPage() {
 
           <span>
             <strong>INSIGHT.</strong>
-            <small>BUSINESS INTELLIGENCE</small>
+            <small><T en="BUSINESS INTELLIGENCE" ar="ذكاء الأعمال" /></small>
           </span>
         </Link>
 
-        <Link href="/dashboard" className="analysis-back">
-          <ArrowLeft size={16} />
-          Back to Dashboard
-        </Link>
+        <div className="analysis-topbar-actions">
+          <SiteControls />
+
+          <Link href="/dashboard" className="analysis-back">
+            <ArrowLeft size={16} />
+            <T en="Back to Dashboard" ar="العودة إلى لوحة التحكم" />
+          </Link>
+        </div>
       </header>
 
       <div className="analysis-content">
         <div className="analysis-intro">
           <div className="analysis-eyebrow">
             <Sparkles size={14} />
-            INTELLIGENT BUSINESS ANALYSIS
+            <T en="INTELLIGENT BUSINESS ANALYSIS" ar="تحليل الأعمال الذكي" />
           </div>
 
           <h1>
-            Turn your data into
-            <span> meaningful insights.</span>
+            <T en="Turn your data into" ar="حوّل بياناتك إلى" />
+            <span> <T en="meaningful insights." ar="رؤى ذات قيمة." /></span>
           </h1>
 
           <p>
-            Choose your analysis, upload your business data,
-            and tell us what you want to discover.
+            <T
+              en="Choose your analysis, upload your business data, and tell us what you want to discover."
+              ar="اختر التحليل، وارفع بيانات أعمالك، وأخبرنا بما تريد اكتشافه."
+            />
           </p>
         </div>
 
@@ -309,15 +334,15 @@ export default function NewAnalysisPage() {
 
             <div>
               <span className="analysis-small-label">
-                YOUR CURRENT PLAN
+                <T en="YOUR CURRENT PLAN" ar="باقتك الحالية" />
               </span>
 
               <strong>
                 {loadingPlan
-                  ? "Loading..."
+                  ? <T en="Loading..." ar="جارٍ التحميل..." />
                   : plan === "pro"
-                    ? "Pro Package"
-                    : "Standard Package"}
+                    ? <T en="Pro Package" ar="باقة Pro" />
+                    : <T en="Standard Package" ar="باقة Standard" />}
               </strong>
             </div>
           </div>
@@ -325,11 +350,11 @@ export default function NewAnalysisPage() {
           {plan === "pro" ? (
             <span className="analysis-plan-status pro-status">
               <CheckCircle2 size={15} />
-              Pro Active
+              <T en="Pro Active" ar="Pro مفعّلة" />
             </span>
           ) : (
             <Link href="/dashboard" className="analysis-upgrade-link">
-              Explore Pro <ArrowUp size={14} />
+              <T en="Explore Pro" ar="استكشف Pro" /> <ArrowUp size={14} />
             </Link>
           )}
         </section>
@@ -337,13 +362,13 @@ export default function NewAnalysisPage() {
         <section className="analysis-section">
           <div className="analysis-section-heading">
             <div>
-              <span className="analysis-step">01 / ANALYSIS TYPE</span>
-              <h2>What would you like to analyze?</h2>
-              <p>Select one or more analysis services.</p>
+              <span className="analysis-step"><T en="01 / ANALYSIS TYPE" ar="01 / نوع التحليل" /></span>
+              <h2><T en="What would you like to analyze?" ar="ماذا تريد أن تحلل؟" /></h2>
+              <p><T en="Select one or more analysis services." ar="اختر خدمة تحليل واحدة أو أكثر." /></p>
             </div>
 
             <span className="analysis-selected-count">
-              {selectedAnalyses.length} Selected
+              <T en={`${selectedAnalyses.length} Selected`} ar={`${selectedAnalyses.length} محدد`} />
             </span>
           </div>
 
@@ -364,8 +389,8 @@ export default function NewAnalysisPage() {
                   </span>
 
                   <span className="analysis-option-copy">
-                    <strong>{option.title}</strong>
-                    <small>{option.description}</small>
+                    <strong><T en={option.title} ar={option.titleAr} /></strong>
+                    <small><T en={option.description} ar={option.descriptionAr} /></small>
                   </span>
 
                   <span className="analysis-checkbox">
@@ -380,9 +405,9 @@ export default function NewAnalysisPage() {
         <section className="analysis-section">
           <div className="analysis-section-heading">
             <div>
-              <span className="analysis-step">02 / YOUR DATA</span>
-              <h2>Upload your business files</h2>
-              <p>Attach the files you want us to use in your analysis.</p>
+              <span className="analysis-step"><T en="02 / YOUR DATA" ar="02 / بياناتك" /></span>
+              <h2><T en="Upload your business files" ar="ارفع ملفات أعمالك" /></h2>
+              <p><T en="Attach the files you want us to use in your analysis." ar="أرفق الملفات التي تريد أن نستخدمها في تحليلك." /></p>
             </div>
           </div>
 
@@ -395,8 +420,8 @@ export default function NewAnalysisPage() {
               <Paperclip size={22} />
             </span>
 
-            <strong>Click to upload your files</strong>
-            <span>CSV, XLS or XLSX · Maximum 20 MB per file</span>
+            <strong><T en="Click to upload your files" ar="انقر لرفع ملفاتك" /></strong>
+            <span><T en="CSV, XLS or XLSX · Maximum 20 MB per file" ar="CSV أو XLS أو XLSX · الحد الأقصى 20 ميغابايت لكل ملف" /></span>
 
             <input
               ref={fileInputRef}
@@ -424,7 +449,7 @@ export default function NewAnalysisPage() {
                   <button
                     type="button"
                     onClick={() => removeFile(index)}
-                    aria-label={`Remove ${file.name}`}
+                    aria-label={`${t("Remove", "إزالة")} ${file.name}`}
                   >
                     <Trash2 size={17} />
                   </button>
@@ -476,11 +501,13 @@ export default function NewAnalysisPage() {
         <section className="analysis-section">
           <div className="analysis-section-heading">
             <div>
-              <span className="analysis-step">04 / INSTRUCTIONS</span>
-              <h2>Tell us what you need</h2>
+              <span className="analysis-step"><T en="04 / INSTRUCTIONS" ar="04 / التعليمات" /></span>
+              <h2><T en="Tell us what you need" ar="أخبرنا بما تحتاجه" /></h2>
               <p>
-                Describe your goals, questions and any specific
-                requirements for the analysis.
+                <T
+                  en="Describe your goals, questions and any specific requirements for the analysis."
+                  ar="صف أهدافك وأسئلتك وأي متطلبات محددة للتحليل."
+                />
               </p>
             </div>
           </div>
@@ -492,25 +519,28 @@ export default function NewAnalysisPage() {
               </span>
 
               <div>
-                <strong>Analysis Instructions</strong>
-                <small>Give us as much context as possible.</small>
+                <strong><T en="Analysis Instructions" ar="تعليمات التحليل" /></strong>
+                <small><T en="Give us as much context as possible." ar="زوّدنا بأكبر قدر ممكن من السياق." /></small>
               </div>
             </div>
 
             <textarea
               value={instructions}
               onChange={(e) => setInstructions(e.target.value)}
-              placeholder="For example: Analyze our sales performance over the last 12 months, identify our most profitable products, compare monthly trends, and suggest ways to increase revenue..."
+              placeholder={t(
+                "For example: Analyze our sales performance over the last 12 months, identify our most profitable products, compare monthly trends, and suggest ways to increase revenue...",
+                "مثال: حلّل أداء مبيعاتنا خلال آخر 12 شهرًا، وحدد أكثر منتجاتنا ربحية، وقارن الاتجاهات الشهرية، واقترح طرقًا لزيادة الإيرادات..."
+              )}
               rows={6}
             />
 
             <div className="analysis-chat-footer">
               <span>
                 <FileText size={14} />
-                Your instructions will be attached to this request.
+                <T en="Your instructions will be attached to this request." ar="ستُرفق تعليماتك بهذا الطلب." />
               </span>
 
-              <span>{instructions.length} characters</span>
+              <span><T en={`${instructions.length} characters`} ar={`${instructions.length} حرفًا`} /></span>
             </div>
           </div>
         </section>
@@ -528,19 +558,22 @@ export default function NewAnalysisPage() {
     <div>
       <strong>{success}</strong>
 
-      <p>Your request ID: {submittedJobId}</p>
+      <p><T en="Your request ID:" ar="رقم طلبك:" /> {submittedJobId}</p>
 
       <Link href="/dashboard">
-        Go to Dashboard →
+        <T en="Go to Dashboard →" ar="← الانتقال إلى لوحة التحكم" />
       </Link>
     </div>
   </div>
 )}
         <div className="analysis-submit-area">
           <div>
-            <strong>Your analysis request</strong>
+            <strong><T en="Your analysis request" ar="طلب التحليل الخاص بك" /></strong>
             <span>
-              {selectedAnalyses.length} analysis types · {files.length} files
+              <T
+                en={`${selectedAnalyses.length} analysis types · ${files.length} files`}
+                ar={`${selectedAnalyses.length} أنواع تحليل · ${files.length} ملفات`}
+              />
             </span>
           </div>
 
@@ -550,7 +583,7 @@ export default function NewAnalysisPage() {
             onClick={handleReview}
             disabled={loadingPlan}
           >
-            Review Request
+            <T en="Review Request" ar="مراجعة الطلب" />
             <ArrowUp size={18} />
           </button>
         </div>
@@ -559,35 +592,35 @@ export default function NewAnalysisPage() {
           <div className="analysis-review-panel">
             <div className="analysis-review-heading">
               <div>
-                <span className="analysis-step">REQUEST PREVIEW</span>
-                <h2>Review your analysis</h2>
+                <span className="analysis-step"><T en="REQUEST PREVIEW" ar="معاينة الطلب" /></span>
+                <h2><T en="Review your analysis" ar="راجع تحليلك" /></h2>
               </div>
 
               <button
                 type="button"
                 onClick={() => setShowReview(false)}
-                aria-label="Close preview"
+                aria-label={t("Close preview", "إغلاق المعاينة")}
               >
                 <X size={19} />
               </button>
             </div>
 
-            <p><strong>Plan:</strong> {plan.toUpperCase()}</p>
-            <p><strong>Analysis:</strong> {selectedNames.join(", ")}</p>
-            <p><strong>Files:</strong> {files.length}</p>
+            <p><strong><T en="Plan:" ar="الباقة:" /></strong> {plan.toUpperCase()}</p>
+            <p><strong><T en="Analysis:" ar="التحليل:" /></strong> {selectedNames.join(", ")}</p>
+            <p><strong><T en="Files:" ar="الملفات:" /></strong> {files.length}</p>
             <p>
               <strong>Report language:</strong>{" "}
               {reportLanguage === "ar" ? "Arabic" : "English"}
             </p>
 
             <div className="analysis-review-instructions">
-              <strong>Your instructions</strong>
+              <strong><T en="Your instructions" ar="تعليماتك" /></strong>
               <p>{instructions}</p>
             </div>
 
             
 <div className="analysis-review-note">
-  Your request is ready to be saved to your account.
+  <T en="Your request is ready to be saved to your account." ar="طلبك جاهز للحفظ في حسابك." />
 </div>
 
 <button
@@ -599,11 +632,11 @@ export default function NewAnalysisPage() {
   {submitting ? (
     <>
       <Loader2 size={17} className="animate-spin" />
-      Submitting Request...
+      <T en="Submitting Request..." ar="جارٍ إرسال الطلب..." />
     </>
   ) : (
     <>
-      Submit Analysis Request
+      <T en="Submit Analysis Request" ar="إرسال طلب التحليل" />
       <ArrowUp size={18} />
     </>
   )}

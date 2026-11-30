@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { AlertCircle, CalendarClock, Loader2 } from "lucide-react";
+import { T, useLang } from "@/lib/i18n";
 
 type Booking = {
   id: string;
@@ -35,6 +36,7 @@ export default function MyBookings({
   serverNow: number;
 }) {
   const router = useRouter();
+  const { t } = useLang();
   const [busyId, setBusyId] = useState("");
   const [error, setError] = useState("");
   const [now, setNow] = useState(serverNow);
@@ -51,7 +53,7 @@ export default function MyBookings({
   const history = bookings.filter((b) => !upcoming.includes(b));
 
   async function handleCancel(booking: Booking) {
-    if (!window.confirm("Cancel this meeting?")) return;
+    if (!window.confirm(t("Cancel this meeting?", "هل تريد إلغاء هذا الاجتماع؟"))) return;
 
     setBusyId(booking.id);
     setError("");
@@ -64,13 +66,13 @@ export default function MyBookings({
       const data = await response.json();
 
       if (!response.ok) {
-        setError(data.error || "Could not cancel the booking.");
+        setError(data.error || t("Could not cancel the booking.", "تعذر إلغاء الحجز."));
         return;
       }
 
       router.refresh();
     } catch {
-      setError("Something went wrong. Please try again.");
+      setError(t("Something went wrong. Please try again.", "حدث خطأ ما. يرجى المحاولة مرة أخرى."));
     } finally {
       setBusyId("");
     }
@@ -79,7 +81,7 @@ export default function MyBookings({
   if (bookings.length === 0) {
     return (
       <p className="expert-hint">
-        You have no meetings yet. Choose an expert above to book one.
+        <T en="You have no meetings yet. Choose an expert above to book one." ar="ليس لديك أي اجتماعات بعد. اختر خبيرًا أعلاه لحجز اجتماع." />
       </p>
     );
   }
@@ -104,16 +106,16 @@ export default function MyBookings({
               <div>
                 <strong>{booking.expert_name}</strong>
                 <span>
-                  {booking.service} · {formatWhen(booking.start_at)} (Cairo)
+                  {booking.service} · {formatWhen(booking.start_at)} <T en="(Cairo)" ar="(القاهرة)" />
                 </span>
               </div>
             </div>
 
             <div className="expert-booking-actions">
               {tooLate ? (
-                <small>Cancellation closed (under 1 hour left)</small>
+                <small><T en="Cancellation closed (under 1 hour left)" ar="أُغلق الإلغاء (أقل من ساعة متبقية)" /></small>
               ) : !booking.event_id ? (
-                <small>Cancel from your confirmation email</small>
+                <small><T en="Cancel from your confirmation email" ar="ألغِ من خلال رسالة التأكيد على بريدك" /></small>
               ) : (
                 <button
                   type="button"
@@ -124,7 +126,7 @@ export default function MyBookings({
                   {busyId === booking.id ? (
                     <Loader2 size={14} className="plan-spinner" />
                   ) : (
-                    "Cancel"
+                    <T en="Cancel" ar="إلغاء" />
                   )}
                 </button>
               )}
@@ -135,7 +137,7 @@ export default function MyBookings({
 
       {history.length > 0 && (
         <>
-          <h4 className="expert-history-title">Past &amp; cancelled</h4>
+          <h4 className="expert-history-title"><T en="Past & cancelled" ar="السابقة والملغاة" /></h4>
           {history.map((booking) => (
             <div key={booking.id} className="expert-booking-row muted">
               <div className="expert-booking-info">
@@ -149,7 +151,11 @@ export default function MyBookings({
               </div>
               <div className="expert-booking-actions">
                 <small>
-                  {booking.status === "cancelled" ? "Cancelled" : "Completed"}
+                  {booking.status === "cancelled" ? (
+                    <T en="Cancelled" ar="ملغى" />
+                  ) : (
+                    <T en="Completed" ar="مكتمل" />
+                  )}
                 </small>
               </div>
             </div>

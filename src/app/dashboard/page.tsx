@@ -27,32 +27,33 @@ import {
 
 import { createClient } from "@/lib/supabase/server";
 import { logout } from "./actions";
+import { T } from "@/lib/i18n";
+import { SiteControls } from "@/lib/theme";
 
 export const instant = false;
 
-const statusLabels: Record<string, string> = {
-  pending: "Pending",
-  processing: "Processing",
-  completed: "Completed",
-  failed: "Failed",
-  cancelled: "Cancelled",
+const statusLabels: Record<string, { en: string; ar: string }> = {
+  pending: { en: "Pending", ar: "قيد الانتظار" },
+  processing: { en: "Processing", ar: "قيد المعالجة" },
+  completed: { en: "Completed", ar: "مكتمل" },
+  failed: { en: "Failed", ar: "فشل" },
+  cancelled: { en: "Cancelled", ar: "ملغى" },
 };
 
-const analysisLabels: Record<string, string> = {
-  business_analysis: "Business Analysis",
-  market_research: "Market Research",
-  competitor_analysis: "Competitor Analysis",
-  customer_sentiment_analysis: "Customer Sentiment Analysis",
-  ai_business_recommendations: "AI Business Recommendations",
-  financial_statements: "Financial Statements",
-  human_analyst: "Human Analyst",
-  report_review: "Report Review",
-  consultation: "Consultation",
-  custom_reports: "Custom Reports",
-  data_analysis: "Business Analysis",
-  competitors_analysis_and_market_research:
-    "Competitors Analysis & Market Research",
-  action_plan: "Action Plan",
+const analysisLabels: Record<string, { en: string; ar: string }> = {
+  business_analysis: { en: "Business Analysis", ar: "التحليل التجاري" },
+  market_research: { en: "Market Research", ar: "أبحاث السوق" },
+  competitor_analysis: { en: "Competitor Analysis", ar: "تحليل المنافسين" },
+  customer_sentiment_analysis: { en: "Customer Sentiment Analysis", ar: "تحليل آراء العملاء" },
+  ai_business_recommendations: { en: "AI Business Recommendations", ar: "توصيات الأعمال بالذكاء الاصطناعي" },
+  financial_statements: { en: "Financial Statements", ar: "القوائم المالية" },
+  human_analyst: { en: "Human Analyst", ar: "محلل بشري" },
+  report_review: { en: "Report Review", ar: "مراجعة التقرير" },
+  consultation: { en: "Consultation", ar: "استشارة" },
+  custom_reports: { en: "Custom Reports", ar: "تقارير مخصصة" },
+  data_analysis: { en: "Business Analysis", ar: "التحليل التجاري" },
+  competitors_analysis_and_market_research: { en: "Competitors Analysis & Market Research", ar: "تحليل المنافسين وأبحاث السوق" },
+  action_plan: { en: "Action Plan", ar: "خطة العمل" },
 };
 
 function formatDate(date: string) {
@@ -168,19 +169,19 @@ export default async function DashboardPage() {
           <div>
             <div className="logo-name">INSIGHT.</div>
             <div className="logo-subtitle">
-              BUSINESS INTELLIGENCE
+              <T en="BUSINESS INTELLIGENCE" ar="ذكاء الأعمال" />
             </div>
           </div>
         </Link>
 
-        <div className="sidebar-label">MAIN MENU</div>
+        <div className="sidebar-label"><T en="MAIN MENU" ar="القائمة الرئيسية" /></div>
 
         <Link
           href="/dashboard"
           className="sidebar-link active"
         >
           <LayoutDashboard size={17} />
-          Dashboard
+          <T en="Dashboard" ar="لوحة التحكم" />
         </Link>
 
         {/* Analysis History */}
@@ -189,7 +190,7 @@ export default async function DashboardPage() {
           className="sidebar-link"
         >
           <BarChart3 size={17} />
-          My Analyses
+          <T en="My Analyses" ar="تحليلاتي" />
         </Link>
 
         {/* New Analysis */}
@@ -198,7 +199,7 @@ export default async function DashboardPage() {
           className="sidebar-link"
         >
           <Plus size={17} />
-          New Analysis
+          <T en="New Analysis" ar="تحليل جديد" />
         </Link>
 
         {/* Startup Consultant */}
@@ -207,7 +208,7 @@ export default async function DashboardPage() {
           className="sidebar-link"
         >
           <Rocket size={17} />
-          Startup Consultant
+          <T en="Startup Consultant" ar="مستشار الشركات الناشئة" />
         </Link>
 
         {/* Independent Data Advisor */}
@@ -216,7 +217,7 @@ export default async function DashboardPage() {
           className="sidebar-link"
         >
           <Database size={17} />
-          Data Advisor
+          <T en="Data Advisor" ar="مستشار البيانات" />
         </Link>
 
         {/* Customer Reviews */}
@@ -225,7 +226,7 @@ export default async function DashboardPage() {
           className="sidebar-link"
         >
           <MessageSquareQuote size={17} />
-          Reviews
+          <T en="Reviews" ar="التقييمات" />
         </Link>
 
         {/* Analysis Experts (Pro only) */}
@@ -235,7 +236,7 @@ export default async function DashboardPage() {
             className="sidebar-link"
           >
             <Users size={17} />
-            Analysis Experts
+            <T en="Analysis Experts" ar="خبراء التحليل" />
           </Link>
         )}
 
@@ -245,7 +246,7 @@ export default async function DashboardPage() {
             className="sidebar-link"
           >
             <Settings size={17} />
-            Settings
+            <T en="Settings" ar="الإعدادات" />
           </Link>
 
           <form action={logout}>
@@ -254,7 +255,7 @@ export default async function DashboardPage() {
               className="sidebar-link logout-button"
             >
               <LogOut size={17} />
-              Sign Out
+              <T en="Sign Out" ar="تسجيل الخروج" />
             </button>
           </form>
         </div>
@@ -265,20 +266,23 @@ export default async function DashboardPage() {
         <header className="dashboard-topbar">
           <div>
             <div className="dashboard-breadcrumb">
-              WORKSPACE / DASHBOARD
+              <T en="WORKSPACE / DASHBOARD" ar="مساحة العمل / لوحة التحكم" />
             </div>
 
-            <h1>Dashboard</h1>
+            <h1><T en="Dashboard" ar="لوحة التحكم" /></h1>
           </div>
 
-          <div className="user-profile">
-            <div className="user-avatar">
-              {displayName.charAt(0).toUpperCase()}
-            </div>
-
-            <div>
-              <div className="user-name">{displayName}</div>
-              <div className="user-email">{user.email}</div>
+          <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
+            <SiteControls />
+            <div className="user-profile">
+              <div className="user-avatar">
+                {displayName.charAt(0).toUpperCase()}
+              </div>
+  
+              <div>
+                <div className="user-name">{displayName}</div>
+                <div className="user-email">{user.email}</div>
+              </div>
             </div>
           </div>
         </header>
@@ -287,17 +291,21 @@ export default async function DashboardPage() {
         <div className="welcome-section">
           <div>
             <div className="eyebrow">
-              YOUR BUSINESS WORKSPACE
+              <T en="YOUR BUSINESS WORKSPACE" ar="مساحة عملك التجارية" />
             </div>
 
             <h2>
-              Welcome back, {displayName}.
+              <T
+                en={`Welcome back, ${displayName}.`}
+                ar={`مرحبًا بعودتك، ${displayName}.`}
+              />
             </h2>
 
             <p>
-              Your business intelligence workspace is ready.
-              Track your analysis requests and discover
-              opportunities hidden in your data.
+              <T
+                en="Your business intelligence workspace is ready. Track your analysis requests and discover opportunities hidden in your data."
+                ar="مساحة ذكاء الأعمال الخاصة بك جاهزة. تابع طلبات التحليل واكتشف الفرص الكامنة في بياناتك."
+              />
             </p>
 
             {profile?.company_name && (
@@ -313,7 +321,7 @@ export default async function DashboardPage() {
             className="gold-button"
           >
             <Plus size={17} />
-            New Analysis
+            <T en="New Analysis" ar="تحليل جديد" />
           </Link>
         </div>
 
@@ -331,22 +339,23 @@ export default async function DashboardPage() {
 
           <div className="startupConsultantPromoContent">
             <span className="startupConsultantPromoEyebrow">
-              STARTUP CONSULTANT
+              <T en="STARTUP CONSULTANT" ar="مستشار الشركات الناشئة" />
             </span>
 
-            <h2>Do you have a startup idea?</h2>
+            <h2><T en="Do you have a startup idea?" ar="هل لديك فكرة لشركة ناشئة؟" /></h2>
 
             <p>
-              Let&apos;s discuss it. Get guidance, develop your
-              business idea, and turn it into a complete
-              business plan.
+              <T
+                en="Let's discuss it. Get guidance, develop your business idea, and turn it into a complete business plan."
+                ar="دعنا نناقشها. احصل على التوجيه وطوّر فكرة مشروعك وحوّلها إلى خطة عمل متكاملة."
+              />
             </p>
 
             <Link
               href="/dashboard/startup-consultant"
               className="startupConsultantPromoButton"
             >
-              Let&apos;s Discuss
+              <T en="Let's Discuss" ar="لنتناقش" />
               <ArrowUpRight size={16} />
             </Link>
           </div>
@@ -356,32 +365,32 @@ export default async function DashboardPage() {
         <div className="dashboard-stats">
           <div className="dashboard-stat-card">
             <div className="dashboard-stat-top">
-              <span>Total Analyses</span>
+              <span><T en="Total Analyses" ar="إجمالي التحليلات" /></span>
               <FileText size={19} />
             </div>
 
             <h3>{totalAnalyses}</h3>
-            <p>Your submitted analysis requests</p>
+            <p><T en="Your submitted analysis requests" ar="طلبات التحليل التي قدمتها" /></p>
           </div>
 
           <div className="dashboard-stat-card">
             <div className="dashboard-stat-top">
-              <span>Completed Reports</span>
+              <span><T en="Completed Reports" ar="التقارير المكتملة" /></span>
               <TrendingUp size={19} />
             </div>
 
             <h3>{completedAnalyses}</h3>
-            <p>Reports ready to view</p>
+            <p><T en="Reports ready to view" ar="تقارير جاهزة للعرض" /></p>
           </div>
 
           <div className="dashboard-stat-card">
             <div className="dashboard-stat-top">
-              <span>Processing</span>
+              <span><T en="Processing" ar="قيد المعالجة" /></span>
               <Clock size={19} />
             </div>
 
             <h3>{processingAnalyses}</h3>
-            <p>Analyses currently in progress</p>
+            <p><T en="Analyses currently in progress" ar="تحليلات قيد التنفيذ حاليًا" /></p>
           </div>
         </div>
 
@@ -392,20 +401,21 @@ export default async function DashboardPage() {
 
             <div>
               <strong>
-                {pendingAnalyses} request
-                {pendingAnalyses > 1 ? "s are" : " is"} waiting
-                to be processed.
+                <T
+                  en={`${pendingAnalyses} request${pendingAnalyses > 1 ? "s are" : " is"} waiting to be processed.`}
+                  ar={`${pendingAnalyses} ${pendingAnalyses > 1 ? "طلبات في انتظار المعالجة." : "طلب في انتظار المعالجة."}`}
+                />
               </strong>
 
               <p>
-                Your requests have been received successfully.
+                <T en="Your requests have been received successfully." ar="تم استلام طلباتك بنجاح." />
               </p>
 
               <Link
                 href="/dashboard/analysis"
                 className="text-link"
               >
-                Manage Requests
+                <T en="Manage Requests" ar="إدارة الطلبات" />
                 <ArrowUpRight size={14} />
               </Link>
             </div>
@@ -416,15 +426,15 @@ export default async function DashboardPage() {
         <section className="dashboard-content-card">
           <div className="dashboard-card-heading">
             <div>
-              <h3>Your Recent Analyses</h3>
-              <p>Track your business analysis requests.</p>
+              <h3><T en="Your Recent Analyses" ar="أحدث تحليلاتك" /></h3>
+              <p><T en="Track your business analysis requests." ar="تابع طلبات التحليل التجاري الخاصة بك." /></p>
             </div>
 
             <Link
               href="/dashboard/analysis"
               className="text-link"
             >
-              View All
+              <T en="View All" ar="عرض الكل" />
               <ArrowUpRight size={15} />
             </Link>
           </div>
@@ -433,11 +443,13 @@ export default async function DashboardPage() {
             <div className="empty-state">
               <AlertCircle size={28} />
 
-              <h3>Unable to Load Analyses</h3>
+              <h3><T en="Unable to Load Analyses" ar="تعذر تحميل التحليلات" /></h3>
 
               <p>
-                We could not retrieve your analysis requests.
-                Please refresh the page and try again.
+                <T
+                  en="We could not retrieve your analysis requests. Please refresh the page and try again."
+                  ar="تعذر استرجاع طلبات التحليل الخاصة بك. يرجى تحديث الصفحة والمحاولة مرة أخرى."
+                />
               </p>
             </div>
           ) : recentAnalyses.length === 0 ? (
@@ -446,19 +458,20 @@ export default async function DashboardPage() {
                 <BarChart3 size={30} />
               </div>
 
-              <h3>No Analysis Yet</h3>
+              <h3><T en="No Analysis Yet" ar="لا توجد تحليلات بعد" /></h3>
 
               <p>
-                You haven&apos;t submitted any analysis requests.
-                Start by selecting the analysis services
-                that match your business needs.
+                <T
+                  en="You haven't submitted any analysis requests. Start by selecting the analysis services that match your business needs."
+                  ar="لم تقدم أي طلبات تحليل بعد. ابدأ باختيار خدمات التحليل التي تناسب احتياجات عملك."
+                />
               </p>
 
               <Link
                 href="/analysis/new"
                 className="gold-button"
               >
-                Start Your First Analysis
+                <T en="Start Your First Analysis" ar="ابدأ تحليلك الأول" />
                 <ArrowUpRight size={16} />
               </Link>
             </div>
@@ -479,21 +492,30 @@ export default async function DashboardPage() {
                         href={`/dashboard/analysis/${job.id}`}
                         className="font-semibold transition hover:text-[#C6A66B]"
                       >
-                        {job.title || "Business Analysis"}
+                        {job.title || <T en="Business Analysis" ar="التحليل التجاري" />}
                       </Link>
                     ) : (
                       <strong>
-                        {job.title || "Business Analysis"}
+                        {job.title || <T en="Business Analysis" ar="التحليل التجاري" />}
                       </strong>
                     )}
 
                     <p>
-                      {(job.analysis_types || [])
-                        .map(
-                          (type: string) =>
-                            analysisLabels[type] || type
+                      {(job.analysis_types || []).map(
+                        (type: string, i: number) => (
+                          <span key={`${type}-${i}`}>
+                            {i > 0 && " · "}
+                            {analysisLabels[type] ? (
+                              <T
+                                en={analysisLabels[type].en}
+                                ar={analysisLabels[type].ar}
+                              />
+                            ) : (
+                              type
+                            )}
+                          </span>
                         )
-                        .join(" · ")}
+                      )}
                     </p>
 
                     <small>
@@ -506,16 +528,23 @@ export default async function DashboardPage() {
                   >
                     {getStatusIcon(job.status)}
 
-                    {statusLabels[job.status] || job.status}
+                    {statusLabels[job.status] ? (
+                      <T
+                        en={statusLabels[job.status].en}
+                        ar={statusLabels[job.status].ar}
+                      />
+                    ) : (
+                      job.status
+                    )}
                   </div>
 
                   {job.status === "completed" && (
                     <Link
                       href={`/dashboard/analysis/${job.id}`}
-                      className="ml-2 inline-flex items-center gap-1.5 text-xs font-semibold text-[#C6A66B] transition hover:text-[#e1c58d]"
+                      className="ms-2 inline-flex items-center gap-1.5 text-xs font-semibold text-[#C6A66B] transition hover:text-[#e1c58d]"
                     >
                       <Eye size={15} />
-                      View Report
+                      <T en="View Report" ar="عرض التقرير" />
                     </Link>
                   )}
                 </div>
@@ -526,7 +555,7 @@ export default async function DashboardPage() {
 
         {/* Quick Actions */}
         <section className="quick-actions">
-          <h3>Quick Actions</h3>
+          <h3><T en="Quick Actions" ar="إجراءات سريعة" /></h3>
 
           <div className="quick-action-grid">
             <Link
@@ -538,8 +567,8 @@ export default async function DashboardPage() {
               </div>
 
               <div>
-                <h4>Create New Analysis</h4>
-                <p>Start analyzing your business data.</p>
+                <h4><T en="Create New Analysis" ar="إنشاء تحليل جديد" /></h4>
+                <p><T en="Start analyzing your business data." ar="ابدأ بتحليل بيانات عملك." /></p>
               </div>
             </Link>
 
@@ -552,8 +581,8 @@ export default async function DashboardPage() {
               </div>
 
               <div>
-                <h4>Analysis History</h4>
-                <p>Explore your previous analysis requests.</p>
+                <h4><T en="Analysis History" ar="سجل التحليلات" /></h4>
+                <p><T en="Explore your previous analysis requests." ar="استعرض طلبات التحليل السابقة." /></p>
               </div>
             </Link>
 
@@ -566,15 +595,15 @@ export default async function DashboardPage() {
               </div>
 
               <div>
-                <h4>Data Advisor</h4>
-                <p>Upload reports and ask focused questions about your data.</p>
+                <h4><T en="Data Advisor" ar="مستشار البيانات" /></h4>
+                <p><T en="Upload reports and ask focused questions about your data." ar="ارفع التقارير واطرح أسئلة محددة حول بياناتك." /></p>
               </div>
             </Link>
           </div>
         </section>
 
         <footer className="dashboard-footer">
-          INSIGHT. BUSINESS INTELLIGENCE © 2026
+          <T en="INSIGHT. BUSINESS INTELLIGENCE © 2026" ar="INSIGHT. ذكاء الأعمال © 2026" />
         </footer>
       </section>
     </main>

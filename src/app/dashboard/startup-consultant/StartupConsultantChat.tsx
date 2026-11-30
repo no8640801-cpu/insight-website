@@ -17,6 +17,7 @@ import {
   FileText,
 } from "lucide-react";
 
+import { useLang } from "@/lib/i18n";
 import styles from "./startup-consultant.module.css";
 
 type ReportFile = {
@@ -35,6 +36,9 @@ type Message = {
   files?: ReportFile[];
 };
 
+const WELCOME_AR =
+  "مرحبًا! أنا مستشارك للشركات الناشئة. حدثني عن فكرة شركتك الناشئة، ولنعمل معًا على تحويلها إلى مشروع.";
+
 const WELCOME_MESSAGE =
   "Welcome! I'm your Startup Consultant. Tell me about your startup idea, and let's work together to turn it into a business.";
 
@@ -43,6 +47,7 @@ export default function StartupConsultantChat({
 }: {
   userId: string;
 }) {
+  const { t } = useLang();
   const [sessionId, setSessionId] = useState("");
   const [messages, setMessages] = useState<Message[]>([
     {
@@ -152,7 +157,7 @@ export default function StartupConsultantChat({
 
       if (!response.ok) {
         throw new Error(
-          data.error || "The consultant is unavailable."
+          data.error || t("The consultant is unavailable.", "المستشار غير متاح حاليًا.")
         );
       }
 
@@ -174,7 +179,7 @@ export default function StartupConsultantChat({
           text:
             error instanceof Error
               ? error.message
-              : "Something went wrong. Please try again.",
+              : t("Something went wrong. Please try again.", "حدث خطأ ما. يرجى المحاولة مرة أخرى."),
           error: true,
         },
       ]);
@@ -192,8 +197,8 @@ export default function StartupConsultantChat({
           </div>
 
           <div>
-            <strong>Startup Consultant</strong>
-            <span>AI Business Advisor</span>
+            <strong>{t("Startup Consultant", "مستشار الشركات الناشئة")}</strong>
+            <span>{t("AI Business Advisor", "مستشار أعمال بالذكاء الاصطناعي")}</span>
           </div>
         </div>
 
@@ -204,7 +209,7 @@ export default function StartupConsultantChat({
           disabled={sending}
         >
           <Plus size={15} />
-          New Chat
+          {t("New Chat", "محادثة جديدة")}
         </button>
       </header>
 
@@ -226,14 +231,16 @@ export default function StartupConsultantChat({
               }
               dir="auto"
             >
-              {message.text}
+              {message.id.startsWith("welcome")
+                ? t(message.text, WELCOME_AR)
+                : message.text}
             </div>
 
             {message.files &&
               message.files.length > 0 && (
                 <div className={styles.reportFiles}>
                   <strong>
-                    Your business plan is ready
+                    {t("Your business plan is ready", "خطة عملك جاهزة")}
                   </strong>
 
                   {message.files.map((file) => (
@@ -248,8 +255,8 @@ export default function StartupConsultantChat({
 
                       <span>
                         {file.lang === "ar"
-                          ? "Arabic Business Plan"
-                          : "English Business Plan"}
+                          ? t("Arabic Business Plan", "خطة العمل بالعربية")
+                          : t("English Business Plan", "خطة العمل بالإنجليزية")}
                       </span>
 
                       <Download size={17} />
@@ -264,7 +271,7 @@ export default function StartupConsultantChat({
           <div className={styles.botMessage}>
             <div className={styles.typing}>
               <Loader2 size={16} />
-              Consultant is thinking...
+              {t("Consultant is thinking...", "المستشار يفكر...")}
             </div>
           </div>
         )}
@@ -281,7 +288,7 @@ export default function StartupConsultantChat({
           onChange={(event) =>
             setInput(event.target.value)
           }
-          placeholder="Tell me about your startup idea..."
+          placeholder={t("Tell me about your startup idea...", "حدثني عن فكرة شركتك الناشئة...")}
           rows={2}
           maxLength={4000}
           disabled={sending || !sessionId}
@@ -304,7 +311,7 @@ export default function StartupConsultantChat({
             !sessionId ||
             !input.trim()
           }
-          aria-label="Send message"
+          aria-label={t("Send message", "إرسال الرسالة")}
         >
           {sending ? (
             <Loader2 size={19} />

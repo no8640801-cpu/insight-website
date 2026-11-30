@@ -11,10 +11,13 @@ import {
   EyeOff,
   Loader2,
 } from "lucide-react";
+import { T, useLang } from "@/lib/i18n";
+import { SiteControls } from "@/lib/theme";
 import { createClient } from "@/lib/supabase/client";
 
 export default function LoginPage() {
   const router = useRouter();
+  const { t } = useLang();
 
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -46,7 +49,7 @@ export default function LoginPage() {
         await supabase.rpc("is_admin");
 
       if (adminError) {
-        setError("Unable to verify account permissions. Please try again.");
+        setError(t("Unable to verify account permissions. Please try again.", "تعذّر التحقق من صلاحيات الحساب. يرجى المحاولة مرة أخرى."));
         await supabase.auth.signOut();
         return;
       }
@@ -69,7 +72,7 @@ export default function LoginPage() {
       router.refresh();
 
     } catch {
-      setError("Unable to sign in. Please try again.");
+      setError(t("Unable to sign in. Please try again.", "تعذّر تسجيل الدخول. يرجى المحاولة مرة أخرى."));
     } finally {
       setLoading(false);
     }
@@ -77,6 +80,7 @@ export default function LoginPage() {
 
   return (
     <main className="auth-page">
+      <SiteControls variant="floating" />
       <div className="auth-card">
         <Link href="/" className="auth-logo">
           <div className="logo-icon">
@@ -86,22 +90,22 @@ export default function LoginPage() {
           <div>
             <div className="logo-name">INSIGHT.</div>
             <div className="logo-subtitle">
-              BUSINESS INTELLIGENCE
+              <T en="BUSINESS INTELLIGENCE" ar="ذكاء الأعمال" />
             </div>
           </div>
         </Link>
 
         <div className="auth-heading">
-          <div className="eyebrow">WELCOME BACK</div>
-          <h1>Welcome Back.</h1>
+          <div className="eyebrow"><T en="WELCOME BACK" ar="مرحبًا بعودتك" /></div>
+          <h1><T en="Welcome Back." ar="مرحبًا بعودتك." /></h1>
           <p>
-            Sign in to access your business intelligence dashboard.
+            <T en="Sign in to access your business intelligence dashboard." ar="سجّل الدخول للوصول إلى لوحة التحكم الخاصة بذكاء أعمالك." />
           </p>
         </div>
 
         <form onSubmit={handleLogin} className="auth-form">
           <div className="form-field">
-            <label htmlFor="email">Email Address</label>
+            <label htmlFor="email"><T en="Email Address" ar="البريد الإلكتروني" /></label>
             <input
               id="email"
               type="email"
@@ -114,13 +118,13 @@ export default function LoginPage() {
           </div>
 
           <div className="form-field">
-            <label htmlFor="password">Password</label>
+            <label htmlFor="password"><T en="Password" ar="كلمة المرور" /></label>
 
             <div className="password-wrapper">
               <input
                 id="password"
                 type={showPassword ? "text" : "password"}
-                placeholder="Enter your password"
+                placeholder={t("Enter your password", "أدخل كلمة المرور")}
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 required
@@ -131,7 +135,7 @@ export default function LoginPage() {
                 type="button"
                 className="password-toggle"
                 onClick={() => setShowPassword(!showPassword)}
-                aria-label="Toggle password visibility"
+                aria-label={t("Toggle password visibility", "إظهار/إخفاء كلمة المرور")}
               >
                 {showPassword ? (
                   <EyeOff size={18} />
@@ -145,7 +149,7 @@ export default function LoginPage() {
               href="/forgot-password"
               className="text-sm text-[#C6A66B] transition hover:text-[#e1c58d]"
             >
-              Forgot Password?
+              <T en="Forgot Password?" ar="هل نسيت كلمة المرور؟" />
             </Link>
           </div>
           </div>
@@ -164,11 +168,11 @@ export default function LoginPage() {
             {loading ? (
               <>
                 <Loader2 size={17} className="animate-spin" />
-                Signing In...
+                <T en="Signing In..." ar="جارٍ تسجيل الدخول..." />
               </>
             ) : (
               <>
-                Sign In
+                <T en="Sign In" ar="تسجيل الدخول" />
                 <ArrowRight size={17} />
               </>
             )}
@@ -176,12 +180,12 @@ export default function LoginPage() {
         </form>
 
         <div className="auth-switch">
-          Don&apos;t have an account?{" "}
-          <Link href="/register">Create Account</Link>
+          <T en="Don't have an account?" ar="ليس لديك حساب؟" />{" "}
+          <Link href="/register"><T en="Create Account" ar="إنشاء حساب" /></Link>
         </div>
 
         <Link href="/" className="auth-back">
-          Back to Home
+          <T en="Back to Home" ar="العودة إلى الرئيسية" />
         </Link>
       </div>
     </main>

@@ -478,3 +478,155 @@
     padding: 16px;
   }
 }
+
+/* >>> dark-mode (generated, do not edit) */
+:global(html[data-theme="dark"]) .customers-page {
+  background: #112136 !important;
+  color: #E8F0F8 !important;
+}
+
+:global(html[data-theme="dark"]) .customers-page .upgrades-back {
+  color: #C9D8E8 !important;
+}
+
+:global(html[data-theme="dark"]) .customers-page .upgrades-back:hover {
+  color: #5AA2FF !important;
+}
+
+:global(html[data-theme="dark"]) .customers-page .admin-eyebrow {
+  color: #5AA2FF !important;
+}
+
+:global(html[data-theme="dark"]) .customers-page .upgrades-header h1 {
+  color: #E8F0F8 !important;
+}
+
+:global(html[data-theme="dark"]) .customers-page .upgrades-header p {
+  color: #C9D8E8 !important;
+}
+
+:global(html[data-theme="dark"]) .customers-page .upgrades-refresh {
+  color: #5AA2FF !important;
+  background: #0F2033 !important;
+  border: 1px solid rgba(91, 141, 184, 0.30) !important;
+}
+
+:global(html[data-theme="dark"]) .customers-page .upgrades-refresh:hover {
+  background: #17304A !important;
+}
+
+:global(html[data-theme="dark"]) .customers-page .upgrades-summary {
+  background: linear-gradient(145deg, #0F2033, #0F2033) !important;
+  border: 1px solid rgba(91, 141, 184, 0.30) !important;
+}
+
+:global(html[data-theme="dark"]) .customers-page .upgrades-summary-icon {
+  color: #5AA2FF !important;
+  border: 1px solid rgba(91, 141, 184, 0.30) !important;
+}
+
+:global(html[data-theme="dark"]) .customers-page .upgrades-summary span {
+  color: #C9D8E8 !important;
+}
+
+:global(html[data-theme="dark"]) .customers-page .upgrades-summary strong {
+  color: #E8F0F8 !important;
+}
+
+:global(html[data-theme="dark"]) .customers-page .upgrades-alert.error {
+  color: hsl(0, 70%, 66%) !important;
+}
+
+:global(html[data-theme="dark"]) .customers-page .upgrades-alert.success {
+  color: hsl(136, 40%, 66%) !important;
+}
+
+:global(html[data-theme="dark"]) .customers-page .upgrades-section {
+  background: #0F2033 !important;
+  border: 1px solid rgba(91, 141, 184, 0.30) !important;
+}
+
+:global(html[data-theme="dark"]) .customers-page .customers-search {
+  color: #5AA2FF !important;
+  background: #112136 !important;
+  border: 1px solid rgba(91, 141, 184, 0.30) !important;
+}
+
+:global(html[data-theme="dark"]) .customers-page .customers-search input {
+  color: #E8F0F8 !important;
+}
+
+:global(html[data-theme="dark"]) .customers-page .customers-search input::placeholder {
+  color: #9DB2C8 !important;
+}
+
+:global(html[data-theme="dark"]) .customers-page .customers-filters button {
+  color: #C9D8E8 !important;
+  background: #0F2033 !important;
+  border: 1px solid rgba(91, 141, 184, 0.30) !important;
+}
+
+:global(html[data-theme="dark"]) .customers-page .customers-filters button:hover {
+  color: #5AA2FF !important;
+}
+
+:global(html[data-theme="dark"]) .customers-page .customers-filters button.active {
+  color: #5AA2FF !important;
+}
+
+:global(html[data-theme="dark"]) .customers-page .customer-row {
+  background: #0F2033 !important;
+  border: 1px solid rgba(91, 141, 184, 0.30) !important;
+}
+
+:global(html[data-theme="dark"]) .customers-page .customer-row-icon {
+  color: #5AA2FF !important;
+  border: 1px solid rgba(91, 141, 184, 0.30) !important;
+}
+
+:global(html[data-theme="dark"]) .customers-page .customer-row-info h3 {
+  color: #E8F0F8 !important;
+}
+
+:global(html[data-theme="dark"]) .customers-page .customer-row-info span {
+  color: #C9D8E8 !important;
+}
+
+:global(html[data-theme="dark"]) .customers-page .customer-row-info span svg {
+  color: #5AA2FF !important;
+}
+
+:global(html[data-theme="dark"]) .customers-page .customer-plan {
+  color: #C9D8E8 !important;
+  background: #17304A !important;
+  border: 1px solid rgba(91, 141, 184, 0.30) !important;
+}
+
+:global(html[data-theme="dark"]) .customers-page .customer-plan.pro {
+  color: #9DB2C8 !important;
+  border-color: rgba(91, 141, 184, 0.30) !important;
+}
+
+:global(html[data-theme="dark"]) .customers-page .customer-cancel-pro {
+  color: hsl(0, 64%, 66%) !important;
+  border: 1px solid hsla(0, 40%, 30%, 0.4) !important;
+}
+
+:global(html[data-theme="dark"]) .customers-page .upgrades-empty {
+  color: #C9D8E8 !important;
+  background: #0F2033 !important;
+  border: 1px dashed rgba(91, 141, 184, 0.30) !important;
+}
+
+:global(html[data-theme="dark"]) .customers-page .upgrades-empty > svg {
+  color: #5AA2FF !important;
+}
+
+:global(html[data-theme="dark"]) .customers-page .upgrades-empty h3 {
+  color: #E8F0F8 !important;
+}
+
+:global(html[data-theme="dark"]) .customers-page .upgrades-empty p {
+  color: #C9D8E8 !important;
+}
+/* <<< dark-mode (generated) */
