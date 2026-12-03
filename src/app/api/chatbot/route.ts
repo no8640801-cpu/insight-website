@@ -6,7 +6,7 @@ import { getBookingBase } from "@/lib/expert-api";
 export const maxDuration = 60;
 
 // Webhook id of the "Chat Trigger" node in the n8n assistant workflow
-const CHAT_WEBHOOK_ID = "699edee0-1cb5-4d5d-8faf-f9ebd50a3c0c";
+const CHAT_WEBHOOK_ID = "96fa8e36-5de8-40c0-9192-b544aeedce8d";
 
 function getChatUrl() {
   const explicit = process.env.N8N_CHATBOT_WEBHOOK_URL?.trim();
