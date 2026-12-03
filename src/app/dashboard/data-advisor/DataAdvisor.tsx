@@ -1,5 +1,5 @@
 "use client";
-
+ 
 import { ChangeEvent, FormEvent, useEffect, useRef, useState } from "react";
 import {
   BarChart3,
@@ -14,7 +14,7 @@ import {
 } from "lucide-react";
 import { useLang } from "@/lib/i18n";
 import styles from "./data-advisor.module.css";
-
+ 
 type Attachment = { name: string; url: string; lang?: string };
 type Message = {
   role: "user" | "bot";
@@ -23,15 +23,16 @@ type Message = {
   error?: boolean;
   welcome?: boolean;
 };
-
+ 
 const STORAGE_KEY = "insight-data-advisor-history";
 const SESSION_KEY = "insight-data-advisor-session";
+const DATASET_KEY = "insight-data-advisor-dataset";
 const WELCOME: Message = {
   role: "bot",
   welcome: true,
   text: "I’m Data Advisor. Upload a report or dataset, then tell me exactly what you want to understand. I can analyze trends, comparisons, data quality, and generate a PDF report when requested.",
 };
-
+ 
 function extractAttachments(data: Record<string, unknown>): Attachment[] {
   const candidates: unknown[] = [
     data.pdf_files,
@@ -40,7 +41,7 @@ function extractAttachments(data: Record<string, unknown>): Attachment[] {
     data.attachments,
   ];
   const result: Attachment[] = [];
-
+ 
   for (const candidate of candidates) {
     if (!Array.isArray(candidate)) continue;
     for (const item of candidate) {
@@ -63,24 +64,24 @@ function extractAttachments(data: Record<string, unknown>): Attachment[] {
       }
     }
   }
-
+ 
   const single = data.download_url || data.downloadUrl;
   if (typeof single === "string" && single) {
     result.push({ name: "Download report", url: single });
   }
-
+ 
   return result.filter(
     (item, index, all) => all.findIndex((other) => other.url === item.url) === index
   );
 }
-
+ 
 function responseText(data: Record<string, unknown>, fallback: string) {
   const value = data.reply || data.output || data.text || data.message || data.report_content;
   return typeof value === "string" && value.trim()
     ? value.trim()
     : fallback;
 }
-
+ 
 export default function DataAdvisor() {
   const { t } = useLang();
   const [messages, setMessages] = useState<Message[]>([WELCOME]);
@@ -90,7 +91,7 @@ export default function DataAdvisor() {
   const [loaded, setLoaded] = useState(false);
   const endRef = useRef<HTMLDivElement>(null);
   const fileRef = useRef<HTMLInputElement>(null);
-
+ 
   useEffect(() => {
     try {
       const saved = sessionStorage.getItem(STORAGE_KEY);
@@ -103,7 +104,7 @@ export default function DataAdvisor() {
     }
     setLoaded(true);
   }, []);
-
+ 
   useEffect(() => {
     if (!loaded) return;
     try {
@@ -112,40 +113,42 @@ export default function DataAdvisor() {
       // Ignore storage failures.
     }
   }, [messages, loaded]);
-
+ 
   useEffect(() => {
     endRef.current?.scrollIntoView({ behavior: "smooth" });
   }, [messages, sending]);
-
+ 
   function selectFiles(event: ChangeEvent<HTMLInputElement>) {
     const selected = Array.from(event.target.files || []);
     setFiles((current) => [...current, ...selected].slice(0, 5));
     event.target.value = "";
   }
-
+ 
   function removeFile(index: number) {
     setFiles((current) => current.filter((_, itemIndex) => itemIndex !== index));
   }
-
+ 
   async function sendMessage(event?: FormEvent) {
     event?.preventDefault();
     const text = input.trim();
     if ((!text && files.length === 0) || sending) return;
-
+ 
     setMessages((current) => [
       ...current,
       { role: "user", text: text || t("Please analyze the uploaded files.", "يرجى تحليل الملفات المرفوعة."), files: files.map((file) => ({ name: file.name, url: "" })) },
     ]);
     setInput("");
     setSending(true);
-
+ 
     try {
       const form = new FormData();
       form.set("message", text || "Please analyze the uploaded files.");
       form.set("session_id", sessionStorage.getItem(SESSION_KEY) || crypto.randomUUID());
+      const savedDataset = sessionStorage.getItem(DATASET_KEY);
+      if (savedDataset) form.set("dataset_key", savedDataset);
       form.set("job_id", crypto.randomUUID());
       files.forEach((file) => form.append("data", file, file.name));
-
+ 
       const response = await fetch("/api/data-advisor", { method: "POST", body: form });
       const rawResponse = await response.text();
       let data: Record<string, unknown> = {};
@@ -162,8 +165,9 @@ export default function DataAdvisor() {
         }
       }
       if (!response.ok) throw new Error(typeof data.error === "string" ? data.error : t("Data Advisor is unavailable.", "مستشار البيانات غير متاح حاليًا."));
-
+ 
       if (typeof data.session_id === "string") sessionStorage.setItem(SESSION_KEY, data.session_id);
+      if (typeof data.dataset_key === "string" && data.dataset_key) sessionStorage.setItem(DATASET_KEY, data.dataset_key);
       setMessages((current) => [
         ...current,
         { role: "bot", text: responseText(data, t("The advisor completed the request, but returned no text response.", "أنهى المستشار الطلب لكنه لم يرسل ردًا نصيًا.")), files: extractAttachments(data) },
@@ -182,7 +186,7 @@ export default function DataAdvisor() {
       setSending(false);
     }
   }
-
+ 
   return (
     <div className={styles.shell}>
       <div className={styles.hero}>
@@ -193,13 +197,13 @@ export default function DataAdvisor() {
           <p className={styles.heroText}>{t("Upload reports or datasets and describe the insight you need. Data Advisor works only with the files and instructions in this conversation.", "ارفع تقارير أو مجموعات بيانات وصف الرؤية التي تحتاجها. يعمل مستشار البيانات فقط مع الملفات والتعليمات الموجودة في هذه المحادثة.")}</p>
         </div>
       </div>
-
+ 
       <section className={styles.card} aria-label={t("Data Advisor chat", "محادثة مستشار البيانات")}>
         <header className={styles.header}>
           <span className={styles.avatar}><Bot size={19} /></span>
           <div><strong>{t("Data Advisor", "مستشار البيانات")}</strong><small>{t("Reports, datasets, trends and decisions", "التقارير ومجموعات البيانات والاتجاهات والقرارات")}</small></div>
         </header>
-
+ 
         <div className={styles.messages}>
           {messages.map((message, index) => (
             <div key={index} className={`${styles.message} ${message.role === "user" ? styles.messageUser : styles.messageBot} ${message.error ? styles.error : ""}`}>
@@ -220,13 +224,13 @@ export default function DataAdvisor() {
           {sending && <div className={`${styles.message} ${styles.messageBot}`}><div className={`${styles.bubble} ${styles.typing}`}><Loader2 size={15} className="plan-spinner" /> {t("Analyzing...", "جارٍ التحليل...")}</div></div>}
           <div ref={endRef} />
         </div>
-
+ 
         {files.length > 0 && (
           <div className={styles.selectedFiles}>
             {files.map((file, index) => <span className={styles.selectedFile} key={`${file.name}-${index}`}><FileText size={14} /> {file.name}<button className={styles.removeFile} type="button" onClick={() => removeFile(index)} aria-label={t(`Remove ${file.name}`, `إزالة ${file.name}`)}><X size={13} /></button></span>)}
           </div>
         )}
-
+ 
         <form className={styles.composer} onSubmit={sendMessage}>
           <input ref={fileRef} type="file" hidden multiple accept=".csv,.xls,.xlsx,.pdf,.txt" onChange={selectFiles} />
           <button type="button" className={`${styles.composerButton} ${styles.attachButton}`} onClick={() => fileRef.current?.click()} aria-label={t("Attach data or report", "إرفاق بيانات أو تقرير")}><Paperclip size={18} /></button>
@@ -237,3 +241,4 @@ export default function DataAdvisor() {
     </div>
   );
 }
+ 

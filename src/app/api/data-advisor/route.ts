@@ -40,6 +40,7 @@ export async function POST(request: Request) {
   const outgoing = new FormData();
   let message = "";
   let sessionId = "";
+  let datasetKey = "";
   let jobId = crypto.randomUUID();
 
   if (contentType.includes("multipart/form-data")) {
@@ -47,6 +48,7 @@ export async function POST(request: Request) {
     message = String(incoming.get("message") || "").trim();
     sessionId = String(incoming.get("session_id") || "").trim();
     jobId = String(incoming.get("job_id") || jobId).trim();
+    datasetKey = String(incoming.get("dataset_key") || "").trim();
     for (const value of incoming.getAll("data")) {
       if (value instanceof File) outgoing.append("data", value, value.name);
     }
@@ -56,6 +58,7 @@ export async function POST(request: Request) {
       message = typeof body.message === "string" ? body.message.trim() : "";
       sessionId = typeof body.session_id === "string" ? body.session_id : "";
       jobId = typeof body.job_id === "string" ? body.job_id : jobId;
+      datasetKey = typeof body.dataset_key === "string" ? body.dataset_key.trim() : "";
     } catch {
       return NextResponse.json({ error: "Invalid request." }, { status: 400 });
     }
@@ -70,6 +73,7 @@ export async function POST(request: Request) {
   outgoing.set("chatInput", message);
   outgoing.set("instructions", message);
   outgoing.set("action", "sendMessage");
+  if (datasetKey) outgoing.set("dataset_key", datasetKey);
   outgoing.set("metadata", JSON.stringify({ userId: user.id, email: user.email || "" }));
 
   const auth = getHeaderValue();
@@ -98,3 +102,4 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "Data Advisor is unavailable right now. Please try again." }, { status: 502 });
   }
 }
+ 
