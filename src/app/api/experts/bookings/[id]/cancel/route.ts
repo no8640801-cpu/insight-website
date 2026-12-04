@@ -75,7 +75,7 @@ export async function POST(
     // The workflow deletes the calendar event and emails the customer + expert.
     // It enforces the 1-hour rule again on its side.
     const response = await fetch(
-      `${base}/webhook/expert-cancel?format=json&id=${encodeURIComponent(booking.event_id)}`,
+      `${base}/webhook/cancel-booking?format=json&id=${encodeURIComponent(booking.event_id)}`,
       { cache: "no-store", signal: AbortSignal.timeout(25000) }
     );
 
