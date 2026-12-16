@@ -1,25 +1,27 @@
 import { NextResponse } from "next/server";
 import { createClient } from "@/lib/supabase/server";
+import { getBookingBase } from "@/lib/expert-api";
 
 export const runtime = "nodejs";
 export const maxDuration = 60;
 
+const CHAT_WEBHOOK_ID = "c83fc3db-883e-47d1-9176-71ee2534b20d";
+
 function getChatUrl() {
-  const url = process.env.N8N_CHATBOT_WEBHOOK_URL?.trim();
+  const explicit = process.env.N8N_CHATBOT_WEBHOOK_URL?.trim();
 
-  if (!url) return null;
+  if (explicit) return explicit;
 
-  try {
-    const parsed = new URL(url);
+  const base = getBookingBase();
 
-    if (parsed.protocol !== "https:") return null;
-
-    return parsed.toString();
-  } catch {
-    return null;
-  }
+  return base
+    ? `${base.replace(/\/$/, "")}/webhook/${CHAT_WEBHOOK_ID}/chat`
+    : null;
 }
 
+/**
+ * GET: Check whether the current customer is authenticated.
+ */
 export async function GET() {
   try {
     const supabase = await createClient();
@@ -37,6 +39,7 @@ export async function GET() {
     }
 
     return NextResponse.json({ signedIn: true });
+
   } catch (error) {
     console.error("Chat authentication error:", error);
 
@@ -47,40 +50,55 @@ export async function GET() {
   }
 }
 
+/**
+ * POST: Send authenticated messages to n8n.
+ */
 export async function POST(request: Request) {
   try {
     const supabase = await createClient();
 
-    // Authenticate using the server-side Supabase session
+    // 1. Get current Supabase session
     const {
-      data: { user },
-      error: authError,
-    } = await supabase.auth.getUser();
+      data: { session },
+      error: sessionError,
+    } = await supabase.auth.getSession();
 
-    if (authError || !user) {
+    const accessToken = session?.access_token;
+
+    // 2. Temporary authentication diagnostics
+    console.log("CHAT AUTH CHECK:", {
+      hasSession: !!session,
+      hasAccessToken: !!accessToken,
+      userId: session?.user?.id ?? null,
+      sessionError: sessionError?.message ?? null,
+    });
+
+    if (sessionError || !accessToken) {
       return NextResponse.json(
         { error: "Please sign in to chat with the assistant." },
         { status: 401 }
       );
     }
 
-    // Retrieve the session token for n8n verification
+    // 3. Verify user using Supabase Auth
     const {
-      data: { session },
-      error: sessionError,
-    } = await supabase.auth.getSession();
+      data: { user },
+      error: userError,
+    } = await supabase.auth.getUser(accessToken);
 
-    if (sessionError || !session?.access_token) {
+    if (userError || !user) {
+      console.error("CHAT USER VERIFICATION FAILED:", {
+        error: userError?.message ?? "User not found",
+      });
+
       return NextResponse.json(
-        { error: "Your session is unavailable. Please sign in again." },
+        { error: "Your session is invalid or expired. Please sign in again." },
         { status: 401 }
       );
     }
 
-    const accessToken = session.access_token;
-
-    // Validate message
-    let body: unknown;
+    // 4. Validate incoming message
+    let body: any;
 
     try {
       body = await request.json();
@@ -92,10 +110,7 @@ export async function POST(request: Request) {
     }
 
     const message =
-      typeof body === "object" &&
-      body !== null &&
-      "message" in body &&
-      typeof body.message === "string"
+      typeof body?.message === "string"
         ? body.message.trim()
         : "";
 
@@ -113,10 +128,11 @@ export async function POST(request: Request) {
       );
     }
 
+    // 5. Get n8n Production URL
     const url = getChatUrl();
 
     if (!url) {
-      console.error("Invalid or missing N8N_CHATBOT_WEBHOOK_URL");
+      console.error("N8N CHAT URL IS MISSING");
 
       return NextResponse.json(
         { error: "The assistant is not configured yet." },
@@ -124,7 +140,8 @@ export async function POST(request: Request) {
       );
     }
 
-    const headers: Record<string, string> = {
+    // 6. Prepare request headers
+    const headers: HeadersInit = {
       "Content-Type": "application/json",
     };
 
@@ -132,35 +149,44 @@ export async function POST(request: Request) {
     const n8nPassword = process.env.N8N_CHATBOT_PASSWORD?.trim();
 
     if (n8nUser && n8nPassword) {
-      const credentials = Buffer.from(`${n8nUser}:${n8nPassword}`).toString(
-        "base64"
-      );
-      headers.Authorization = `Basic ${credentials}`;
+      headers.Authorization =
+        `Basic ${Buffer.from(
+          `${n8nUser}:${n8nPassword}`
+        ).toString("base64")}`;
     }
 
-    const payload = {
+    // 7. Send message + authentication metadata to n8n
+    const n8nPayload = {
       action: "sendMessage",
       sessionId: user.id,
       chatInput: message,
+
       metadata: {
-        accessToken,
+        accessToken: accessToken,
         userId: user.id,
         email: user.email ?? "",
       },
     };
 
+    console.log("CHAT N8N REQUEST CHECK:", {
+      hasAccessToken: !!n8nPayload.metadata.accessToken,
+      hasUserId: !!n8nPayload.metadata.userId,
+      hasEmail: !!n8nPayload.metadata.email,
+    });
+
     const response = await fetch(url, {
       method: "POST",
       headers,
-      body: JSON.stringify(payload),
+      body: JSON.stringify(n8nPayload),
       cache: "no-store",
       signal: AbortSignal.timeout(55000),
     });
 
+    // 8. Handle n8n errors
     if (!response.ok) {
       const errorText = await response.text();
 
-      console.error("n8n error:", {
+      console.error("N8N RESPONSE ERROR:", {
         status: response.status,
         body: errorText.slice(0, 500),
       });
@@ -171,26 +197,37 @@ export async function POST(request: Request) {
       );
     }
 
+    // 9. Read assistant response
     const raw = await response.json();
 
-    const data = Array.isArray(raw) ? raw[0] : raw;
+    const data = Array.isArray(raw)
+      ? raw[0]
+      : raw;
 
-    const reply = data?.output ?? data?.text ?? data?.message;
+    const reply =
+      data?.output ??
+      data?.text ??
+      data?.message;
 
-    if (typeof reply !== "string" || !reply.trim()) {
-      console.error("Unexpected n8n response format");
+    if (
+      typeof reply !== "string" ||
+      !reply.trim()
+    ) {
+      console.error("INVALID N8N RESPONSE FORMAT");
 
       return NextResponse.json(
-        { error: "The assistant returned an invalid reply." },
+        { error: "The assistant returned an empty reply." },
         { status: 502 }
       );
     }
 
+    // 10. Return response to website
     return NextResponse.json({
       reply: reply.trim(),
     });
+
   } catch (error) {
-    console.error("Chatbot API error:", error);
+    console.error("CHATBOT API ERROR:", error);
 
     return NextResponse.json(
       { error: "The assistant is unavailable right now. Please try again." },
