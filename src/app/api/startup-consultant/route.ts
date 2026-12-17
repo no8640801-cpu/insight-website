@@ -1,6 +1,7 @@
 
 import { NextResponse } from "next/server";
 import { createClient } from "@/lib/supabase/server";
+import { CREDIT_COSTS, InsufficientCreditsError, NO_CREDITS_RESPONSE, refundCredits, spendCredits } from "@/lib/credits";
 
 export const maxDuration = 60;
 
@@ -89,6 +90,22 @@ export async function POST(request: Request) {
   }
 
   try {
+    await spendCredits(supabase, CREDIT_COSTS.startup_consultant, "startup_consultant", sessionId);
+  } catch (creditError) {
+    if (creditError instanceof InsufficientCreditsError) {
+      return NextResponse.json(
+        { ...NO_CREDITS_RESPONSE, required: CREDIT_COSTS.startup_consultant },
+        { status: 402 }
+      );
+    }
+    console.error("Startup Consultant credit error:", creditError);
+    return NextResponse.json(
+      { error: "Could not check your credits. Please try again." },
+      { status: 500 }
+    );
+  }
+
+  try {
     // Verify whether this conversation already has a job.
     const { data: existingJob, error: lookupError } =
       await supabase
@@ -128,6 +145,7 @@ export async function POST(request: Request) {
 
       if (insertError) {
         console.error("Startup job creation error:", insertError);
+        await refundCredits(user.id, CREDIT_COSTS.startup_consultant, sessionId);
 
         return NextResponse.json(
           { error: "Could not start this conversation. Please start a new chat." },
@@ -278,6 +296,7 @@ export async function POST(request: Request) {
     throw new Error("The consultant returned an unsupported response.");
   } catch (error) {
     console.error("Startup Consultant API error:", error);
+    await refundCredits(user.id, CREDIT_COSTS.startup_consultant, sessionId);
 
     return NextResponse.json(
       {

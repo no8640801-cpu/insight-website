@@ -2,6 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { T } from "@/lib/i18n";
+import { PRO_FEATURES, STANDARD_FEATURES } from "@/lib/plans";
 import {
   Crown,
   CheckCircle2,
@@ -12,11 +13,13 @@ import {
 type Props = {
   currentPlan: string;
   hasPendingRequest: boolean;
+  credits?: { balance: number; allowance: number; periodEnd: string } | null;
 };
 
 export default function PlanUpgradeCard({
   currentPlan,
   hasPendingRequest,
+  credits,
 }: Props) {
   const router = useRouter();
 
@@ -60,6 +63,37 @@ export default function PlanUpgradeCard({
         </div>
       </div>
 
+      {credits && (
+        <div className="plan-credits">
+          <div className="plan-credits-row">
+            <strong>
+              {credits.balance.toLocaleString("en-US")}
+              <span> / {credits.allowance.toLocaleString("en-US")}</span>{" "}
+              <T en="credits left" ar="كريدت متبقي" />
+            </strong>
+            <small>
+              <T en="Resets on" ar="يتجدد في" />{" "}
+              {new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short" }).format(new Date(credits.periodEnd))}
+            </small>
+          </div>
+          <div className="plan-credits-bar">
+            <span style={{ width: `${Math.max(0, Math.min(100, (credits.balance / credits.allowance) * 100))}%` }} />
+          </div>
+        </div>
+      )}
+
+      <div className="plan-pro-features">
+        <h4>
+          <Sparkles size={16} />
+          {isPro ? <T en="Included in your Pro plan" ar="ما تتضمنه باقة Pro" /> : <T en="Included in your Standard plan" ar="ما تتضمنه باقة Standard" />}
+        </h4>
+        <ul>
+          {(isPro ? [...STANDARD_FEATURES, ...PRO_FEATURES] : STANDARD_FEATURES).map((f) => (
+            <li key={f.en}><T en={f.en} ar={f.ar} /></li>
+          ))}
+        </ul>
+      </div>
+
       {!isPro && (
         <div className="plan-pro-features">
           <h4>
@@ -68,10 +102,10 @@ export default function PlanUpgradeCard({
           </h4>
 
           <ul>
-            <li><T en="Human expert review of your analysis" ar="مراجعة خبير بشري لتحليلك" /></li>
-            <li><T en="Direct consultation with a relevant expert" ar="استشارة مباشرة مع خبير مختص" /></li>
-            <li><T en="Review and confirmation before final PDF reports" ar="مراجعة واعتماد قبل إصدار تقارير PDF النهائية" /></li>
-            <li><T en="Priority processing" ar="معالجة ذات أولوية" /></li>
+            <li><T en="5,000 credits / month (instead of 1,500)" ar="5,000 كريدت / شهر (بدلًا من 1,500)" /></li>
+            {PRO_FEATURES.map((f) => (
+              <li key={f.en}><T en={f.en} ar={f.ar} /></li>
+            ))}
           </ul>
         </div>
       )}

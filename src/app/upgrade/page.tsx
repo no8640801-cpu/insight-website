@@ -14,30 +14,12 @@ import { createClient } from "@/lib/supabase/server";
 import CheckoutButton from "./CheckoutButton";
 import { T } from "@/lib/i18n";
 import { SiteControls } from "@/lib/theme";
+import { PLAN_CREDITS, PRO_FEATURES, STANDARD_FEATURES } from "@/lib/plans";
 
 export const instant = false;
 
 type SearchParams = Promise<{ payment?: string }>;
 
-const proFeatures = [
-  {
-    en: "Book one-hour meetings with finance, data and fraud experts",
-    ar: "احجز اجتماعات لمدة ساعة مع خبراء المالية والبيانات والاحتيال",
-  },
-  {
-    en: "Human expert review of your analysis",
-    ar: "مراجعة خبير بشري لتحليلك",
-  },
-  {
-    en: "Direct consultation with a relevant expert",
-    ar: "استشارة مباشرة مع خبير مختص",
-  },
-  {
-    en: "Review and confirmation before final PDF reports",
-    ar: "مراجعة واعتماد قبل إصدار تقارير PDF النهائية",
-  },
-  { en: "Priority processing", ar: "معالجة ذات أولوية" },
-];
 
 export default async function UpgradePage({
   searchParams,
@@ -197,8 +179,36 @@ export default async function UpgradePage({
                   </div>
                 </div>
 
+                <div className="plan-compare">
+                  <div className="plan-compare-card">
+                    <span className="plan-badge standard">STANDARD</span>
+                    <strong className="plan-compare-credits">
+                      {PLAN_CREDITS.standard.toLocaleString("en-US")}{" "}
+                      <T en="Credits / month" ar="كريدت / شهر" />
+                    </strong>
+                    <ul>
+                      {STANDARD_FEATURES.map((feature) => (
+                        <li key={feature.en}><T en={feature.en} ar={feature.ar} /></li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  <div className="plan-compare-card pro">
+                    <span className="plan-badge pro">PRO</span>
+                    <strong className="plan-compare-credits">
+                      {PLAN_CREDITS.pro.toLocaleString("en-US")}{" "}
+                      <T en="Credits / month" ar="كريدت / شهر" />
+                    </strong>
+                    <ul>
+                      {PRO_FEATURES.map((feature) => (
+                        <li key={feature.en}><T en={feature.en} ar={feature.ar} /></li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
+
                 <ul className="upgrade-feature-list">
-                  {proFeatures.map((feature) => (
+                  {PRO_FEATURES.map((feature) => (
                     <li key={feature.en}>
                       <CheckCircle2 size={16} />
                       <T en={feature.en} ar={feature.ar} />

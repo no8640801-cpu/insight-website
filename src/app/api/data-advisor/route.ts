@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { createClient } from "@/lib/supabase/server";
 import { getBookingBase } from "@/lib/expert-api";
+import { CREDIT_COSTS, InsufficientCreditsError, NO_CREDITS_RESPONSE, refundCredits, spendCredits } from "@/lib/credits";
 
 export const maxDuration = 120;
 
@@ -76,6 +77,16 @@ export async function POST(request: Request) {
   if (datasetKey) outgoing.set("dataset_key", datasetKey);
   outgoing.set("metadata", JSON.stringify({ userId: user.id, email: user.email || "" }));
 
+  try {
+    await spendCredits(supabase, CREDIT_COSTS.data_advisor, "data_advisor", jobId);
+  } catch (creditError) {
+    if (creditError instanceof InsufficientCreditsError) {
+      return NextResponse.json({ ...NO_CREDITS_RESPONSE, required: CREDIT_COSTS.data_advisor }, { status: 402 });
+    }
+    console.error("Data Advisor credit error:", creditError);
+    return NextResponse.json({ error: "Could not check your credits. Please try again." }, { status: 500 });
+  }
+
   const auth = getHeaderValue();
   const headers: HeadersInit = auth ? { [auth.name]: auth.value } : {};
 
@@ -99,6 +110,7 @@ export async function POST(request: Request) {
     return NextResponse.json({ ...normalized, session_id: sessionId || user.id, job_id: jobId });
   } catch (error) {
     console.error("Data Advisor error:", error);
+    await refundCredits(user.id, CREDIT_COSTS.data_advisor, jobId);
     return NextResponse.json({ error: "Data Advisor is unavailable right now. Please try again." }, { status: 502 });
   }
 }

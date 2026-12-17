@@ -1,6 +1,13 @@
 
 import { NextResponse } from "next/server";
 import { createClient } from "@/lib/supabase/server";
+import {
+  CREDIT_COSTS,
+  InsufficientCreditsError,
+  NO_CREDITS_RESPONSE,
+  refundCredits,
+  spendCredits,
+} from "@/lib/credits";
 
 const BUCKET_NAME = "analysis-files";
 const MAX_FILE_SIZE = 20 * 1024 * 1024;
@@ -43,6 +50,7 @@ export async function POST(request: Request) {
   }
 
   let webhookDispatchStarted = false;
+  let creditsSpent = 0;
 
   try {
     // 2. Read submitted form
@@ -229,6 +237,26 @@ export async function POST(request: Request) {
       }
     }
 
+    // 5b. Charge credits (refunded automatically if the request cannot be started)
+    const creditCost = analysisTypes.reduce(
+      (sum, type) =>
+        sum + CREDIT_COSTS[type as keyof typeof CREDIT_COSTS],
+      0
+    );
+
+    try {
+      await spendCredits(supabase, creditCost, "analysis", analysisTypes.join(","));
+      creditsSpent = creditCost;
+    } catch (creditError) {
+      if (creditError instanceof InsufficientCreditsError) {
+        return NextResponse.json(
+          { ...NO_CREDITS_RESPONSE, required: creditCost },
+          { status: 402 }
+        );
+      }
+      throw creditError;
+    }
+
     // 6. Create one analysis job for the customer's request
     const title = `Analysis - ${new Date()
       .toISOString()
@@ -248,6 +276,8 @@ export async function POST(request: Request) {
       .single();
 
     if (jobError || !job) {
+      await refundCredits(user.id, creditsSpent, "job_not_created");
+      creditsSpent = 0;
       return NextResponse.json(
         {
           error:
@@ -412,6 +442,12 @@ export async function POST(request: Request) {
             : "Unknown webhook error"
         );
 
+      if (failedWebhooks.length === webhookGroups.length) {
+        // Nothing was started, so give the credits back.
+        await refundCredits(user.id, creditsSpent, job.id);
+        creditsSpent = 0;
+      }
+
       if (failedWebhooks.length > 0) {
         console.error("Some analysis webhooks failed:", {
           job_id: job.id,
@@ -466,6 +502,10 @@ export async function POST(request: Request) {
     }
   } catch (error) {
     console.error("Analysis submission error:", error);
+
+    if (creditsSpent > 0 && !webhookDispatchStarted) {
+      await refundCredits(user.id, creditsSpent, "submission_failed");
+    }
 
     return NextResponse.json(
       {

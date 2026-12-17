@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { createClient } from "@/lib/supabase/server";
 import { getBookingBase } from "@/lib/expert-api";
+import { CREDIT_COSTS, InsufficientCreditsError, NO_CREDITS_RESPONSE, refundCredits, spendCredits } from "@/lib/credits";
 
 export const maxDuration = 60;
 
@@ -139,6 +140,19 @@ export async function POST(request: Request) {
       );
     }
 
+    // 5b. Charge credits for this message (refunded if the assistant fails)
+    try {
+      await spendCredits(supabase, CREDIT_COSTS.ai_assistant, "ai_assistant");
+    } catch (creditError) {
+      if (creditError instanceof InsufficientCreditsError) {
+        return NextResponse.json(
+          { ...NO_CREDITS_RESPONSE, required: CREDIT_COSTS.ai_assistant },
+          { status: 402 }
+        );
+      }
+      throw creditError;
+    }
+
     // 6. Prepare request headers
     const headers: HeadersInit = {
       "Content-Type": "application/json",
@@ -190,6 +204,8 @@ export async function POST(request: Request) {
         body: errorText.slice(0, 500),
       });
 
+      await refundCredits(user.id, CREDIT_COSTS.ai_assistant);
+
       return NextResponse.json(
         { error: "The assistant could not process your message." },
         { status: 502 }
@@ -213,6 +229,7 @@ export async function POST(request: Request) {
       !reply.trim()
     ) {
       console.error("INVALID N8N RESPONSE FORMAT");
+      await refundCredits(user.id, CREDIT_COSTS.ai_assistant);
 
       return NextResponse.json(
         { error: "The assistant returned an empty reply." },

@@ -121,6 +121,17 @@ export default async function DashboardPage() {
 
   const currentPlan = planData?.plan || "standard";
 
+  // Credit balance (also applies the monthly reset when it is due)
+  const { data: creditRows } = await supabase.rpc("get_credit_balance");
+  const creditRow = Array.isArray(creditRows) ? creditRows[0] : creditRows;
+  const credits = creditRow
+    ? {
+        balance: Number(creditRow.balance),
+        allowance: Number(creditRow.allowance),
+        periodEnd: String(creditRow.period_end),
+      }
+    : null;
+
   // Check pending upgrade request
   const { data: pendingRequest } = await supabase
     .from("plan_upgrade_requests")
@@ -329,6 +340,7 @@ export default async function DashboardPage() {
         <PlanUpgradeCard
           currentPlan={currentPlan}
           hasPendingRequest={hasPendingRequest}
+          credits={credits}
         />
 
         {/* Startup Consultant Promotion */}
