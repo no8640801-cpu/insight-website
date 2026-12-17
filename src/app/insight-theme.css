@@ -148,3 +148,19 @@ input:focus, select:focus, textarea:focus { border-color: #075FD8; outline-color
 .dashboard-sidebar .auth-logo { gap: 10px; }
 .dashboard-sidebar .logo-subtitle { color: #FFFFFF !important; font-size: 12px; font-weight: 700; letter-spacing: 0; }
 .dashboard-sidebar .sidebar-label { color: #DCEAF5 !important; font-size: 11px; font-weight: 700; }
+
+/* Admin top bar: theme, language, sign out */
+.admin-topbar { display: flex; justify-content: flex-end; align-items: center; gap: 10px; padding: 10px 5%; background: #075FD8; color: #FFFFFF; }
+html[data-theme="dark"] .admin-topbar { background: #0F2033; }
+.admin-signout { display: inline-flex; align-items: center; gap: 7px; height: 32px; padding: 0 14px; border: 1px solid rgba(255,255,255,.6); border-radius: 999px; background: transparent; color: #FFFFFF; font: inherit; font-size: 12px; cursor: pointer; }
+.admin-signout:hover { background: rgba(255,255,255,.14); }
+
+/* Reviews page follows light mode too */
+html:not([data-theme="dark"]) .admin-reviews { background: #FFFFFF; color: #102A43; }
+html:not([data-theme="dark"]) .admin-reviews [class*="bg-[#"] { background-color: #F4F8FC; }
+html:not([data-theme="dark"]) .admin-reviews [class*="text-[#A8A8A8]"] { color: #52677D; }
+
+/* Analysis Management */
+.admin-cancel { display: inline-block; padding: 6px 12px; border: 1px solid #C0392B; border-radius: 6px; background: transparent; color: #C0392B; font: inherit; font-size: 12px; cursor: pointer; list-style: none; }
+.admin-table details form { margin-top: 6px; }
+html[data-theme="dark"] .admin-cancel { color: #FF8A80; border-color: #FF8A80; }

@@ -149,6 +149,7 @@ export default async function DashboardPage() {
   const { data: analyses, error: analysesError } = await supabase
     .from("analysis_jobs")
     .select("id, title, analysis_types, status, created_at")
+      .neq("title", "Startup Consultant")
     .eq("user_id", user.id)
     .order("created_at", { ascending: false });
 

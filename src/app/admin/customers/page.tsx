@@ -1,6 +1,7 @@
 
 "use client";
 
+import { T } from "@/lib/i18n";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import {
@@ -189,18 +190,18 @@ export default function AdminCustomersPage() {
               onClick={() => router.push("/admin")}
             >
               <ArrowLeft size={16} />
-              Back to Dashboard
+              <T en="Back to Dashboard" ar="العودة للوحة التحكم" />
             </button>
 
             <div className="admin-eyebrow">
               <Users size={14} />
-              CUSTOMER MANAGEMENT
+              <T en="CUSTOMER MANAGEMENT" ar="إدارة العملاء" />
             </div>
 
-            <h1>Customers</h1>
+            <h1><T en="Customers" ar="العملاء" /></h1>
 
             <p>
-              View all customer accounts and manage their subscription plans.
+              <T en="View all customer accounts and manage their subscription plans." ar="اعرض كل حسابات العملاء وأدر باقاتهم." />
             </p>
           </div>
 
@@ -213,7 +214,7 @@ export default function AdminCustomersPage() {
               size={15}
               className={loading ? "customers-spinning" : ""}
             />
-            Refresh
+            <T en="Refresh" ar="تحديث" />
           </button>
         </div>
 
@@ -225,7 +226,7 @@ export default function AdminCustomersPage() {
             </div>
 
             <div>
-              <span>Total Customers</span>
+              <span><T en="Total Customers" ar="إجمالي العملاء" /></span>
               <strong>{customers.length}</strong>
             </div>
           </div>
@@ -236,7 +237,7 @@ export default function AdminCustomersPage() {
             </div>
 
             <div>
-              <span>Pro Accounts</span>
+              <span><T en="Pro Accounts" ar="حسابات Pro" /></span>
               <strong>{proCount}</strong>
             </div>
           </div>
@@ -260,14 +261,14 @@ export default function AdminCustomersPage() {
 
           <div className="customers-section-heading">
             <div>
-              <h2>All Customers</h2>
+              <h2><T en="All Customers" ar="كل العملاء" /></h2>
               <p>
-                Manage customer accounts and subscription status.
+                <T en="Manage customer accounts and subscription status." ar="أدر حسابات العملاء وحالة الاشتراك." />
               </p>
             </div>
 
             <span className="customers-total-badge">
-              {customers.length} Accounts
+              {customers.length} <T en="Accounts" ar="حساب" />
             </span>
           </div>
 
@@ -304,17 +305,17 @@ export default function AdminCustomersPage() {
           {loading ? (
             <div className="upgrades-empty">
               <RefreshCw size={27} className="customers-spinning" />
-              <h3>Loading Customers</h3>
-              <p>Please wait while customer data is being loaded.</p>
+              <h3><T en="Loading Customers" ar="جارٍ تحميل العملاء" /></h3>
+              <p><T en="Please wait while customer data is being loaded." ar="انتظر أثناء تحميل بيانات العملاء." /></p>
             </div>
           ) : visibleCustomers.length === 0 ? (
             <div className="upgrades-empty">
               <Users size={32} />
-              <h3>No Customers Found</h3>
+              <h3><T en="No Customers Found" ar="لا يوجد عملاء" /></h3>
               <p>
                 {customers.length === 0
-                  ? "Registered customers will appear here."
-                  : "Try a different search or filter."}
+                  ? <T en="Registered customers will appear here." ar="سيظهر العملاء المسجلون هنا." />
+                  : <T en="Try a different search or filter." ar="جرّب بحثًا أو تصنيفًا آخر." />}
               </p>
             </div>
           ) : (
@@ -331,7 +332,7 @@ export default function AdminCustomersPage() {
 
                     <div className="customer-row-info">
                       <h3>
-                        {customer.full_name || "Unnamed customer"}
+                        {customer.full_name || <T en="Unnamed customer" ar="عميل بدون اسم" />}
                       </h3>
 
                       {customer.email && (
@@ -349,7 +350,7 @@ export default function AdminCustomersPage() {
                       )}
 
                       <span className="customers-joined">
-                        Joined: {formatDate(customer.created_at)}
+                        <T en="Joined:" ar="تاريخ الانضمام:" /> {formatDate(customer.created_at)}
                       </span>
                     </div>
                   </div>
@@ -373,8 +374,8 @@ export default function AdminCustomersPage() {
                         <X size={15} />
 
                         {cancellingId === customer.id
-                          ? "Cancelling..."
-                          : "Cancel Pro"}
+                          ? <T en="Cancelling..." ar="جارٍ الإلغاء..." />
+                          : <T en="Cancel Pro" ar="إلغاء Pro" />}
                       </button>
                     )}
                   </div>

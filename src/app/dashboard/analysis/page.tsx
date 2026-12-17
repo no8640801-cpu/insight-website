@@ -123,6 +123,7 @@ export default async function AnalysisHistoryPage() {
     .select(
       "id, title, analysis_types, status, plan_snapshot, created_at, updated_at"
     )
+      .neq("title", "Startup Consultant")
     .eq("user_id", user.id)
     .order("created_at", { ascending: false });
 

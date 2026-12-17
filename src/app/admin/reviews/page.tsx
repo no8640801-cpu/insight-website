@@ -1,3 +1,4 @@
+import { T } from "@/lib/i18n";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { ArrowLeft, Check, Clock3, MessageSquareQuote, Star, X } from "lucide-react";
@@ -60,25 +61,25 @@ export default async function AdminReviewsPage({ searchParams }: { searchParams:
   const rejectedCount = allReviews.filter((review) => review.status === "rejected").length;
 
   return (
-    <main className="min-h-screen bg-[#11151B] px-4 py-8 text-[#F5F0E7] sm:px-8 lg:px-10">
+    <main className="admin-reviews min-h-screen bg-[#11151B] px-4 py-8 text-[#F5F0E7] sm:px-8 lg:px-10">
       <div className="mx-auto max-w-6xl space-y-8">
         <Link href="/admin" className="inline-flex items-center gap-2 text-sm text-[#A8A8A8] transition hover:text-[#C6A66B]">
-          <ArrowLeft size={16} /> Back to Admin Dashboard
+          <ArrowLeft size={16} /> <T en="Back to Admin Dashboard" ar="العودة للوحة المدير" />
         </Link>
 
         <header className="rounded-2xl border border-white/10 bg-[#1B212A] p-6 sm:p-8">
           <div className="flex items-center gap-3">
             <div className="rounded-xl bg-[#C6A66B]/10 p-3 text-[#C6A66B]"><MessageSquareQuote size={24} /></div>
             <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#C6A66B]">CUSTOMER FEEDBACK</p>
-              <h1 className="mt-1 text-3xl font-semibold">Reviews Management</h1>
+              <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#C6A66B]"><T en="CUSTOMER FEEDBACK" ar="آراء العملاء" /></p>
+              <h1 className="mt-1 text-3xl font-semibold"><T en="Reviews Management" ar="إدارة التقييمات" /></h1>
             </div>
           </div>
-          <p className="mt-3 text-sm text-[#A8A8A8]">Review customer feedback and approve only the reviews that should appear publicly on INSIGHT.</p>
+          <p className="mt-3 text-sm text-[#A8A8A8]"><T en="Review customer feedback and approve only the reviews that should appear publicly on INSIGHT." ar="راجع آراء العملاء ووافق على ما يُنشر على INSIGHT." /></p>
         </header>
 
-        {params.updated === "1" && <div className="rounded-xl border border-emerald-500/20 bg-emerald-500/10 p-4 text-sm text-emerald-300">Review status updated successfully.</div>}
-        {params.error && <div className="rounded-xl border border-red-500/20 bg-red-500/10 p-4 text-sm text-red-300">The review could not be updated. Please refresh and try again.</div>}
+        {params.updated === "1" && <div className="rounded-xl border border-emerald-500/20 bg-emerald-500/10 p-4 text-sm text-emerald-300"><T en="Review status updated successfully." ar="تم تحديث حالة التقييم." /></div>}
+        {params.error && <div className="rounded-xl border border-red-500/20 bg-red-500/10 p-4 text-sm text-red-300"><T en="The review could not be updated. Please refresh and try again." ar="تعذّر تحديث التقييم. حدّث الصفحة وحاول مرة أخرى." /></div>}
 
         <section className="grid gap-4 sm:grid-cols-3">
           {[
@@ -93,14 +94,14 @@ export default async function AdminReviewsPage({ searchParams }: { searchParams:
 
         <section className="space-y-4">
           <div>
-            <h2 className="text-xl font-semibold">All Customer Reviews</h2>
-            <p className="mt-1 text-sm text-[#A8A8A8]">Newest submissions appear first.</p>
+            <h2 className="text-xl font-semibold"><T en="All Customer Reviews" ar="كل التقييمات" /></h2>
+            <p className="mt-1 text-sm text-[#A8A8A8]"><T en="Newest submissions appear first." ar="الأحدث أولًا." /></p>
           </div>
 
           {error ? (
-            <div className="rounded-xl border border-red-500/20 bg-red-500/10 p-5 text-sm text-red-300">Unable to load reviews. Check the customer_reviews table and its admin read policy.</div>
+            <div className="rounded-xl border border-red-500/20 bg-red-500/10 p-5 text-sm text-red-300"><T en="Unable to load reviews. Check the customer_reviews table and its admin read policy." ar="تعذّر تحميل التقييمات. راجع جدول customer_reviews وصلاحياته." /></div>
           ) : allReviews.length === 0 ? (
-            <div className="rounded-2xl border border-white/10 bg-[#1B212A] p-8 text-center text-sm text-[#A8A8A8]">No customer reviews have been submitted yet.</div>
+            <div className="rounded-2xl border border-white/10 bg-[#1B212A] p-8 text-center text-sm text-[#A8A8A8]"><T en="No customer reviews have been submitted yet." ar="لا توجد تقييمات بعد." /></div>
           ) : (
             allReviews.map((review) => {
               const profile = profileById.get(review.user_id);
@@ -126,14 +127,14 @@ export default async function AdminReviewsPage({ searchParams }: { searchParams:
                         <form action={setReviewStatus}>
                           <input type="hidden" name="review_id" value={review.id} />
                           <input type="hidden" name="status" value="approved" />
-                          <button type="submit" className="inline-flex items-center gap-2 rounded-lg bg-emerald-500/15 px-4 py-2 text-xs font-semibold text-emerald-300 transition hover:bg-emerald-500/25"><Check size={14} /> Approve</button>
+                          <button type="submit" className="inline-flex items-center gap-2 rounded-lg bg-emerald-500/15 px-4 py-2 text-xs font-semibold text-emerald-300 transition hover:bg-emerald-500/25"><Check size={14} /> <T en="Approve" ar="قبول" /></button>
                         </form>
                       )}
                       {review.status !== "rejected" && (
                         <form action={setReviewStatus}>
                           <input type="hidden" name="review_id" value={review.id} />
                           <input type="hidden" name="status" value="rejected" />
-                          <button type="submit" className="inline-flex items-center gap-2 rounded-lg bg-red-500/10 px-4 py-2 text-xs font-semibold text-red-300 transition hover:bg-red-500/20"><X size={14} /> Reject</button>
+                          <button type="submit" className="inline-flex items-center gap-2 rounded-lg bg-red-500/10 px-4 py-2 text-xs font-semibold text-red-300 transition hover:bg-red-500/20"><X size={14} /> <T en="Reject" ar="رفض" /></button>
                         </form>
                       )}
                     </div>

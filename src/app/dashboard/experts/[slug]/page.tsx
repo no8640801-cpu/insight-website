@@ -39,6 +39,7 @@ export default async function ExpertSchedulePage({
   const { data: jobs } = await supabase
     .from("analysis_jobs")
     .select("id, title")
+      .neq("title", "Startup Consultant")
     .eq("user_id", user.id)
     .eq("status", "completed")
     .order("created_at", { ascending: false })

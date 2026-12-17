@@ -1,5 +1,6 @@
 "use client";
 
+import { T } from "@/lib/i18n";
 import { useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
 import { CalendarClock, LoaderCircle, Plus, UserRound, Users } from "lucide-react";
@@ -108,48 +109,48 @@ export default function ExpertManager({
         <div className={styles.panelHeading}>
           <span className={styles.panelIcon}><Plus size={19} /></span>
           <div>
-            <h2>Create an expert account</h2>
-            <p>The expert can sign in immediately with the email and password you set.</p>
+            <h2><T en="Create an expert account" ar="إنشاء حساب خبير" /></h2>
+            <p><T en="The expert can sign in immediately with the email and password you set." ar="يمكن للخبير الدخول فورًا بالبريد وكلمة المرور التي تحددها." /></p>
           </div>
         </div>
         <form className={styles.form} onSubmit={handleCreate}>
           <div className={styles.formGrid}>
             <label className={styles.field}>
-              <span>Expert full name</span>
+              <span><T en="Expert full name" ar="اسم الخبير بالكامل" /></span>
               <input name="name" required minLength={2} maxLength={100} autoComplete="name" placeholder="e.g. Amina Hassan" />
             </label>
             <label className={styles.field}>
-              <span>Professional title</span>
+              <span><T en="Professional title" ar="المسمى الوظيفي" /></span>
               <input name="title" required minLength={2} maxLength={120} placeholder="e.g. Senior Financial Analyst" />
             </label>
             <label className={styles.field}>
-              <span>Email address</span>
+              <span><T en="Email address" ar="البريد الإلكتروني" /></span>
               <input name="email" type="email" required maxLength={254} autoComplete="email" placeholder="expert@company.com" />
             </label>
             <label className={styles.field}>
-              <span>Sign-in password</span>
+              <span><T en="Sign-in password" ar="كلمة مرور الدخول" /></span>
               <input name="password" type="password" required minLength={12} maxLength={72} autoComplete="new-password" placeholder="At least 12 characters" />
             </label>
             <label className={styles.field}>
-              <span>Calendar staff name</span>
+              <span><T en="Calendar staff name" ar="اسم الموظف في التقويم" /></span>
               <input name="workflowName" required minLength={2} maxLength={100} placeholder="Exact staff name configured in the booking workflow" />
-              <small>Must match the expert name/staff entry in the connected n8n calendar workflow.</small>
+              <small><T en="Must match the expert name/staff entry in the connected n8n calendar workflow." ar="يجب أن يطابق اسم الخبير في تقويم n8n المتصل." /></small>
             </label>
             <label className={styles.field}>
-              <span>Organization <em>Optional</em></span>
+              <span><T en="Organization" ar="الجهة" /> <em><T en="Optional" ar="اختياري" /></em></span>
               <input name="organization" maxLength={120} placeholder="Company or organization" />
             </label>
             <label className={`${styles.field} ${styles.fullWidth}`}>
-              <span>Specialty tags <em>Optional</em></span>
+              <span><T en="Specialty tags" ar="التخصصات" /> <em><T en="Optional" ar="اختياري" /></em></span>
               <input name="tags" placeholder="Finance, Business Planning, Data Analysis" />
-              <small>Separate tags with commas. Up to 12 tags can be shown on the client card.</small>
+              <small><T en="Separate tags with commas. Up to 12 tags can be shown on the client card." ar="افصل بينها بفواصل، حتى 12 تخصصًا." /></small>
             </label>
           </div>
           <div className={styles.formFooter}>
-            <p>The password is sent to Supabase Auth and is not saved in the expert profile. Share it with the expert securely.</p>
+            <p><T en="The password is sent to Supabase Auth and is not saved in the expert profile. Share it with the expert securely." ar="تُرسل كلمة المرور إلى Supabase Auth ولا تُحفظ في ملف الخبير. شاركها معه بأمان." /></p>
             <button type="submit" className={styles.submitButton} disabled={saving}>
               {saving ? <LoaderCircle size={17} className={styles.spin} /> : <Plus size={17} />}
-              {saving ? "Creating account…" : "Create Expert Account"}
+              {saving ? <T en="Creating account…" ar="جارٍ إنشاء الحساب…" /> : <T en="Create Expert Account" ar="إنشاء حساب خبير" />}
             </button>
           </div>
         </form>
@@ -159,21 +160,21 @@ export default function ExpertManager({
         <div className={styles.panelHeading}>
           <span className={styles.panelIcon}><Users size={19} /></span>
           <div>
-            <h2>Experts in the client directory</h2>
-            <p>Active profiles appear to Pro clients. Existing meetings remain available if a profile is deactivated.</p>
+            <h2><T en="Experts in the client directory" ar="الخبراء في الدليل" /></h2>
+            <p><T en="Active profiles appear to Pro clients. Existing meetings remain available if a profile is deactivated." ar="الملفات النشطة تظهر لعملاء Pro، والمواعيد الحالية تظل متاحة عند إيقاف الملف." /></p>
           </div>
         </div>
         {initialExperts.length === 0 ? (
           <div className={styles.emptyState}>
             <UserRound size={26} />
-            <strong>No expert accounts yet</strong>
-            <span>Create an account above to add an expert to the client directory.</span>
+            <strong><T en="No expert accounts yet" ar="لا توجد حسابات خبراء بعد" /></strong>
+            <span><T en="Create an account above to add an expert to the client directory." ar="أنشئ حسابًا بالأعلى لإضافة خبير." /></span>
           </div>
         ) : (
           <div className={styles.tableWrap}>
             <table className={styles.table}>
               <thead>
-                <tr><th>Expert</th><th>Email</th><th>Directory</th><th>Bookings</th><th>Actions</th></tr>
+                <tr><th><T en="Expert" ar="الخبير" /></th><th><T en="Email" ar="البريد" /></th><th><T en="Directory" ar="الدليل" /></th><th><T en="Bookings" ar="الحجز" /></th><th><T en="Actions" ar="إجراءات" /></th></tr>
               </thead>
               <tbody>
                 {initialExperts.map((expert) => (
@@ -182,17 +183,17 @@ export default function ExpertManager({
                       <div className={styles.expertName}><span>{expert.name.slice(0, 1).toUpperCase()}</span><div><strong>{expert.name}</strong><small>{expert.title}{expert.organization ? ` · ${expert.organization}` : ""}</small></div></div>
                     </td>
                     <td>{expert.email}</td>
-                    <td><span className={`${styles.status} ${expert.isActive ? styles.active : styles.inactive}`}>{expert.isActive ? "Active" : "Hidden"}</span></td>
-                    <td><span className={`${styles.status} ${expert.bookable ? styles.active : styles.inactive}`}>{expert.bookable ? "Bookable" : "Paused"}</span></td>
+                    <td><span className={`${styles.status} ${expert.isActive ? styles.active : styles.inactive}`}>{expert.isActive ? <T en="Active" ar="نشط" /> : <T en="Hidden" ar="مخفي" />}</span></td>
+                    <td><span className={`${styles.status} ${expert.bookable ? styles.active : styles.inactive}`}>{expert.bookable ? <T en="Bookable" ar="متاح للحجز" /> : <T en="Paused" ar="متوقف" />}</span></td>
                     <td>
                       <div className={styles.actions}>
                         <button type="button" disabled={busyId === expert.id} onClick={() => updateStatus(expert, "is_active")}>
                           {busyId === expert.id ? <LoaderCircle size={14} className={styles.spin} /> : <UserRound size={14} />}
-                          {expert.isActive ? "Hide" : "Show"}
+                          {expert.isActive ? <T en="Hide" ar="إخفاء" /> : <T en="Show" ar="إظهار" />}
                         </button>
                         <button type="button" disabled={busyId === expert.id} onClick={() => updateStatus(expert, "bookable")}>
                           {busyId === expert.id ? <LoaderCircle size={14} className={styles.spin} /> : <CalendarClock size={14} />}
-                          {expert.bookable ? "Pause booking" : "Enable booking"}
+                          {expert.bookable ? <T en="Pause booking" ar="إيقاف الحجز" /> : <T en="Enable booking" ar="تفعيل الحجز" />}
                         </button>
                       </div>
                     </td>

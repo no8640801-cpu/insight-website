@@ -1,6 +1,7 @@
 
 import { NextResponse } from "next/server";
 import { createClient } from "@/lib/supabase/server";
+import { createAdminClient } from "@/lib/supabase/admin";
 import {
   CREDIT_COSTS,
   InsufficientCreditsError,
@@ -446,6 +447,8 @@ export async function POST(request: Request) {
         // Nothing was started, so give the credits back.
         await refundCredits(user.id, creditsSpent, job.id);
         creditsSpent = 0;
+        // Mark it failed so an admin delete cannot refund it a second time.
+        await createAdminClient().from("analysis_jobs").update({ status: "failed" }).eq("id", job.id);
       }
 
       if (failedWebhooks.length > 0) {

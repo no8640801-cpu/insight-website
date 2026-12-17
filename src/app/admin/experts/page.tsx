@@ -1,3 +1,4 @@
+import { T } from "@/lib/i18n";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { ArrowLeft, UserRoundCog } from "lucide-react";
@@ -87,17 +88,17 @@ export default async function AdminExpertsPage() {
         <header className={styles.pageHeader}>
           <div>
             <Link href="/admin" className={styles.backLink}>
-              <ArrowLeft size={16} /> Back to Admin Dashboard
+              <ArrowLeft size={16} /> <T en="Back to Admin Dashboard" ar="العودة للوحة المدير" />
             </Link>
             <div className="admin-eyebrow">
-              <UserRoundCog size={15} /> EXPERT MANAGEMENT
+              <UserRoundCog size={15} /> <T en="EXPERT MANAGEMENT" ar="إدارة الخبراء" />
             </div>
-            <h1>Expert Accounts</h1>
-            <p>Create an expert&apos;s sign-in account and publish their profile to the client directory.</p>
+            <h1><T en="Expert Accounts" ar="حسابات الخبراء" /></h1>
+            <p><T en="Create an expert&apos;s sign-in account and publish their profile to the client directory." ar="أنشئ حساب دخول للخبير وانشر ملفه في الدليل." /></p>
           </div>
           <div className={styles.headerCount}>
             <strong>{experts.length}</strong>
-            <span>Expert accounts</span>
+            <span><T en="Expert accounts" ar="حسابات الخبراء" /></span>
           </div>
         </header>
         <ExpertManager initialExperts={experts} setupError={setupError} />

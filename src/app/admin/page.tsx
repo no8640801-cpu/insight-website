@@ -1,4 +1,5 @@
 
+import { T } from "@/lib/i18n";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import {
@@ -60,7 +61,8 @@ export default async function AdminDashboardPage() {
 
     supabase
       .from("analysis_jobs")
-      .select("id", { count: "exact", head: true }),
+      .select("id", { count: "exact", head: true })
+      .neq("title", "Startup Consultant"),
 
     supabase
       .from("plan_upgrade_requests")
@@ -75,6 +77,7 @@ export default async function AdminDashboardPage() {
     supabase
       .from("analysis_jobs")
       .select("id, title, analysis_types, status, created_at")
+      .neq("title", "Startup Consultant")
       .order("created_at", { ascending: false })
       .limit(5),
 
@@ -86,34 +89,34 @@ export default async function AdminDashboardPage() {
 
   const stats = [
     {
-      title: "Total Customers",
+      title: <T en="Total Customers" ar="إجمالي العملاء" />,
       value: customersResult.count ?? 0,
       icon: Users,
-      description: "Registered accounts",
+      description: <T en="Registered accounts" ar="الحسابات المسجلة" />,
     },
     {
-      title: "Analysis Requests",
+      title: <T en="Analysis Requests" ar="طلبات التحليل" />,
       value: analysesResult.count ?? 0,
       icon: FileText,
-      description: "All submitted requests",
+      description: <T en="All submitted requests" ar="كل الطلبات المرسلة" />,
     },
     {
-      title: "Pending Pro Requests",
+      title: <T en="Pending Pro Requests" ar="طلبات Pro المعلقة" />,
       value: pendingResult.count ?? 0,
       icon: Clock3,
-      description: "Waiting for your review",
+      description: <T en="Waiting for your review" ar="في انتظار مراجعتك" />,
     },
     {
-      title: "Pro Accounts",
+      title: <T en="Pro Accounts" ar="حسابات Pro" />,
       value: proResult.count ?? 0,
       icon: Crown,
-      description: "Active Pro customers",
+      description: <T en="Active Pro customers" ar="عملاء Pro النشطون" />,
     },
     {
-      title: "Pending Reviews",
+      title: <T en="Pending Reviews" ar="تقييمات معلقة" />,
       value: pendingReviewsResult.count ?? 0,
       icon: MessageSquareQuote,
-      description: "Waiting for your approval",
+      description: <T en="Waiting for your approval" ar="في انتظار موافقتك" />,
     },
   ];
 
@@ -149,14 +152,13 @@ export default async function AdminDashboardPage() {
           <div>
             <div className="admin-eyebrow">
               <ShieldCheck size={15} />
-              ADMINISTRATION
+              <T en="ADMINISTRATION" ar="الإدارة" />
             </div>
 
-            <h1>Admin Dashboard</h1>
+            <h1><T en="Admin Dashboard" ar="لوحة تحكم المدير" /></h1>
 
             <p>
-              Monitor your platform, manage customers, and review
-              business analysis requests.
+              <T en="Monitor your platform, manage customers, and review business analysis requests." ar="تابع المنصة، وأدر العملاء، وراجع طلبات تحليل الأعمال." />
             </p>
           </div>
 
@@ -166,7 +168,7 @@ export default async function AdminDashboardPage() {
             </div>
 
             <div>
-              <strong>Administrator</strong>
+              <strong><T en="Administrator" ar="المدير" /></strong>
               <span>{user.email}</span>
             </div>
           </div>
@@ -176,22 +178,22 @@ export default async function AdminDashboardPage() {
         <section className="admin-section">
           <div className="admin-section-heading">
             <div>
-              <span className="admin-eyebrow">PLATFORM OVERVIEW</span>
-              <h2>Overview</h2>
+              <span className="admin-eyebrow"><T en="PLATFORM OVERVIEW" ar="نظرة على المنصة" /></span>
+              <h2><T en="Overview" ar="نظرة عامة" /></h2>
             </div>
 
             <span className="admin-live">
               <span />
-              Live Data
+              <T en="Live Data" ar="بيانات مباشرة" />
             </span>
           </div>
 
           <div className="admin-stats-grid">
-            {stats.map((stat) => {
+            {stats.map((stat, index) => {
               const Icon = stat.icon;
 
               return (
-                <div className="admin-stat-card" key={stat.title}>
+                <div className="admin-stat-card" key={index}>
                   <div className="admin-stat-top">
                     <span>{stat.title}</span>
                     <div className="admin-stat-icon">
@@ -216,8 +218,8 @@ export default async function AdminDashboardPage() {
         <section className="admin-section">
           <div className="admin-section-heading">
             <div>
-              <span className="admin-eyebrow">CUSTOMER ACTIVITY</span>
-              <h2>Recent Analysis Requests</h2>
+              <span className="admin-eyebrow"><T en="CUSTOMER ACTIVITY" ar="نشاط العملاء" /></span>
+              <h2><T en="Recent Analysis Requests" ar="أحدث طلبات التحليل" /></h2>
             </div>
           </div>
 
@@ -225,19 +227,19 @@ export default async function AdminDashboardPage() {
             {recentAnalyses.length === 0 ? (
               <div className="admin-empty">
                 <BarChart3 size={32} />
-                <h3>No analysis requests yet</h3>
+                <h3><T en="No analysis requests yet" ar="لا توجد طلبات تحليل بعد" /></h3>
                 <p>
-                  Customer requests will appear here once submitted.
+                  <T en="Customer requests will appear here once submitted." ar="ستظهر طلبات العملاء هنا بعد إرسالها." />
                 </p>
               </div>
             ) : (
               <table className="admin-table">
                 <thead>
                   <tr>
-                    <th>Request</th>
-                    <th>Analysis Types</th>
-                    <th>Status</th>
-                    <th>Date</th>
+                    <th><T en="Request" ar="الطلب" /></th>
+                    <th><T en="Analysis Types" ar="أنواع التحليل" /></th>
+                    <th><T en="Status" ar="الحالة" /></th>
+                    <th><T en="Date" ar="التاريخ" /></th>
                   </tr>
                 </thead>
 
@@ -278,8 +280,8 @@ export default async function AdminDashboardPage() {
         <section className="admin-section">
           <div className="admin-section-heading">
             <div>
-              <span className="admin-eyebrow">MANAGEMENT</span>
-              <h2>Quick Access</h2>
+              <span className="admin-eyebrow"><T en="MANAGEMENT" ar="الإدارة" /></span>
+              <h2><T en="Quick Access" ar="وصول سريع" /></h2>
             </div>
           </div>
 
@@ -289,13 +291,13 @@ export default async function AdminDashboardPage() {
                 <Users size={22} />
               </div>
 
-              <h3>Customer Management</h3>
+              <h3><T en="Customer Management" ar="إدارة العملاء" /></h3>
               <p>
-                View customer accounts and manage their subscription plans.
+                <T en="View customer accounts and manage their subscription plans." ar="اعرض حسابات العملاء وأدر باقات اشتراكهم." />
               </p>
 
               <a href="/admin/customers" className="admin-quick-link">
-                Manage Customers →
+                <T en="Manage Customers →" ar="إدارة العملاء ←" />
               </a>
             </div>
 
@@ -304,11 +306,11 @@ export default async function AdminDashboardPage() {
                 <UserRoundCog size={22} />
               </div>
 
-              <h3>Expert Management</h3>
-              <p>Create expert sign-in accounts and manage their client-directory visibility and booking status.</p>
+              <h3><T en="Expert Management" ar="إدارة الخبراء" /></h3>
+              <p><T en="Create expert sign-in accounts and manage their client-directory visibility and booking status." ar="أنشئ حسابات دخول للخبراء وتحكم في ظهورهم وحالة الحجز." /></p>
 
               <Link href="/admin/experts" className="admin-quick-link">
-                Manage Expert Accounts →
+                <T en="Manage Expert Accounts →" ar="إدارة حسابات الخبراء ←" />
               </Link>
             </div>
 
@@ -318,14 +320,14 @@ export default async function AdminDashboardPage() {
     <Crown size={22} />
   </div>
 
-  <h3>Pro Upgrade Requests</h3>
+  <h3><T en="Pro Upgrade Requests" ar="طلبات الترقية إلى Pro" /></h3>
 
   <p>
-    Review customer requests to upgrade their accounts to Pro.
+    <T en="Review customer requests to upgrade their accounts to Pro." ar="راجع طلبات العملاء للترقية إلى Pro." />
   </p>
 
   <a href="/admin/upgrades" className="admin-quick-link">
-    Manage Upgrade Requests →
+    <T en="Manage Upgrade Requests →" ar="إدارة طلبات الترقية ←" />
   </a>
 </div>
 
@@ -335,12 +337,12 @@ export default async function AdminDashboardPage() {
                 <MessageSquareQuote size={22} />
               </div>
 
-              <h3>Reviews Management</h3>
+              <h3><T en="Reviews Management" ar="إدارة التقييمات" /></h3>
               <p>
-                Approve or reject customer reviews before they appear publicly.
+                <T en="Approve or reject customer reviews before they appear publicly." ar="اقبل أو ارفض تقييمات العملاء قبل نشرها." />
               </p>
               <a href="/admin/reviews" className="admin-quick-link">
-                Manage Reviews →
+                <T en="Manage Reviews →" ar="إدارة التقييمات ←" />
               </a>
             </div>
 
@@ -349,14 +351,14 @@ export default async function AdminDashboardPage() {
                 <Activity size={22} />
               </div>
 
-              <h3>Analysis Management</h3>
+              <h3><T en="Analysis Management" ar="إدارة التحليلات" /></h3>
               <p>
-                Monitor submitted requests and track their processing status.
+                <T en="Monitor submitted requests and track their processing status." ar="تابع الطلبات المرسلة وحالة تنفيذها." />
               </p>
 
-              <span className="admin-coming-soon">
-                Coming in next step
-              </span>
+              <Link href="/admin/analyses" className="admin-quick-link">
+                <T en="Manage Analyses →" ar="إدارة التحليلات ←" />
+              </Link>
             </div>
           </div>
         </section>

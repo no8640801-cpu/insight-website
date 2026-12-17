@@ -1,6 +1,7 @@
 
 "use client";
 
+import { T } from "@/lib/i18n";
 import { useCallback, useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import {
@@ -177,18 +178,18 @@ export default function AdminUpgradesPage() {
               onClick={() => router.push("/admin")}
             >
               <ArrowLeft size={16} />
-              Back to Dashboard
+              <T en="Back to Dashboard" ar="العودة للوحة التحكم" />
             </button>
 
             <div className="admin-eyebrow">
               <Crown size={14} />
-              PLAN MANAGEMENT
+              <T en="PLAN MANAGEMENT" ar="إدارة الباقات" />
             </div>
 
-            <h1>Pro Upgrade Requests</h1>
+            <h1><T en="Pro Upgrade Requests" ar="طلبات الترقية إلى Pro" /></h1>
 
             <p>
-              Review customer requests and manage their account plan upgrades.
+              <T en="Review customer requests and manage their account plan upgrades." ar="راجع الطلبات وأدر ترقيات الباقات." />
             </p>
           </div>
 
@@ -198,7 +199,7 @@ export default function AdminUpgradesPage() {
             disabled={loading}
           >
             <RefreshCw size={15} />
-            Refresh
+            <T en="Refresh" ar="تحديث" />
           </button>
         </div>
 
@@ -207,7 +208,7 @@ export default function AdminUpgradesPage() {
             <Clock size={20} />
           </div>
           <div>
-            <span>Pending Requests</span>
+            <span><T en="Pending Requests" ar="الطلبات المعلقة" /></span>
             <strong>{pendingCount}</strong>
           </div>
         </div>
@@ -217,17 +218,17 @@ export default function AdminUpgradesPage() {
 
         <section className="upgrades-section">
           <div className="upgrades-section-heading">
-            <h2>All Upgrade Requests</h2>
-            <span>{requests.length} total requests</span>
+            <h2><T en="All Upgrade Requests" ar="كل طلبات الترقية" /></h2>
+            <span>{requests.length} <T en="total requests" ar="طلب" /></span>
           </div>
 
           {loading ? (
-            <div className="upgrades-empty">Loading requests...</div>
+            <div className="upgrades-empty"><T en="Loading requests..." ar="جارٍ تحميل الطلبات..." /></div>
           ) : requests.length === 0 ? (
             <div className="upgrades-empty">
               <Crown size={30} />
-              <h3>No upgrade requests yet</h3>
-              <p>New customer requests will appear here.</p>
+              <h3><T en="No upgrade requests yet" ar="لا توجد طلبات ترقية بعد" /></h3>
+              <p><T en="New customer requests will appear here." ar="ستظهر الطلبات الجديدة هنا." /></p>
             </div>
           ) : (
             <div className="upgrades-list">
@@ -249,11 +250,11 @@ export default function AdminUpgradesPage() {
                       )}
 
                       <span className="upgrade-user-id">
-                        Account ID: {request.user_id}
+                        <T en="Account ID:" ar="رقم الحساب:" /> {request.user_id}
                       </span>
 
                       <span className="upgrade-date">
-                        Requested: {formatDate(request.requested_at)}
+                        <T en="Requested:" ar="تاريخ الطلب:" /> {formatDate(request.requested_at)}
                       </span>
                     </div>
                   </div>
@@ -276,8 +277,8 @@ export default function AdminUpgradesPage() {
                         >
                           <Check size={15} />
                           {reviewingId === request.id
-                            ? "Processing..."
-                            : "Approve"}
+                            ? <T en="Processing..." ar="جارٍ التنفيذ..." />
+                            : <T en="Approve" ar="قبول" />}
                         </button>
 
                         <button
@@ -288,7 +289,7 @@ export default function AdminUpgradesPage() {
                           disabled={reviewingId !== null}
                         >
                           <X size={15} />
-                          Reject
+                          <T en="Reject" ar="رفض" />
                         </button>
                       </div>
                     )}
