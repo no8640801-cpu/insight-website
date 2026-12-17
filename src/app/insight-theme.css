@@ -143,3 +143,8 @@ input:focus, select:focus, textarea:focus { border-color: #075FD8; outline-color
 .text-amber-400 { color: #075FD8 !important; }
 .bg-amber-500 { background-color: #075FD8 !important; color: #FFFFFF !important; }
 .border-amber-500 { border-color: #5B8DB8 !important; }
+
+/* Sidebar logo subtitle + main menu label: clearer and one size bigger */
+.dashboard-sidebar .auth-logo { gap: 10px; }
+.dashboard-sidebar .logo-subtitle { color: #FFFFFF !important; font-size: 12px; font-weight: 700; letter-spacing: 0; }
+.dashboard-sidebar .sidebar-label { color: #DCEAF5 !important; font-size: 11px; font-weight: 700; }
