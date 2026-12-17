@@ -112,6 +112,12 @@ export default async function DashboardPage() {
   const displayName =
     profile?.full_name || user.email?.split("@")[0] || "User";
 
+  // Credit balance (also applies the monthly reset, and a due Pro cancellation).
+  // Must run BEFORE reading the plan so an expired cancelled Pro shows as Standard.
+  const { data: creditRows } = await supabase.rpc("get_credit_balance");
+  const creditRow = Array.isArray(creditRows) ? creditRows[0] : creditRows;
+  const cancelAtPeriodEnd = Boolean(creditRow?.cancel_at_period_end);
+
   // Get current account plan
   const { data: planData } = await supabase
     .from("account_plans")
@@ -121,9 +127,6 @@ export default async function DashboardPage() {
 
   const currentPlan = planData?.plan || "standard";
 
-  // Credit balance (also applies the monthly reset when it is due)
-  const { data: creditRows } = await supabase.rpc("get_credit_balance");
-  const creditRow = Array.isArray(creditRows) ? creditRows[0] : creditRows;
   const credits = creditRow
     ? {
         balance: Number(creditRow.balance),
@@ -341,6 +344,7 @@ export default async function DashboardPage() {
           currentPlan={currentPlan}
           hasPendingRequest={hasPendingRequest}
           credits={credits}
+          cancelAtPeriodEnd={cancelAtPeriodEnd}
         />
 
         {/* Startup Consultant Promotion */}

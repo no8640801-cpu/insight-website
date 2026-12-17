@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { T } from "@/lib/i18n";
 import { PRO_FEATURES, STANDARD_FEATURES } from "@/lib/plans";
@@ -8,22 +9,58 @@ import {
   CheckCircle2,
   Clock,
   Sparkles,
+  AlertCircle,
 } from "lucide-react";
 
 type Props = {
   currentPlan: string;
   hasPendingRequest: boolean;
   credits?: { balance: number; allowance: number; periodEnd: string } | null;
+  cancelAtPeriodEnd?: boolean;
 };
 
 export default function PlanUpgradeCard({
   currentPlan,
   hasPendingRequest,
   credits,
+  cancelAtPeriodEnd = false,
 }: Props) {
   const router = useRouter();
 
   const isPro = currentPlan === "pro";
+
+  const [confirming, setConfirming] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
+  const endDate = credits
+    ? new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short", year: "numeric" }).format(
+        new Date(credits.periodEnd)
+      )
+    : null;
+
+  async function updateSubscription(action: "cancel" | "resume") {
+    setBusy(true);
+    setError(null);
+    try {
+      const res = await fetch("/api/subscription", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ action }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        setError(data?.error || "Something went wrong. Please try again.");
+        return;
+      }
+      setConfirming(false);
+      router.refresh();
+    } catch {
+      setError("Something went wrong. Please try again.");
+    } finally {
+      setBusy(false);
+    }
+  }
 
   return (
     <section className="plan-upgrade-card">
@@ -111,10 +148,91 @@ export default function PlanUpgradeCard({
       )}
 
       {isPro ? (
-        <div className="plan-state-message pro-message">
-          <CheckCircle2 size={17} />
-          <T en="You are already on the Pro plan." ar="أنت بالفعل على باقة Pro." />
-        </div>
+        <>
+          {cancelAtPeriodEnd ? (
+            <>
+              <div className="plan-state-message pending-message">
+                <Clock size={17} />
+                <span>
+                  <T
+                    en="Your subscription is cancelled. You keep Pro features and your credits until"
+                    ar="تم إلغاء اشتراكك. ستحتفظ بمزايا Pro وكريديتك حتى"
+                  />{" "}
+                  <strong>{endDate}</strong>
+                  <T en=", then your account moves to Standard." ar="، ثم ينتقل حسابك إلى باقة Standard." />
+                </span>
+              </div>
+
+              <button
+                type="button"
+                className="plan-upgrade-button"
+                disabled={busy}
+                onClick={() => updateSubscription("resume")}
+              >
+                <Crown size={17} />
+                <T en="Keep my Pro plan" ar="الاحتفاظ باشتراك Pro" />
+              </button>
+            </>
+          ) : (
+            <>
+              <div className="plan-state-message pro-message">
+                <CheckCircle2 size={17} />
+                <T en="You are already on the Pro plan." ar="أنت بالفعل على باقة Pro." />
+              </div>
+
+              {!confirming ? (
+                <button
+                  type="button"
+                  className="plan-cancel-button"
+                  onClick={() => {
+                    setError(null);
+                    setConfirming(true);
+                  }}
+                >
+                  <T en="Cancel subscription" ar="إلغاء الاشتراك" />
+                </button>
+              ) : (
+                <div className="plan-cancel-confirm">
+                  <div className="plan-cancel-confirm-text">
+                    <AlertCircle size={17} />
+                    <p>
+                      <T
+                        en="Are you sure you want to cancel? You will keep Pro until"
+                        ar="هل أنت متأكد من الإلغاء؟ ستظل على باقة Pro حتى"
+                      />{" "}
+                      <strong>{endDate}</strong>
+                      <T
+                        en=", then your account moves to Standard (1,500 credits / month) and Pro features such as Human Analyst meetings are turned off."
+                        ar="، ثم ينتقل حسابك إلى باقة Standard (1,500 كريدت / شهر) وتتوقف مزايا Pro مثل اجتماعات المحلل البشري."
+                      />
+                    </p>
+                  </div>
+
+                  <div className="plan-cancel-actions">
+                    <button
+                      type="button"
+                      className="plan-cancel-button danger"
+                      disabled={busy}
+                      onClick={() => updateSubscription("cancel")}
+                    >
+                      <T en="Yes, cancel" ar="نعم، ألغِ الاشتراك" />
+                    </button>
+                    <button
+                      type="button"
+                      className="plan-cancel-button"
+                      disabled={busy}
+                      onClick={() => setConfirming(false)}
+                    >
+                      <T en="Keep Pro" ar="الاحتفاظ بـ Pro" />
+                    </button>
+                  </div>
+                </div>
+              )}
+            </>
+          )}
+
+          {error && <p className="plan-cancel-error">{error}</p>}
+        </>
       ) : (
         <>
           {hasPendingRequest && (

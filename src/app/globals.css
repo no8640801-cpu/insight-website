@@ -2851,6 +2851,88 @@ button {
   border: 1px solid #37634a;
 }
 
+.plan-cancel-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 38px;
+  padding: 0 16px;
+  margin-top: 12px;
+  border: 1px solid #6B7F92;
+  border-radius: 8px;
+  background: transparent;
+  color: #6B7F92;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.plan-cancel-button:hover:not(:disabled) {
+  color: #ed9292;
+  border-color: #ed9292;
+}
+
+.plan-cancel-button.danger {
+  margin-top: 0;
+  background: #c0392b;
+  border-color: #c0392b;
+  color: #FFFFFF;
+}
+
+.plan-cancel-button.danger:hover:not(:disabled) {
+  background: #a93226;
+  border-color: #a93226;
+  color: #FFFFFF;
+}
+
+.plan-cancel-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.plan-cancel-confirm {
+  margin-top: 12px;
+  padding: 14px 15px;
+  border: 1px solid #ed9292;
+  border-radius: 9px;
+}
+
+.plan-cancel-confirm-text {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  color: #ed9292;
+}
+
+.plan-cancel-confirm-text svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.plan-cancel-confirm-text p {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.plan-cancel-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.plan-cancel-actions .plan-cancel-button {
+  margin-top: 0;
+}
+
+.plan-cancel-error {
+  margin: 10px 0 0;
+  color: #ed9292;
+  font-size: 11px;
+}
+
 .plan-feedback {
   display: flex;
   align-items: flex-start;
